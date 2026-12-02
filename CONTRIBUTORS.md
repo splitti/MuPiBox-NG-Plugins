@@ -13,6 +13,8 @@ Dieses Verzeichnis dokumentiert freiwillige Beiträge aus der MuPiBox-NG-Communi
 
 | 2026-11-19 | [@splitti](https://github.com/splitti) | **MuPi Run**: phasenabhängige Aktionssprites, Waldstrecke, goldene Noten und lokale Audio-Plätze | [#72](https://github.com/splitti/MuPiBox-NG-Plugins/pull/72) | 0.8.0 |
 
+| 2026-11-29 | [@kris711](https://github.com/kris711) | **Audiobookshelf Sync**: speicherschonende Audiobookshelf-Integration mit 15s-Stubs, On-Demand-Offline-Caching, NAS-Offline-Schutz und Cache-Eviction | PR | 0.1.0 |
+
 ## Sicherheit und Aufnahme
 
 Der Quellcode aus PR [#4](https://github.com/splitti/MuPiBox-NG-Plugins/pull/4) wurde am 06.11.2026 statisch auf verdächtige Netzwerkzugriffe, eingebettete Ressourcen und Host-API-Aufrufe geprüft. Es fanden sich keine unbeabsichtigten Internet-Datenübertragungen im eingereichten Code. Benötigte Host-Berechtigungen: `camera` und `photo-save` (keine `network`-Berechtigung). Nach der Aufnahme wurde die lokale SDK-Kopie an das öffentliche Haupt-SDK mit strenger Foto-ID-Prüfung angeglichen.

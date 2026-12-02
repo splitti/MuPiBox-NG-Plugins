@@ -1,0 +1,23 @@
+{
+  "apiVersion": "1",
+  "id": "community.audiobookshelf-sync",
+  "name": "Audiobookshelf Sync",
+  "description": "Speicherschonende Audiobookshelf-Synchronisation mit 15s-Stubs, On-Demand-Offline-Caching und NAS-Offline-Schutz.",
+  "author": "kris711",
+  "version": "0.1.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "cover": "cover.png",
+  "permissions": [],
+  "category": "tools",
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 800,
+    "minHeight": 480,
+    "showBackButton": true,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  }
+}
