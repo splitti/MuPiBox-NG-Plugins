@@ -484,10 +484,20 @@
       checkLibraryId(folderId); checkLibraryPage(offset,limit);
       return invoke('library.tracks', {folder_id:folderId, offset, limit});
     },
-    async play(folderId, index) {
+    async play(folderId, index, reference) {
       checkLibraryId(folderId);
       if (index !== undefined && (!Number.isSafeInteger(index) || index < 0)) throw new TypeError('invalid library index');
-      return invoke('library.play', index === undefined ? {folder_id:folderId} : {folder_id:folderId,index});
+      const payload = index === undefined ? {folder_id:folderId} : {folder_id:folderId,index};
+      if (reference !== undefined) {
+        if (index === undefined || !reference || typeof reference !== 'object' ||
+            Object.keys(reference).some(k => !['track_id','revision'].includes(k)) ||
+            typeof reference.track_id !== 'string' || !/^[0-9a-f]{32}$/i.test(reference.track_id) ||
+            typeof reference.revision !== 'string' || !/^[0-9a-f]{32}$/i.test(reference.revision))
+          throw new TypeError('invalid indexed library reference');
+        payload.track_id = reference.track_id;
+        payload.revision = reference.revision;
+      }
+      return invoke('library.play', payload);
     }
   });
 

@@ -270,3 +270,42 @@ explizit geprüfte Host-Funktion erforderlich.
 ### Dialoge und Formulare in Admin-Seiten
 
 Die Admin-Sandbox erlaubt Skripte, aber weder native Browserdialoge (`window.prompt`, `window.confirm`, `window.alert`) noch Formularnavigation. Eingaben und Bestätigungen deshalb als eigene HTML-Bedienelemente umsetzen, z. B. ein `<dialog>` mit expliziten Buttons und `dialog.close()`. Dateien ausschließlich über das freigegebene Admin-SDK schreiben.
+
+
+## Bibliotheksauswahl für Hörspiele (Ticket #138)
+
+Auf Hosts mit dieser Erweiterung steht in der authentifizierten App-Verwaltung
+`MuPiBoxAdminSDK.library` bereit. Im Manifest unter `admin.capabilities`
+`"library.read"` deklarieren und in `permissionReasons` einen konkreten Grund
+für `"admin.library.read"` angeben. Der Host erteilt dieses Recht **nicht**
+automatisch: der Besitzer aktiviert es separat unter Berechtigungen & Freigaben.
+Kein `shared-assets` oder Dateiverzeichnis ist allein für diese Lesefunktion nötig.
+
+```js
+const admin = window.MuPiBoxAdminSDK;
+if (!admin?.library) throw Error("Diese MuPiBox benötigt ein Update.");
+const {folders,nextOffset} = await admin.library.folders("Hörspiele",0,50);
+const page = await admin.library.tracks(folders[0].id,0,50);
+// Nach bewusster Auswahl eines Titels:
+const track = page.tracks[0];
+const reference = {folder_id:folders[0].id,index:track.index,
+  track_id:track.track_id,revision:track.revision,title:track.title};
+// reference in eigenen Einstellungen/Buchdaten speichern, keine Pfade.
+```
+
+Suchergebnisse und Titel sind paginiert (1–100 Treffer, Standard 50;
+`nextOffset=-1` am Ende, auch leere Zwischenseiten weiterblättern).
+Die Lesefunktion respektiert Provider-Sperren, liefert keine Dateien,
+URLs oder Zugangsdaten und besitzt keine Wiedergabemethode.
+Fehlende/entzogene Freigabe (error.status === 403): Hinweis auf Admin-Freigabe anzeigen; 404:
+Ordner fehlt oder ist gesperrt. Die Kinder-App benötigt unabhängig davon
+`media-library-control`. Nach Benutzeraktion und nur wenn
+`(await sdk.capabilities()).libraryTrackReferences === true`, die gespeicherte
+Referenz über `sdk.library.play(reference.folder_id,reference.index,
+{track_id:reference.track_id,revision:reference.revision})` starten.
+Bei Konflikt (error.status === 409), fehlendem Titel oder leerer Revision die Zuordnung neu
+wählen lassen, nie ohne Prüfung abspielen. Anzeigenamen als Text, nicht HTML,
+rendern. Die Revision erkennt Änderungen nach Neuindizierung anhand von
+Dateigröße und Änderungszeit, nicht jede denkbare Inhaltsänderung bei gleicher
+Größe und Änderungszeit. Bei älteren NAS-Snapshots ohne Revision muss zunächst
+die Neuindizierung abgewartet werden.

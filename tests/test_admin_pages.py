@@ -89,3 +89,22 @@ class AudioRecordingManifestTests(unittest.TestCase):
             mutation(changed)
             with self.subTest(manifest=changed), self.assertRaises(PackageError):
                 validate_manifest(changed, files)
+
+
+class LibraryPickerManifestTests(unittest.TestCase):
+    def test_library_read_separate_and_requires_reason(self):
+        manifest = {"apiVersion":"1","id":"community.library-picker","name":"Library picker",
+                    "version":"1.0.0","runtime":"web","entry":"index.html",
+                    "permissions":["storage"],"admin":{"entry":"admin/index.html",
+                    "capabilities":["library.read"]},
+                    "permissionReasons":{"admin.library.read":"Assign indexed audiobooks"}}
+        files = {"manifest.json","index.html","admin/index.html"}
+        validate_manifest(copy.deepcopy(manifest),files)
+        for capability in ["library.play","library.folders","library.tracks"]:
+            changed=copy.deepcopy(manifest)
+            changed["admin"]["capabilities"]=[capability]
+            with self.assertRaises(PackageError):
+                validate_manifest(changed,files)
+        manifest["permissionReasons"]={}
+        with self.assertRaises(PackageError):
+            validate_manifest(manifest,files)
