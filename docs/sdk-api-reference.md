@@ -49,9 +49,18 @@ Kindersicherung und Lautstärkebegrenzung. Andere Aktionen sind in transport() v
 | --- | --- | --- |
 | `sdk.library.folders(query='',offset=0,limit=50)` | `library.folders` | `media-library` |
 | `sdk.library.tracks(folderId,offset=0,limit=50)` | `library.tracks` | `media-library` |
-| `sdk.library.play(folderId,index?)` | `library.play` | `media-library-control` |
+| `sdk.library.play(folderId,index?,reference?)` | `library.play` | `media-library-control` |
 
-Nur der bereits indizierte lokale/NAS-Bestand: keine Pfade, Dateiinhalte, Netzadressen oder externen Provider-Suchen. Die Ordnersuche berücksichtigt den Namen, nicht sämtliche Metadaten. Je Seite höchstens 100 Treffer, Ordnersuche prüft höchstens 500 Einträge; bei `nextOffset >= 0` weiterblättern (auch bei einer leeren Seite), bei `-1` ist das Ende erreicht. Die Antwort enthält `folders:[{id,title,provider,trackCount}]` bzw. `tracks:[{index,title}]`. Bei Bibliotheksänderungen Seite neu laden. `play()` startet den Ordner von Anfang an bzw. beim gewählten nullbasierten Titel. Zugriff auf gesperrte Provider wird verweigert; ID muss im aktuellen Bestand existieren. Beide neuen Rechte werden unabhängig voneinander und nur mit Admin-Zustimmung erteilt.
+Nur der bereits indizierte lokale/NAS-Bestand: keine Pfade, Dateiinhalte, Netzadressen oder externen Provider-Suchen. Die Ordnersuche berücksichtigt den Namen, nicht sämtliche Metadaten. Je Seite höchstens 100 Treffer, Ordnersuche prüft höchstens 500 Einträge; bei `nextOffset >= 0` weiterblättern (auch bei einer leeren Seite), bei `-1` ist das Ende erreicht. Die Antwort enthält `folders:[{id,title,provider,trackCount}]` bzw. `tracks:[{index,title,track_id,revision}]`. Bei Bibliotheksänderungen Seite neu laden. `play()` startet den Ordner von Anfang an bzw. beim gewählten nullbasierten Titel. Zugriff auf gesperrte Provider wird verweigert; ID muss im aktuellen Bestand existieren. Beide neuen Rechte werden unabhängig voneinander und nur mit Admin-Zustimmung erteilt.
+
+Für gespeicherte Zuordnungen zusätzlich die opaque `track_id` und `revision` aus
+der Titelliste speichern. Auf Hosts mit `libraryTrackReferences: true` in
+`host.capabilities` kann `sdk.library.play(folderId,index,{track_id,revision})`
+die Referenz beim Start atomar prüfen. Veraltete Referenzen werden mit error.status === 409 abgelehnt,
+niemals automatisch durch einen anderen Index ersetzt. Alte Hosts bzw. fehlende
+Revisionswerte dürfen nicht zu einem ungeschützten Fallback führen.
+Die Revision basiert auf der beim Indexieren beobachteten Dateigröße und
+Änderungszeit, nicht auf einem Audio-Hash.
 
 ### Berechtigungen
 

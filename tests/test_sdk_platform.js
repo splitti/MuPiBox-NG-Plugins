@@ -186,4 +186,11 @@ test('SDK 1.2 library uses bounded pages and opaque IDs, never paths', async () 
   await assert.rejects(sdk.library.folders('',0,101),{name:'TypeError'});
   await assert.rejects(sdk.library.folders('',-1),{name:'TypeError'});
   assert.equal(calls.length,5);
+  const reference = {track_id:id,revision:'abcdef1234567890abcdef1234567890'};
+  await sdk.library.play(id,2,reference);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[5])), {method:'library.play',payload:{folder_id:id,index:2,...reference}});
+  await assert.rejects(sdk.library.play(id,undefined,reference),{name:'TypeError'});
+  await assert.rejects(sdk.library.play(id,2,{...reference, path:'/etc/passwd'}),{name:'TypeError'});
+  await assert.rejects(sdk.library.play(id,2,{track_id:id}),{name:'TypeError'});
+  assert.equal(calls.length,6);
 });

@@ -148,7 +148,7 @@ def validate_admin_surface(surface: object, manifest: dict, files: set[str]) -> 
             or not entry.endswith(".html") or entry not in files):
         raise PackageError("admin.entry must exist under admin/ as .html")
     checked_path(entry)
-    supported = {"settings.read", "settings.write", "files.list", "files.read", "files.write", "files.trash", "audio.record"}
+    supported = {"settings.read", "settings.write", "files.list", "files.read", "files.write", "files.trash", "audio.record", "library.read"}
     permissions = surface.get("capabilities")
     if (not isinstance(permissions, list) or not 1 <= len(permissions) <= len(supported)
             or any(not isinstance(p, str) for p in permissions)
@@ -164,6 +164,11 @@ def validate_admin_surface(surface: object, manifest: dict, files: set[str]) -> 
         reason = reasons.get("admin.audio.record") if isinstance(reasons, dict) else None
         if not isinstance(reason, str) or not reason.strip():
             raise PackageError("admin.audio.record requires a permission reason")
+    if "library.read" in permissions:
+        reasons = manifest.get("permissionReasons")
+        reason = reasons.get("admin.library.read") if isinstance(reasons, dict) else None
+        if not isinstance(reason, str) or not reason.strip():
+            raise PackageError("admin.library.read requires a permission reason")
     if file_caps and not folders:
         raise PackageError("admin files.* requires declared directories")
     if folders and not file_caps:

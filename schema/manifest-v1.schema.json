@@ -434,7 +434,7 @@
         "capabilities": {
           "type": "array",
           "minItems": 1,
-          "maxItems": 7,
+          "maxItems": 8,
           "uniqueItems": true,
           "items": {
             "enum": [
@@ -444,7 +444,8 @@
               "files.read",
               "files.write",
               "files.trash",
-              "audio.record"
+              "audio.record",
+              "library.read"
             ]
           }
         },
@@ -575,6 +576,45 @@
             ],
             "properties": {
               "admin.audio.record": {
+                "type": "string",
+                "pattern": "\\S"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "admin"
+        ],
+        "properties": {
+          "admin": {
+            "required": [
+              "capabilities"
+            ],
+            "properties": {
+              "capabilities": {
+                "contains": {
+                  "const": "library.read"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "permissionReasons"
+        ],
+        "properties": {
+          "permissionReasons": {
+            "required": [
+              "admin.library.read"
+            ],
+            "properties": {
+              "admin.library.read": {
                 "type": "string",
                 "pattern": "\\S"
               }
