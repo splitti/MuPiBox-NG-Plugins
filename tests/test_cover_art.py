@@ -11,7 +11,7 @@ APPS = (
     ("crumbworm", "cover.jpg", "icon.png", "0.3.1"),
     ("chess", "cover-clean-v2.jpg", "icon.png", "0.1.6"),
     ("klang-memory", "cover.jpg", "icon.png", "0.1.4"),
-    ("Buecherkiste", "cover-axolotl-v028.jpg", "icon-axolotl-v028.png", "1.1.1"),
+    ("Buecherkiste", "cover-axolotl-v028.jpg", "icon-axolotl-v028.png", "1.2.0-beta.14"),
     ("fotospass", "cover.jpg", "icon.png", "1.0.0"),
     ("mupi-klavier", "assets/cover.jpg", "assets/icon.png", "0.1.3"),
 )

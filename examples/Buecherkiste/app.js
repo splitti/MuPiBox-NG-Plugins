@@ -1,8 +1,11 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),shelf=$('shelf'),reader=$('reader'),viewport=$('viewport');let henText=["Es war einmal eine Henne und ein Adler, die Freunde waren. Sie lebten friedlich mit all den anderen Vögeln. Keiner von ihnen konnte fliegen.", "Eines Tages überkam eine Hungersnot das Land. Adler musste sehr weit laufen, um Essen zu finden. Sie kam sehr müde zurück. „Es muss eine leichtere Art der Fortbewegung geben!“, rief Adler.", "Nach einer erholsamen Nacht hatte Henne eine großartige Idee. Sie machte sich daran, alle ausgefallenen Federn ihrer Vogelfreunde einzusammeln. „Lasst uns sie über unsere eigenen Federn nähen“, meinte sie. „Vielleicht wird so die Fortbewegung leichter.“", "Adler war die einzige mit einer Nadel, also nähte sie zuerst. Sie nähte sich ein Paar wunderschöne Flügel und flog hoch über Henne. Henne borgte sich die Nadel, aber sie verlor schnell die Lust am Nähen. Sie ließ die Nadel auf dem Schrank und ging in die Küche, um Essen für ihre Kinder zu machen.", "Aber die anderen Vögel hatten Adler davonfliegen sehen. Sie baten Henne, ihnen die Nadel zu leihen, um sich selbst auch Flügel zu nähen. Schon bald flogen am ganzen Himmel Vögel.", "Als der letzte Vogel die geliehene Nadel zurückbrachte, war Henne nicht da. Also nahmen ihre Kinder die Nadel und spielten damit. Als sie keine Lust mehr am Spielen hatten, ließen sie die Nadel im Sand liegen.", "Später am Nachmittag kam Adler zurück. Sie fragte nach der Nadel, um einige Federn, die sich beim Flug gelockert hatten, zu reparieren. Henne sah auf dem Schrank nach. Sie sah in der Küche nach. Sie sah im Garten nach. Aber die Nadel war nirgends zu finden.", "„Gib mir bloß einen Tag“, bat Henne Adler. „Dann kannst du deinen Flügel reparieren und davonfliegen, um Essen zu holen.“ „Nur ein Tag“, sagte Adler, „Wenn du die Nadel bis dann nicht findest, musst du mir eins deiner Küken zur Wiedergutmachung geben.“", "Als Adler am nächsten Tag vorbeikam, fand sie Henne im Sand scharren, aber ohne Nadel. Daher ging Adler in den Sturzflug und schnappte sich eins der Küken. Sie trug es davon. Seitdem, immer wenn Adler auftaucht, sieht sie Henne im Sand auf der Suche nach der Nadel scharren.", "Wenn Adlers Flügel Schatten auf den Boden werfen, warnt Henne ihre Küken: „Meidet das freie und trockene Land.“ Und sie antworten: „Wir sind keine Narren. Wir werden laufen.“"];fetch("books/henne-und-adler/text/pages.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{if(Array.isArray(data.pages)){const values=data.pages.map(p=>p.text);if(values.length===10){henText=values;if(book==="henne"&&!reader.hidden)show()}}}).catch(()=>{});let book='ole',current=1,zoomed=false;
+let libraryUI=null;
 let shelfEntries=[],shelfPage=0,shelfCols=3,shelfRows=2;
 const bookInfo=Object.assign(Object.create(null),{ole:{pageCount:15,title:'Ole und der verschwundene Knopf',imagePattern:'images/{page:02d}.jpg',layout:'full-page'},henne:{pageCount:10,title:'Henne und Adler',imagePattern:'images/{page_plus_one:02d}.jpg',layout:'image-and-text'}});
 const bookFolder=Object.assign(Object.create(null),{ole:'ole',henne:'henne-und-adler'});const bookTexts=Object.create(null);
-const bookSpeech=Object.create(null);let speechAvailable=false,speechPreRendering=false,speechMode=null,speechRun=0;const preparedPages=new Set();
+const bookSpeech=Object.create(null);let speechAvailable=false,speechPreRendering=false,speechMode=null,speechRun=0;const preparedTexts=new Map();
+let preparationTimes=[];
+let preparationRunning=false;
 const pageFiles=Object.assign(Object.create(null),{ole:[],henne:[]});const MAX_PAGES=200;
 
 // SMB files remain content: no raw SMB/HTTP routes and no executable image formats.
@@ -22,7 +25,7 @@ function validSharedInfo(info){
  if(info.layout!==undefined&&!['full-page','image-and-text'].includes(info.layout))throw Error('Ungültiges Layout');
  if(info.text!==undefined&&(typeof info.text!=='string'||!/^text\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.text)||info.text.includes('..')))throw Error('Ungültiger Textpfad');
  if(info.tts!==undefined&&(typeof info.tts!=='string'||!/^tts\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.tts)||info.tts.includes('..')))throw Error('Ungültiger TTS-Pfad');
- return {title:info.title,cover:info.cover,imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,attribution:attributionInfo(info)};
+ return {title:info.title,cover:info.cover,coverText:typeof info.coverText==='string'?info.coverText:'',imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,attribution:attributionInfo(info)};
 }
 function speechLines(data){
  if(!Array.isArray(data?.pages))return [];
@@ -54,7 +57,7 @@ function speechForPage(which,page){
  const lines=bookSpeech[which]||[];
  const fallback=bookInfo[which].layout==='image-and-text'?
   (bookTexts[which]||(!sharedBooks[which]&&which==='henne'?henText:[])):[];
- return String(lines[page-1]||fallback[page-1]||'').trim();
+ return String(lines[page-1]||fallback[page-1]||'');
 }
 function pageSpeechText(){
  return reader.hidden||isAttributionPage()?'':speechForPage(book,current);
@@ -66,13 +69,51 @@ const speechButtons = {
 };
 function readablePage(){
  const text=pageSpeechText();
- return speechAvailable&&text&&Array.from(text).length<=600;
+ return speechAvailable&&Boolean(text.trim());
+}
+// Preserve every character, including whitespace and Unicode surrogate pairs.
+function splitSpeechText(text){
+ const characters=Array.from(text),blocks=[];
+ let offset=0;
+ while(offset<characters.length){
+  const window=characters.slice(offset,offset+500).join('');
+  let length=Array.from(window).length;
+  if(offset+length<characters.length){
+   let sentenceEnd=0;
+   for(const match of window.matchAll(/[.!?…]+["'»”’\)\]]*\s+/gu)){
+    sentenceEnd=Array.from(window.slice(0,match.index+match[0].length)).length;
+   }
+   if(sentenceEnd)length=sentenceEnd;
+   else{
+    const whitespace=window.match(/\s+\S*$/u);
+    if(whitespace&&whitespace.index>0){
+     length=Array.from(window.slice(0,whitespace.index+whitespace[0].match(/^\s+/u)[0].length)).length;
+    }
+   }
+  }
+  blocks.push(characters.slice(offset,offset+length).join(''));
+  offset+=length;
+ }
+ return blocks;
 }
 function updateSpeakControl(){
+ const linked=libraryUI?.readerState;
+ if(linked&&(linked.linked||linked.mode)){
+  $('speech-controls').hidden=reader.hidden;
+  for(const [mode,[id]] of Object.entries(speechButtons)){
+   const button=$(id),audioMode=mode==='continuous'?'on-turn':mode,active=linked.mode===audioMode;
+   button.hidden=mode==='on-turn';button.disabled=!linked.linked&&!active;
+   button.setAttribute('aria-pressed',String(active));
+   const label=active?'Hörspiel stoppen':audioMode==='manual'?'Hörspiel dieser Seite anhören':'Beim Blättern das Hörspiel wechseln';
+   button.setAttribute('aria-label',label);button.title=label;
+  }
+  return;
+ }
  const readable=readablePage();
  $('speech-controls').hidden=reader.hidden||(!readable&&!speechMode);
  for(const [mode,[id,label]] of Object.entries(speechButtons)){
   const button=$(id),active=speechMode===mode;
+  button.hidden=false;
   button.disabled=!readable&&!active;
   button.setAttribute('aria-pressed',String(active));
   button.setAttribute('aria-label',active?'Vorlesen stoppen':label);
@@ -80,14 +121,30 @@ function updateSpeakControl(){
  }
  if(!reader.hidden)prepareFollowingPages();
 }
-function prepareFollowingPages(){
- if(!speechAvailable||!speechPreRendering||!window.MuPiBoxSDK?.tts?.prepare)return;
- for(let page=current;page<=Math.min(getImageTotal(book),current+2);page++){
-  const text=speechForPage(book,page),key=book+':'+page;
-  if(!text||Array.from(text).length>600||preparedPages.has(key))continue;
-  preparedPages.add(key);
-  void window.MuPiBoxSDK.tts.prepare(text).catch(e=>console.warn('TTS-Vorbereitung fehlgeschlagen:',e));
+async function prepareFollowingPages(){
+ if(preparationRunning||!speechAvailable||!speechPreRendering||!window.MuPiBoxSDK?.tts?.prepare)return;
+ preparationRunning=true;
+ try{
+ const selectedBook=book,selectedPage=current,version=speechRun;
+ let requested=0;
+ for(let page=selectedPage;page<=Math.min(getImageTotal(selectedBook),selectedPage+2);page++){
+  for(const block of splitSpeechText(speechForPage(selectedBook,page))){
+   if(version!==speechRun||book!==selectedBook||current!==selectedPage||reader.hidden)return;
+   if(!block.trim()||preparedTexts.has(block))continue;
+   preparationTimes=preparationTimes.filter(time=>Date.now()-time<60000);
+   // Keep speculative work below the host's ten-requests-per-minute limit.
+   // speak() generates and caches every remaining block on demand.
+   if(requested>=3||preparationTimes.length>=10)return;
+   requested++;
+   preparationTimes.push(Date.now());
+   const pending=window.MuPiBoxSDK.tts.prepare(block);
+   preparedTexts.set(block,pending);
+   try{await pending}
+   catch(e){preparedTexts.delete(block);console.warn('TTS-Vorbereitung fehlgeschlagen:',e)}
+   if(preparedTexts.size>128)preparedTexts.delete(preparedTexts.keys().next().value);
+  }
  }
+ }finally{preparationRunning=false}
 }
 async function refreshSpeechAvailability(){
  try{
@@ -108,12 +165,23 @@ function haltSpeech({keepMode=false}={}){
 }
 async function readPageAloud(version){
  if(version!==speechRun||!readablePage())return;
- const text=pageSpeechText();
+ const blocks=splitSpeechText(pageSpeechText());
  updateSpeakControl();
  let finished=false;
  try{
-  const outcome=await window.MuPiBoxSDK.tts.speak(text,{waitForCompletion:true});
-  finished=outcome?.state==='completed';
+  for(const block of blocks){
+   if(version!==speechRun||reader.hidden)return;
+   if(!block.trim())continue;
+   const pending=preparedTexts.get(block);
+   if(pending)await pending.catch(()=>{});
+   if(version!==speechRun||reader.hidden)return;
+   // Clearing the previous request also resets the host's short cooldown.
+   await window.MuPiBoxSDK.tts.stop();
+   if(version!==speechRun||reader.hidden)return;
+   const outcome=await window.MuPiBoxSDK.tts.speak(block,{waitForCompletion:true});
+   finished=outcome?.state==='completed';
+   if(!finished)break;
+  }
  }catch(e){
   console.warn('Vorlesen nicht verfügbar:',e);
  }
@@ -126,6 +194,8 @@ async function readPageAloud(version){
  updateSpeakControl();
 }
 async function selectSpeechMode(mode){
+ if(libraryUI?.readerState?.linked||libraryUI?.readerState?.mode)return libraryUI.selectMode(mode);
+ libraryUI?.interrupt();
  if(speechMode===mode){await haltSpeech().done;return}
  if(!readablePage())return;
  speechMode=mode;
@@ -303,6 +373,7 @@ function fitHenneText(){
   }
 }
 function show(){
+ void libraryUI?.refresh();
  releasePage();
  if(isAttributionPage()){renderPage('');return}
  $('attribution-page').hidden=true;
@@ -317,7 +388,7 @@ function show(){
  }else renderPage(pagePath(book,current));
 }
 function renderPage(resolved){let total=getTotal();if(isAttributionPage()){renderAttribution();updatePageControls();return}if(bookInfo[book].layout!=='image-and-text'){let src=resolved;if(src)$('page').src=src;else $('page').removeAttribute('src');$('page').hidden=false;$('henne-page').hidden=true;$('backdrop').style.backgroundImage=src?'url("'+src+'")':'none';$('credits').hidden=true;}else{$('page').hidden=true;$('henne-page').hidden=false;if(resolved)$('henne-image').src=resolved;else $('henne-image').removeAttribute('src');$('henne-image').onload=()=>requestAnimationFrame(fitHenneText);$('henne-text').innerHTML='';const textInner=document.createElement('div');textInner.id='henne-text-inner';textInner.textContent=(bookTexts[book]||(sharedBooks[book]?[]:henText))[current-1]||'';$('henne-text').appendChild(textInner);$('credits').hidden=book!=='henne';requestAnimationFrame(fitHenneText);}updatePageControls()}
-function updatePageControls(){const total=getTotal();$('counter').textContent=current+' / '+total;$('prev').disabled=current===1;$('next').disabled=current===total;viewport.scrollTop=0;viewport.scrollLeft=0;if(bookInfo[book].layout==='image-and-text')requestAnimationFrame(fitHenneText);updateSpeakControl()}function zoom(on){zoomed=on;viewport.classList.toggle('zoom',on);reader.classList.toggle('zoomed',on);$('zoom').textContent=on?'⊟ Ganz':'⌕ Zoom';viewport.scrollTop=0;viewport.scrollLeft=0;if(!on&&bookInfo[book].layout==='image-and-text')requestAnimationFrame(fitHenneText)}async function open(which){void haltSpeech();void refreshSpeechAvailability();++shelfLoad;book=which;current=1;shelf.hidden=true;reader.hidden=false;$('app-exit').hidden=true;reader.classList.toggle('henne',bookInfo[book].layout==='image-and-text');$('reader-title').textContent=bookInfo[which].title;zoom(false);show();try{await loadBookInfo(which);await scanPages(which)}catch(e){console.warn('Buch nicht vollständig geladen:',which,e)}if(book!==which||reader.hidden)return;$('reader-title').textContent=bookInfo[which].title;show()}
+function updatePageControls(){const total=getTotal();$('counter').textContent=current+' / '+total;$('prev').disabled=current===1;$('next').disabled=current===total;viewport.scrollTop=0;viewport.scrollLeft=0;if(bookInfo[book].layout==='image-and-text')requestAnimationFrame(fitHenneText);updateSpeakControl()}function zoom(on){zoomed=on;viewport.classList.toggle('zoom',on);reader.classList.toggle('zoomed',on);$('zoom').textContent=on?'⊟ Ganz':'⌕ Zoom';viewport.scrollTop=0;viewport.scrollLeft=0;if(!on&&bookInfo[book].layout==='image-and-text')requestAnimationFrame(fitHenneText)}async function open(which){libraryUI?.cancel();void haltSpeech();void refreshSpeechAvailability();++shelfLoad;book=which;current=1;shelf.hidden=true;reader.hidden=false;$('app-exit').hidden=true;reader.classList.toggle('henne',bookInfo[book].layout==='image-and-text');$('reader-title').textContent=bookInfo[which].title;zoom(false);show();try{await loadBookInfo(which);await scanPages(which)}catch(e){console.warn('Buch nicht vollständig geladen:',which,e)}if(book!==which||reader.hidden)return;$('reader-title').textContent=bookInfo[which].title;show()}
 async function loadShelf(){
  const generation=++shelfLoad;
  const holder=document.querySelector('#shelf .books');
@@ -344,7 +415,7 @@ async function loadShelf(){
    bookFolder[folder]=folder;
    bookInfo[folder]={title:info.title,pageCount:1,imagePattern:info.imagePattern||'images/{page:02d}.jpg',layout:info.layout||'full-page',attribution:attributionInfo(info)};
    pageFiles[folder]=[];
-   shelfEntries.push({folder,title:info.title,cover});
+   shelfEntries.push({folder,title:info.title,cover,coverText:typeof info.coverText==='string'?info.coverText:''});
   }
   if(!shelfEntries.length)throw Error('Keine gültigen Bücher gefunden');
   shelfPage=Math.min(shelfPage,Math.ceil(shelfEntries.length/booksPerPage())-1);
@@ -359,6 +430,22 @@ function measureShelf(){
  shelfRows=h<315?1:2;
  document.documentElement.style.setProperty('--shelf-cols',shelfCols);
  document.documentElement.style.setProperty('--shelf-rows',shelfRows);
+}
+async function readCoverAloud(entry,button,generation){
+ const text=(entry.info?.coverText||entry.coverText||'').trim()||entry.title;
+ const run=haltSpeech();await run.done;
+ if(run.version!==speechRun||generation!==coverRender||!reader.hidden)return;
+ try{
+  const sdk=window.MuPiBoxSDK;
+  const status=await sdk?.tts?.status();
+  if(!status?.available||run.version!==speechRun||generation!==coverRender||!reader.hidden)return;
+  button.classList.add('cover-speaking');
+  for(const block of splitSpeechText(text)){
+   if(run.version!==speechRun||generation!==coverRender||!reader.hidden)break;
+   await sdk.tts.speak(block,{waitForCompletion:true});
+  }
+ }catch(error){console.warn('Cover konnte nicht vorgelesen werden:',error)}
+ finally{button.classList.remove('cover-speaking')}
 }
 function renderShelf(){
  releaseCovers();const generation=coverRender;
@@ -387,7 +474,19 @@ function renderShelf(){
      btn.style.setProperty('--spine-height',img.offsetHeight+'px');
    };
    img.addEventListener('load',()=>requestAnimationFrame(fitSpine),{once:true});
-   btn.appendChild(img);btn.onclick=()=>{if(Date.now()-lastShelfSwipe>350)open(entry.folder)};slot.appendChild(btn);
+   let pressTimer=null,pressStart=null,held=false;
+   const cancelPress=()=>{if(pressTimer!==null)clearTimeout(pressTimer);pressTimer=null;pressStart=null;};
+   btn.addEventListener('pointerdown',event=>{
+    cancelPress();held=false;
+    if(event.isPrimary===false||event.button>0)return;
+    pressStart={x:event.clientX,y:event.clientY};
+    pressTimer=setTimeout(()=>{pressTimer=null;pressStart=null;if(generation!==coverRender||!btn.isConnected||!reader.hidden)return;held=true;void readCoverAloud(entry,btn,generation);},650);
+   });
+   btn.addEventListener('pointermove',event=>{if(pressStart&&Math.hypot(event.clientX-pressStart.x,event.clientY-pressStart.y)>12)cancelPress();});
+   for(const name of ['pointerup','pointercancel','pointerleave','lostpointercapture'])btn.addEventListener(name,cancelPress);
+   btn.addEventListener('contextmenu',event=>event.preventDefault());
+   img.draggable=false;
+   btn.appendChild(img);btn.onclick=()=>{cancelPress();if(held){held=false;return}if(Date.now()-lastShelfSwipe>350)open(entry.folder)};slot.appendChild(btn);
    requestAnimationFrame(fitSpine);
   }
   holder.appendChild(slot);
@@ -402,6 +501,7 @@ let touchStart=null,lastShelfSwipe=0;
 shelf.addEventListener('touchstart',e=>{if(e.touches.length===1)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
 shelf.addEventListener('touchend',e=>{if(!touchStart||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4){lastShelfSwipe=Date.now();changeShelfPage(dx<0?1:-1)}},{passive:true});
 $('app-exit').onclick=async()=>{
+ libraryUI?.cancel();
  const button=$('app-exit');
  if(button.disabled)return;
  button.disabled=true;
@@ -412,12 +512,20 @@ $('app-exit').onclick=async()=>{
  }catch(e){console.warn('Rückkehr zur MuPiBox fehlgeschlagen:',e)}
  finally{button.disabled=false}
 };
+if(window.BookLibraryUI)libraryUI=window.BookLibraryUI.create({
+ sdk:window.MuPiBoxSDK,
+ getBooks:()=>shelfEntries.map(entry=>({id:entry.folder,title:entry.title})),
+ prepareBook:async id=>{if(!bookInfo[id])throw Error('Buch nicht mehr vorhanden. Bitte Regal neu laden.');await loadBookInfo(id);await scanPages(id);return {title:bookInfo[id].title,pages:[...(pageFiles[id]||[])]};},
+ getCurrent:()=>reader.hidden||isAttributionPage()?null:{id:book,path:pagePath(book,current)},
+ beforePlayback:()=>haltSpeech().done,
+ onReaderChange:()=>updateSpeakControl()
+});
 loadShelf();void refreshSpeechAvailability();
 window.MuPiBoxSDK?.on?.('lifecycle.pause',()=>{void haltSpeech()});
 for(const [mode,[id]] of Object.entries(speechButtons)){
  $(id).onclick=()=>selectSpeechMode(mode);
 }
-$('back').onclick=()=>{void haltSpeech();releasePage();$('page').removeAttribute('src');$('henne-image').removeAttribute('src');$('backdrop').style.backgroundImage='none';reader.hidden=true;shelf.hidden=false;$('app-exit').hidden=false;loadShelf()};
+$('back').onclick=()=>{libraryUI?.cancel();void haltSpeech();releasePage();$('page').removeAttribute('src');$('henne-image').removeAttribute('src');$('backdrop').style.backgroundImage='none';reader.hidden=true;shelf.hidden=false;$('app-exit').hidden=false;loadShelf()};
 function turn(d){
  const n=Math.max(1,Math.min(getTotal(),current+d));
  if(n===current)return;

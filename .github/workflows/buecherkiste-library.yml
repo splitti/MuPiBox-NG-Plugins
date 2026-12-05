@@ -1,0 +1,40 @@
+name: Buecherkiste library integration
+on:
+  push:
+    branches: ['feature/buecherkiste-*']
+  pull_request:
+    paths:
+      - 'examples/Buecherkiste/**'
+      - 'tests/test_buecherkiste*'
+      - '.github/workflows/buecherkiste-library.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test library, recorder and reading regressions
+        run: |
+          node --check examples/Buecherkiste/book-library.js
+          node --check examples/Buecherkiste/book-library-ui.js
+          node --check examples/Buecherkiste/app.js
+          node --test tests/test_buecherkiste_page_audio.cjs tests/test_buecherkiste_library.cjs tests/test_buecherkiste_shared.js tests/test_buecherkiste_recording.cjs tests/test_buecherkiste_recording_ui.cjs tests/test_buecherkiste_admin_store.cjs tests/test_sdk_platform.js
+      - name: Exercise picker in opaque browser sandbox
+        env:
+          MUPIBOX_RUN_BROWSER_SMOKE: '1'
+        run: |
+          command -v google-chrome || command -v chromium
+          python3 -m unittest discover -s tests -p test_buecherkiste_library_browser.py -v
+      - name: Build and validate package
+        run: |
+          python3 tools/mupiapp.py pack examples/Buecherkiste dist/Buecherkiste-1.2.0-beta.14.mupiapp --exclude README.md
+          python3 tools/mupiapp.py validate dist/Buecherkiste-1.2.0-beta.14.mupiapp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Buecherkiste-library-beta14
+          path: dist/Buecherkiste-1.2.0-beta.14.mupiapp
