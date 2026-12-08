@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Phoniebox-Emulator · Verwaltung</title><link rel="stylesheet" href="panel.css"><link rel="stylesheet" href="style.css"></head>
+<body><header><div><h1>Phoniebox-Emulator</h1><p>Deine Frontplatte, so wie du sie magst.</p></div><button id="reload" type="button">Neu laden</button></header>
+<main class="editor"><aside><h2>Vorschau</h2><div id="preview" class="button-board" role="group" aria-label="Vorschau der Frontplatte"></div><p>Die Vorschau verändert weder Titel noch Lautstärke.</p><div class="general"><label>Hintergrund<input id="background" type="color"></label><label class="check"><input id="symbols" type="checkbox"> Symbole auf den Tasten anzeigen</label></div></aside>
+<section aria-label="Tasten bearbeiten"><h2>Tasten gestalten</h2><div id="fields"></div><button id="reset" type="button">Standardbelegung laden</button><p class="hint">Grün: zurück · Gelb: Play/Pause · Rot: weiter · Blau: leiser · Weiß: lauter.</p></section></main>
+<footer><p id="message" role="status" aria-live="polite">Einstellungen werden geladen …</p><button id="save" type="button" disabled>Änderungen speichern</button></footer>
+<dialog id="discard"><h2>Ungespeicherte Änderungen</h2><p>Neu laden verwirft deine Änderungen an Form, Farbe und Funktion.</p><div><button id="keep" type="button">Weiter bearbeiten</button><button id="discard-confirm" type="button">Neu laden</button></div></dialog>
+<script src="model.js"></script><script src="view.js"></script><script src="app.js"></script></body></html>

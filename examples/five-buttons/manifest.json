@@ -1,0 +1,395 @@
+{
+  "apiVersion": "1",
+  "id": "community.five-buttons",
+  "name": "Phoniebox-Emulator",
+  "version": "0.1.0-beta.2",
+  "description": "Die klassische Frontplatte mit fünf bunten Tasten als Touch-Fernbedienung für den MuPiBox-Player.",
+  "author": "Striker62",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "tools",
+  "icon": "assets/icon.png",
+  "cover": "assets/cover.png",
+  "permissions": [
+    "storage",
+    "playback-control"
+  ],
+  "permissionReasons": {
+    "storage": "Liest und erhält die in der Verwaltung festgelegten Farben, Formen und Tastenfunktionen.",
+    "playback-control": "Steuert auf Tastendruck den MuPiBox-Player: Titel wechseln, Play/Pause, Lautstärke und optional Stopp.",
+    "admin.settings.read": "Lädt ausschließlich die Einstellungen dieser Fünf-Tasten-App.",
+    "admin.settings.write": "Speichert die von dir gewählte Gestaltung und Belegung revisionsgeprüft."
+  },
+  "adminSettings": {
+    "title": "Phoniebox-Emulator · Gestaltung und Belegung",
+    "fields": [
+      {
+        "key": "symbols",
+        "type": "boolean",
+        "label": "Symbole auf den Tasten",
+        "default": false,
+        "group": "Darstellung"
+      },
+      {
+        "key": "background",
+        "type": "string",
+        "label": "Hintergrundfarbe (#RRGGBB)",
+        "default": "#191b1d",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Darstellung"
+      },
+      {
+        "key": "color_0",
+        "type": "string",
+        "label": "Farbe (#RRGGBB)",
+        "default": "#19aa83",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Oben links"
+      },
+      {
+        "key": "shape_0",
+        "type": "select",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          {
+            "value": "round",
+            "label": "Rund"
+          },
+          {
+            "value": "rounded",
+            "label": "Abgerundet"
+          },
+          {
+            "value": "square",
+            "label": "Eckig"
+          }
+        ],
+        "group": "Oben links"
+      },
+      {
+        "key": "action_0",
+        "type": "select",
+        "label": "Funktion",
+        "default": "previous",
+        "options": [
+          {
+            "value": "previous",
+            "label": "Vorheriger Titel"
+          },
+          {
+            "value": "play_pause",
+            "label": "Play / Pause"
+          },
+          {
+            "value": "next",
+            "label": "Nächster Titel"
+          },
+          {
+            "value": "volume_down",
+            "label": "Leiser"
+          },
+          {
+            "value": "volume_up",
+            "label": "Lauter"
+          },
+          {
+            "value": "stop",
+            "label": "Stopp"
+          },
+          {
+            "value": "none",
+            "label": "Ohne Funktion"
+          }
+        ],
+        "group": "Oben links"
+      },
+      {
+        "key": "color_1",
+        "type": "string",
+        "label": "Farbe (#RRGGBB)",
+        "default": "#f2ca19",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Oben Mitte"
+      },
+      {
+        "key": "shape_1",
+        "type": "select",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          {
+            "value": "round",
+            "label": "Rund"
+          },
+          {
+            "value": "rounded",
+            "label": "Abgerundet"
+          },
+          {
+            "value": "square",
+            "label": "Eckig"
+          }
+        ],
+        "group": "Oben Mitte"
+      },
+      {
+        "key": "action_1",
+        "type": "select",
+        "label": "Funktion",
+        "default": "play_pause",
+        "options": [
+          {
+            "value": "previous",
+            "label": "Vorheriger Titel"
+          },
+          {
+            "value": "play_pause",
+            "label": "Play / Pause"
+          },
+          {
+            "value": "next",
+            "label": "Nächster Titel"
+          },
+          {
+            "value": "volume_down",
+            "label": "Leiser"
+          },
+          {
+            "value": "volume_up",
+            "label": "Lauter"
+          },
+          {
+            "value": "stop",
+            "label": "Stopp"
+          },
+          {
+            "value": "none",
+            "label": "Ohne Funktion"
+          }
+        ],
+        "group": "Oben Mitte"
+      },
+      {
+        "key": "color_2",
+        "type": "string",
+        "label": "Farbe (#RRGGBB)",
+        "default": "#ed233d",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Oben rechts"
+      },
+      {
+        "key": "shape_2",
+        "type": "select",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          {
+            "value": "round",
+            "label": "Rund"
+          },
+          {
+            "value": "rounded",
+            "label": "Abgerundet"
+          },
+          {
+            "value": "square",
+            "label": "Eckig"
+          }
+        ],
+        "group": "Oben rechts"
+      },
+      {
+        "key": "action_2",
+        "type": "select",
+        "label": "Funktion",
+        "default": "next",
+        "options": [
+          {
+            "value": "previous",
+            "label": "Vorheriger Titel"
+          },
+          {
+            "value": "play_pause",
+            "label": "Play / Pause"
+          },
+          {
+            "value": "next",
+            "label": "Nächster Titel"
+          },
+          {
+            "value": "volume_down",
+            "label": "Leiser"
+          },
+          {
+            "value": "volume_up",
+            "label": "Lauter"
+          },
+          {
+            "value": "stop",
+            "label": "Stopp"
+          },
+          {
+            "value": "none",
+            "label": "Ohne Funktion"
+          }
+        ],
+        "group": "Oben rechts"
+      },
+      {
+        "key": "color_3",
+        "type": "string",
+        "label": "Farbe (#RRGGBB)",
+        "default": "#139cdc",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Unten links"
+      },
+      {
+        "key": "shape_3",
+        "type": "select",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          {
+            "value": "round",
+            "label": "Rund"
+          },
+          {
+            "value": "rounded",
+            "label": "Abgerundet"
+          },
+          {
+            "value": "square",
+            "label": "Eckig"
+          }
+        ],
+        "group": "Unten links"
+      },
+      {
+        "key": "action_3",
+        "type": "select",
+        "label": "Funktion",
+        "default": "volume_down",
+        "options": [
+          {
+            "value": "previous",
+            "label": "Vorheriger Titel"
+          },
+          {
+            "value": "play_pause",
+            "label": "Play / Pause"
+          },
+          {
+            "value": "next",
+            "label": "Nächster Titel"
+          },
+          {
+            "value": "volume_down",
+            "label": "Leiser"
+          },
+          {
+            "value": "volume_up",
+            "label": "Lauter"
+          },
+          {
+            "value": "stop",
+            "label": "Stopp"
+          },
+          {
+            "value": "none",
+            "label": "Ohne Funktion"
+          }
+        ],
+        "group": "Unten links"
+      },
+      {
+        "key": "color_4",
+        "type": "string",
+        "label": "Farbe (#RRGGBB)",
+        "default": "#eeeeea",
+        "minLength": 7,
+        "maxLength": 7,
+        "group": "Unten rechts"
+      },
+      {
+        "key": "shape_4",
+        "type": "select",
+        "label": "Form",
+        "default": "round",
+        "options": [
+          {
+            "value": "round",
+            "label": "Rund"
+          },
+          {
+            "value": "rounded",
+            "label": "Abgerundet"
+          },
+          {
+            "value": "square",
+            "label": "Eckig"
+          }
+        ],
+        "group": "Unten rechts"
+      },
+      {
+        "key": "action_4",
+        "type": "select",
+        "label": "Funktion",
+        "default": "volume_up",
+        "options": [
+          {
+            "value": "previous",
+            "label": "Vorheriger Titel"
+          },
+          {
+            "value": "play_pause",
+            "label": "Play / Pause"
+          },
+          {
+            "value": "next",
+            "label": "Nächster Titel"
+          },
+          {
+            "value": "volume_down",
+            "label": "Leiser"
+          },
+          {
+            "value": "volume_up",
+            "label": "Lauter"
+          },
+          {
+            "value": "stop",
+            "label": "Stopp"
+          },
+          {
+            "value": "none",
+            "label": "Ohne Funktion"
+          }
+        ],
+        "group": "Unten rechts"
+      }
+    ]
+  },
+  "admin": {
+    "entry": "admin/index.html",
+    "capabilities": [
+      "settings.read",
+      "settings.write"
+    ]
+  },
+  "display": {
+    "orientation": "any",
+    "minWidth": 320,
+    "minHeight": 320,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  }
+}

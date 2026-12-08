@@ -1,0 +1,37 @@
+name: Five Buttons integration
+on:
+  push:
+    branches: ['feature/five-buttons*']
+  pull_request:
+    paths: ['examples/five-buttons/**', 'tests/test_five_buttons*', '.github/workflows/five-buttons.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test actions, settings and lifecycle
+        run: |
+          node --check examples/five-buttons/app.js
+          node --check examples/five-buttons/admin/app.js
+          node --test tests/test_five_buttons.cjs tests/test_sdk_platform.js
+          cmp sdk/mupibox-sdk.js examples/five-buttons/mupibox-sdk.js
+      - name: Test real runtime and administration in browser sandbox
+        env:
+          MUPIBOX_RUN_BROWSER_SMOKE: '1'
+        run: python -m unittest discover -s tests -p test_five_buttons_browser.py -v
+      - name: Build package
+        run: |
+          python tools/mupiapp.py pack examples/five-buttons dist/Phoniebox-Emulator-0.1.0-beta.2.mupiapp --exclude README.md
+          python tools/mupiapp.py validate dist/Phoniebox-Emulator-0.1.0-beta.2.mupiapp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Five-Buttons-test-package
+          path: |
+            dist/Phoniebox-Emulator-0.1.0-beta.2.mupiapp
+            dist/five-buttons-*.png

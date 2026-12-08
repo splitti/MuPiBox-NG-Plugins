@@ -1,0 +1,15 @@
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#101113;color:#fff}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:radial-gradient(ellipse at 45% 15%,#292b2e,#101113 80%)}
+main{height:100%;display:flex;align-items:center;justify-content:center;padding:56px 18px 42px}
+.button-board{--panel-color:#191b1d;--size:min(21vw,27vh,150px);width:min(92vw,740px);height:min(74vh,480px);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 0;align-items:center;justify-items:center;padding:18px;border-radius:26px;background:repeating-linear-gradient(130deg,#ffffff03 0 1px,transparent 1px 4px),var(--panel-color);box-shadow:inset 0 2px 3px #ffffff18,inset 0 -3px 4px #0006,0 12px 30px #0005;border:1px solid #ffffff0d}
+.arcade-button{grid-column:span 2;width:var(--size);height:var(--size);min-width:52px;min-height:52px;display:grid;place-items:center;position:relative;padding:0;border:1px solid #0006;background:var(--paint);color:var(--ink);box-shadow:0 6px 1px #0007,0 10px 15px #0007,inset 0 3px 2px #ffffff70,inset 0 -4px 2px #0004;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 70ms,box-shadow 70ms;user-select:none}
+.arcade-button:nth-child(4){grid-column:2 / span 2}.arcade-button:nth-child(5){grid-column:4 / span 2}
+.arcade-button.round,.round .button-face{border-radius:50%}.arcade-button.rounded,.rounded .button-face{border-radius:24%}.arcade-button.square,.square .button-face{border-radius:5%}
+.button-face{width:80%;height:80%;display:grid;place-items:center;background:linear-gradient(145deg,#ffffff28,transparent 50%,#00000012),var(--paint);border:1px solid #0002;box-shadow:inset 0 2px 3px #ffffff60,0 2px 3px #0004;pointer-events:none}
+.button-face svg{width:43%;height:43%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.arcade-button:active{transform:translateY(4px);box-shadow:0 2px 1px #0007,0 4px 6px #0006,inset 0 1px 2px #ffffff50}
+.arcade-button:focus-visible,.exit:focus-visible{outline:3px solid white;outline-offset:6px}.arcade-button:disabled{cursor:default}
+.exit{position:fixed;top:10px;left:12px;width:44px;height:44px;border:1px solid #ffffff35;background:#1a1d2080;border-radius:13px;font-size:36px;color:#ddd;line-height:1;z-index:2;cursor:pointer}
+#status{position:fixed;bottom:6px;left:16px;right:16px;text-align:center;margin:0;font-size:13px;line-height:1.3;color:#ddd;pointer-events:none}#status.error{color:#ffd2c9;background:#261a18e8;border-radius:10px;padding:8px}#status:empty{display:none}
+@media(orientation:portrait){.button-board{--size:min(23vw,21vh);height:60vh;padding:14px 5px;width:95vw;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.arcade-button{transition:none}}

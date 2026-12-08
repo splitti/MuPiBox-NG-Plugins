@@ -70,6 +70,7 @@ The page runs in an opaque-origin iframe and calls only the host-provided
 operations. Optional `permissionReasons` explain requested permission
 grants to the user. [German security, API and AI developer guide](admin-pages-ai-guide.de.md).
 Since NG Alpha 87, `admin.capabilities` may include `audio.record`, with a required `permissionReasons["admin.audio.record"]`, `shared-assets` and scoped directories. [Recording API and demo](community-admin-audio-recording.md).
+On hosts supporting `admin.library.read`, the `library.read` admin capability requires a nonempty `permissionReasons["admin.library.read"]` and explicit approval. It exposes only indexed local/NAS media references, not filesystem paths or write access.
 
 **Compatibility:** An app supporting API `1` must not assume later additions or the presence of a physical controller. A host must reject unsupported API versions and unknown permission names, and may deny any requested privilege.
 
