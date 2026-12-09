@@ -1,0 +1,11 @@
+[Unit]
+Description=MuPiBox-NG Audiobookshelf Library Sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/lib/mupibox-ng/audiobookshelf-sync.py
+ExecStartPost=/bin/chown -R mupibox:mupibox /srv/mupibox/music/Audiobookshelf
+Nice=10
+IOSchedulingClass=idle

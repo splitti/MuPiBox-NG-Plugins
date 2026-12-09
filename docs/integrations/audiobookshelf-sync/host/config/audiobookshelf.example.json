@@ -1,0 +1,11 @@
+{
+  "server_url": "http://audiobookshelf.local:13378",
+  "api_token": "REPLACE_WITH_USER_API_TOKEN",
+  "mode": "stream",
+  "cache_on_play": true,
+  "music_root": "/srv/mupibox/music",
+  "target_category": "Audiobookshelf",
+  "library_ids": [],
+  "filter_collection": "",
+  "prune_removed": true
+}

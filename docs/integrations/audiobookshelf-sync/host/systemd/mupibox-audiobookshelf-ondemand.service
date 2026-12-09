@@ -1,0 +1,15 @@
+[Unit]
+Description=MuPiBox-NG Audiobookshelf On-Demand Offline Cache
+After=network-online.target mupibox-ng.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mupibox
+Group=mupibox
+ExecStart=/usr/bin/python3 /usr/local/lib/mupibox-ng/audiobookshelf-ondemand.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

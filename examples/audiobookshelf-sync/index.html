@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Audiobookshelf Sync</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="card">
+    <h1>Audiobookshelf On-Demand Cache</h1>
+    <p class="subtitle">Speicherschonende Hörbuch-Integration für MuPiBox-NG</p>
+    <div class="grid">
+      <div class="box">
+        <h2>15s-Stub-Sync</h2>
+        <p>Synchronisiert freigegebene Hörbücher inklusive Cover als kleine Platzhalter (<code>audiobookshelf-sync.py</code>).</p>
+      </div>
+      <div class="box">
+        <h2>On-Demand Caching</h2>
+        <p>Lädt Track 1 beim Antippen sofort in <code>mpv</code> und speichert weitere Kapitel im Hintergrund.</p>
+      </div>
+      <div class="box">
+        <h2>NAS- & Offline-Schutz</h2>
+        <p>Überspringt Syncs bei schlafendem NAS und schützt fertig geladene Offline-Hörbücher beim Bereinigen.</p>
+      </div>
+    </div>
+    <p class="hint">Installation &amp; Systemd-Units im Paketordner <code>host/</code>.</p>
+  </main>
+  <script src="mupibox-sdk.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
