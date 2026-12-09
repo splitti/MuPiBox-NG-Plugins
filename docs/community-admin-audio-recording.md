@@ -141,3 +141,22 @@ App-ID. Der Packer und das öffentliche Schema berücksichtigen die neue Capabil
 - App-eigene Pfade, revisionsgeprüfte Änderungen und Dateikontingente gelten.
 - Hardware-Abnahme ausstehend: PC-/USB-Mikrofon, Codec, Aufnahme/Anhören,
   Abziehen des Mikrofons, Rechteentzug, Browserwechsel und Neustart testen.
+
+## Live-Pegel der Box (kommende NG-Alpha)
+
+`getRecordingStatus()` enthält zusätzlich `level` während einer bestätigten
+Box-Aufnahme. Der Wert kann bis zum ersten Messfenster, bei Browser-Aufnahmen,
+bei abgebrochener Aufnahme oder bei veralteten Messdaten `null` sein.
+
+```js
+const {state, durationMs, level} = await MuPiBoxAdminSDK.audio.getRecordingStatus();
+if (level) {
+  const {rmsDbfs, peakDbfs, clipping} = level;
+  // dBFS: -120 (Stille) bis 0 (Vollaussteuerung).
+  // clipping: Peak ab -0,1 dBFS; Warnindikator, keine sichere Verzerrungsdiagnose.
+}
+```
+
+Während aktiver Aufnahme maximal etwa 10 Hz abfragen, nicht überlappend.
+Die Box berechnet den Pegel aus dem bereits laufenden FFmpeg-Aufnahmestrom.
+Keine zweite Mikrofonöffnung, keine Audio-Rohdaten, kein zusätzliches Recht.

@@ -439,6 +439,33 @@
 
   const playback = Object.freeze({
     async status() { return invoke('playback.status', {}); },
+    // Wait for genuine EOF of this app-owned selection; never guess from duration.
+    // Poll only while a consumer is waiting and never overlap host calls.
+    async waitForEnd(session, trackId, {signal} = {}) {
+      if (!Number.isSafeInteger(session) || session <= 0 ||
+          typeof trackId !== 'string' || !/^[0-9a-f]{32}$/i.test(trackId))
+        throw new TypeError('invalid playback completion reference');
+      if (signal?.aborted || global.document?.hidden) return {cancelled:true};
+      const caps = await sdk.capabilities();
+      if (!caps.playbackEndedHistory || !caps.methods?.some(m => m.method==='playback.status' && m.available))
+        throw new Error('Playback completion unavailable or not approved');
+      while (!signal?.aborted && !global.document?.hidden) {
+        const status = await playback.status();
+        if (signal?.aborted || global.document?.hidden || status?.session !== session) return {cancelled:true};
+        const event = status.ended?.find(e => e.session===session && e.track_id===trackId);
+        if (event) return {event:'playback.ended', ...event};
+        if (status.track_id && status.track_id !== trackId) return {cancelled:true};
+        if (status.state === 'error') throw new Error('Playback failed');
+        await new Promise(resolve => {
+          let timer;
+          const done=()=>{clearTimeout(timer);signal?.removeEventListener('abort',done);resolve()};
+          timer=setTimeout(done,500);
+          signal?.addEventListener('abort',done,{once:true});
+          if(signal?.aborted)done();
+        });
+      }
+      return {cancelled:true};
+    },
     async queue() { return invoke('playback.queue', {}); },
     async transport(action) {
       if (!['play_pause', 'next', 'previous', 'volume_up', 'volume_down'].includes(action))
@@ -480,6 +507,13 @@
       if (typeof query !== 'string' || query.length > 80) throw new TypeError('invalid library query');
       return invoke('library.folders', {query, offset, limit});
     },
+    async search(query = '', offset = 0, limit = 50) {
+      return library.folders(query, offset, limit);
+    },
+    async cover(folderId) {
+      checkLibraryId(folderId);
+      return invoke('library.cover', {folder_id:folderId});
+    },
     async tracks(folderId, offset = 0, limit = 50) {
       checkLibraryId(folderId); checkLibraryPage(offset,limit);
       return invoke('library.tracks', {folder_id:folderId, offset, limit});
@@ -490,14 +524,23 @@
       const payload = index === undefined ? {folder_id:folderId} : {folder_id:folderId,index};
       if (reference !== undefined) {
         if (index === undefined || !reference || typeof reference !== 'object' ||
-            Object.keys(reference).some(k => !['track_id','revision'].includes(k)) ||
+            Object.keys(reference).some(k => !['track_id','revision','single'].includes(k)) ||
+            (reference.single !== undefined && typeof reference.single !== 'boolean') ||
             typeof reference.track_id !== 'string' || !/^[0-9a-f]{32}$/i.test(reference.track_id) ||
             typeof reference.revision !== 'string' || !/^[0-9a-f]{32}$/i.test(reference.revision))
           throw new TypeError('invalid indexed library reference');
         payload.track_id = reference.track_id;
         payload.revision = reference.revision;
+        if(reference.single===true)payload.single=true;
       }
       return invoke('library.play', payload);
+    },
+    async playSingle(folderId,index,reference) {
+      if (!reference || typeof reference !== 'object' || Array.isArray(reference))
+        throw new TypeError('indexed library reference required');
+      const caps=await sdk.capabilities();
+      if (!caps.librarySingleTrack) throw new Error('Single-track playback unavailable');
+      return library.play(folderId,index,{...reference,single:true});
     }
   });
 

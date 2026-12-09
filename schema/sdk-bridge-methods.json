@@ -37,6 +37,7 @@
     "homeassistant.list",
     "host.capabilities",
     "host.context",
+    "library.cover",
     "library.folders",
     "library.play",
     "library.tracks",

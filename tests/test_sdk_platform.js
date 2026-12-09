@@ -194,3 +194,38 @@ test('SDK 1.2 library uses bounded pages and opaque IDs, never paths', async () 
   await assert.rejects(sdk.library.play(id,2,{track_id:id}),{name:'TypeError'});
   assert.equal(calls.length,6);
 });
+
+test('single-track playback requires a capable host and a guarded reference', async () => {
+  const calls=[];
+  const id='1234567890abcdef1234567890abcdef';
+  const revision='abcdef1234567890abcdef1234567890';
+  const window={console,navigator:{language:'de'},addEventListener(){},__MUPIBOX_BRIDGE__:{
+    invoke:async(method,payload)=>{
+      calls.push({method,payload});
+      if(method==='host.capabilities')return {librarySingleTrack:true,playbackEndedHistory:true,methods:[{method:'playback.status',available:true}]};
+      if(method==='library.play')return {session:17};
+      if(method==='playback.status')return {session:17,ended:[{session:16,track_id:id,sequence:1},{session:17,track_id:id,sequence:2}]};
+      return {image:null};
+    },subscribe(){return ()=>{};}
+  }};
+  vm.runInNewContext(source,{window,console,setTimeout,clearTimeout});
+  const sdk=window.MuPiBoxSDK;
+  const start=await sdk.library.playSingle(id,0,{track_id:id,revision});
+  assert.equal(start.session,17);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls[1])),{method:'library.play',payload:{folder_id:id,index:0,track_id:id,revision,single:true}});
+  const ended=await sdk.playback.waitForEnd(start.session,id);
+  assert.equal(ended.event,'playback.ended');
+  assert.equal(ended.sequence,2);
+  assert.equal((await sdk.playback.waitForEnd(18,id)).cancelled,true);
+  const controller=new AbortController();controller.abort();
+  assert.equal((await sdk.playback.waitForEnd(17,id,{signal:controller.signal})).cancelled,true);
+  await sdk.library.cover(id);
+  await sdk.library.search('book',0,10);
+  assert.deepEqual(JSON.parse(JSON.stringify(calls.slice(-2))),[
+    {method:'library.cover',payload:{folder_id:id}},
+    {method:'library.folders',payload:{query:'book',offset:0,limit:10}}
+  ]);
+  await assert.rejects(sdk.library.cover('../etc'),{name:'TypeError'});
+  await assert.rejects(sdk.library.playSingle(id,0,{track_id:id}),{name:'TypeError'});
+  await assert.rejects(loadSDK().sdk.library.playSingle(id,0,{track_id:id,revision}),/unavailable/);
+});

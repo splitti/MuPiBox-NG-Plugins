@@ -58,3 +58,13 @@ stops the process after two seconds without preview requests, and cancels
 on session revocation. Do not keep polling while the app is hidden.
 No preview data is stored by the host. Physical throughput depends on camera
 and Pi; 15 FPS is a cap, not a measured guarantee.
+
+### Exposure warm-up (upcoming NG alpha)
+
+Explicit native-size still capture discards the first second of camera
+frames after reopening the requested V4L2 mode. Automatic exposure and
+white balance can settle before the JPEG is taken. Legacy 320×240 capture
+is unchanged. A physical camera may need longer or expose differently at
+another native resolution; equal brightness and seamless mode switching
+are not guaranteed. Verify on the actual USB camera. The existing camera
+consent, bounded JPEG size and cancellation still apply.

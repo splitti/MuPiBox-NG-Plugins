@@ -49,6 +49,10 @@ Kindersicherung und Lautstärkebegrenzung. Andere Aktionen sind in transport() v
 | --- | --- | --- |
 | `sdk.library.folders(query='',offset=0,limit=50)` | `library.folders` | `media-library` |
 | `sdk.library.tracks(folderId,offset=0,limit=50)` | `library.tracks` | `media-library` |
+| `sdk.library.search(query,offset,limit)` | `library.folders` | `media-library` |
+| `sdk.library.cover(folderId)` | `library.cover` | `media-library` |
+| `sdk.library.playSingle(folderId,index,reference)` | `library.play` | `media-library-control` |
+| `sdk.playback.waitForEnd(session,trackId,{signal})` | `playback.status` | `playback` |
 | `sdk.library.play(folderId,index?,reference?)` | `library.play` | `media-library-control` |
 
 Nur der bereits indizierte lokale/NAS-Bestand: keine Pfade, Dateiinhalte, Netzadressen oder externen Provider-Suchen. Die Ordnersuche berücksichtigt den Namen, nicht sämtliche Metadaten. Je Seite höchstens 100 Treffer, Ordnersuche prüft höchstens 500 Einträge; bei `nextOffset >= 0` weiterblättern (auch bei einer leeren Seite), bei `-1` ist das Ende erreicht. Die Antwort enthält `folders:[{id,title,provider,trackCount}]` bzw. `tracks:[{index,title,track_id,revision}]`. Bei Bibliotheksänderungen Seite neu laden. `play()` startet den Ordner von Anfang an bzw. beim gewählten nullbasierten Titel. Zugriff auf gesperrte Provider wird verweigert; ID muss im aktuellen Bestand existieren. Beide neuen Rechte werden unabhängig voneinander und nur mit Admin-Zustimmung erteilt.
@@ -219,3 +223,57 @@ Die schon hostseitig vorhandenen Methoden für Kameramodi, Live-Vorschau und Alb
 
 Nur in der eigenen, authentifizierten App-Verwaltung: `MuPiBoxAdminSDK.audio`.
 [Manifest, vollständige Methodenreferenz und Test-App](community-admin-audio-recording.md).
+
+## Medienbibliothek und zuverlässiges Titelende (kommende NG-Alpha)
+
+Vor Benutzung die Host-Flags `librarySingleTrack` und `playbackEndedHistory`
+prüfen; die SDK-Revision bleibt kompatibel bei 1.2. Alte Hosts dürfen nicht
+auf ungeschützte Wiedergabe oder eine geschätzte Titeldauer zurückfallen.
+
+```js
+const sdk = MuPiBoxSDK;
+const caps = await sdk.capabilities();
+if (!caps.librarySingleTrack || !caps.playbackEndedHistory) {
+  throw Error("Box aktualisieren");
+}
+// folderId und track aus library.folders()/library.tracks().
+// Für diese Seite einmalig abspielen, nicht das folgende Albumkapitel.
+const started = await sdk.library.playSingle(folderId, track.index, {
+  track_id: track.track_id, revision: track.revision
+});
+const pageAbort = new AbortController();
+const result = await sdk.playback.waitForEnd(started.session, track.track_id, {
+  signal: pageAbort.signal
+});
+if (!result.cancelled) {
+  // result.event === "playback.ended"; erst jetzt Seite wechseln.
+}
+// Beim manuellen Blättern, Stoppen, App-Wechsel oder Exit: pageAbort.abort().
+```
+
+Drei separate Freigaben werden benötigt: `media-library` für die Auswahl,
+`media-library-control` für den Start und `playback` für die Statusmeldung.
+`playback-control` ist für Transportbefehle separat. `playback.status()`
+liefert zusätzlich die eigene aktive `session` (0 bei Abbruch/Fremdübernahme)
+sowie die aktuelle eigene `track_id` und die jüngsten natürlichen EOF-Ereignisse der eigenen App als `ended`.
+Jeder Eintrag enthält `sequence`, `session`, `folder_id`, `track_id` und
+`provider`. Der Host hält maximal 32 EOF-Ereignisse im RAM, nicht auf Platte.
+Pausieren, Stoppen, Überspringen und Wiedergabefehler sind kein EOF.
+Bei einem Titelwechsel durch andere Steuerungen ohne EOF darf die App nicht
+weiterblättern. Eine alte Session nicht weiterverwenden. Bei Neustart gilt
+ein neuer Host-Zustand; alte Session-IDs nicht persistent speichern.
+
+Für das Web-Admin-Frontend existiert `MuPiBoxAdminSDK.library`. Die App muss
+`library.read` in den Admin-Capabilities und den Grund
+`admin.library.read` im Manifest deklarieren; der Administrator muss dies
+separat freigeben. `folders()`, `search()`, `tracks()` und `cover()`
+bieten eine lesende Auswahl. Die normale, unverbundene Browser-Vorschau
+erhält weiterhin keine privaten Box-Dateien. Eigene Bücher der App sind
+dagegen über ihre freigegebenen `files.list/read`-Pfade zugänglich.
+
+`tracks()` liefert zusätzlich vorhandene indizierte Metadaten
+(`artist`, `album`, `trackNumber`). `folders()` liefert `hasCover`.
+`cover(folderId)` liefert `{image: "data:image/jpeg;base64,..." }` bzw.
+`{image:null}`. Es handelt sich um ein begrenztes Thumbnail einer bereits
+indizierten Coverdatei; eingebettete Cover werden nicht extrahiert und es
+werden keine externen URLs, Originalbilder oder Pfade zurückgegeben.
