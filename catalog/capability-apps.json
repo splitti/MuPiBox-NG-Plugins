@@ -40,7 +40,7 @@
     {
       "id": "community.buecherkiste",
       "name": "Bücherkiste",
-      "version": "1.2.0-beta.14",
+      "version": "1.2.0-beta.16",
       "permissions": [
         "shared-assets",
         "audio",
@@ -52,12 +52,12 @@
       "description": "Bilderbücher mit automatischem Vorlesen und eigenen SMB-Büchern",
       "category": "learning",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.71",
+      "releaseTag": "v0.1.0-preview.48910945484",
       "asset": "buecherkiste.mupiapp",
-      "sha256": "c45a7222cdbad8ee154bc1586ae4585344aa378f5fc7617a2c7a7e237d271d2f",
+      "sha256": "1000bcbd3e8905413271351665bfb29a882bbe599b2119eee91869d17095c7b0",
       "icon": "examples/Buecherkiste/cover-axolotl-v028.jpg",
       "publishedAt": "2026-11-08T21:33:28Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-12T01:10:53Z"
     },
     {
       "id": "community.five-buttons",
@@ -77,6 +77,28 @@
       "icon": "examples/five-buttons/assets/cover.png",
       "publishedAt": "2026-12-08T21:17:08Z",
       "updatedAt": "2026-12-09T15:43:46Z"
+    },
+    {
+      "id": "community.countdown",
+      "name": "Wie lange noch?",
+      "version": "1.2.0-beta.6",
+      "permissions": [
+        "storage",
+        "shared-assets",
+        "audio",
+        "media-library-control",
+        "playback-control",
+        "playback"
+      ],
+      "description": "Kinder-Countdowns für Geburtstag, Weihnachten und Urlaub – eingerichtet von Eltern.",
+      "category": "tools",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.48910945484",
+      "asset": "wie-lange-noch.mupiapp",
+      "sha256": "af64e578bb307081ed3881096691726b0524083d2fde4dff8e35c5e3fccb6c05",
+      "icon": "examples/countdown/assets/cover.jpg",
+      "publishedAt": "2026-12-01T23:27:01Z",
+      "updatedAt": "2026-12-12T01:10:53Z"
     }
   ]
 }
