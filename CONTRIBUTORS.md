@@ -4,6 +4,7 @@ Dieses Verzeichnis dokumentiert freiwillige Beiträge aus der MuPiBox-NG-Communi
 
 | Eingereicht | GitHub-Benutzer | Beitrag | Pull Request | Version |
 | --- | --- | --- | --- | --- |
+| 2026-12-09 | [@Striker62](https://github.com/Striker62) | **Bücherkiste und Wie lange noch?**: Admin-Hörspielauswahl mit stabilen Titelreferenzen; persönliche Türchenbilder, automatischer Hörspielstart und offene Türchen | [#143](https://github.com/splitti/MuPiBox-NG-Plugins/pull/143) | Bücherkiste 1.2.0-beta.16 / Countdown 1.2.0-beta.6 |
 | 2026-11-29 | [@Striker62](https://github.com/Striker62) | **Wie lange noch?**: Kinder-Countdown mit Verwaltung, Zahlen/Uhr/Fingern, Ereignis-GIFs, Vorlagen und TTS; auf eigener Box erprobt | [#136](https://github.com/splitti/MuPiBox-NG-Plugins/pull/136) | 1.0.0 → 1.1.0 |
 | 2026-11-06 | [@Striker62](https://github.com/Striker62) | **FotoSpaß**: USB-Kamera, Countdown, Malen/Accessoires, lokale Foto-Speicherung und Galerie mit Einzelbild-Löschung | [#4](https://github.com/splitti/MuPiBox-NG-Plugins/pull/4) | 0.4.2 |
 | 2026-11-08 | [@Striker62](https://github.com/Striker62) | **Bücherkiste**: interaktives Kinderbücherregal, Bilderbuch-Reader und Erweiterung um eigene Bücher (inkl. SMB-Unterstützung) | [#8](https://github.com/splitti/MuPiBox-NG-Plugins/pull/8), [#12](https://github.com/splitti/MuPiBox-NG-Plugins/pull/12) | 0.2.19 → 0.2.25 |

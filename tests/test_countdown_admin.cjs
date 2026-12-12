@@ -6,10 +6,25 @@ function setup(){
  const nodes=new Map(),get=id=>{if(!nodes.has(id))nodes.set(id,{value:'',hidden:false,disabled:false,textContent:'',children:[],className:'',checked:false,files:[],focus(){},setAttribute(){},replaceChildren(){this.children=[];},append(item){this.children.push(item);},reportValidity(){return true;},addEventListener(name,fn){this[name]=fn;}});return nodes.get(id);};
  let stored={unrelated:'keep',countdowns:[]},revision='1',writes=0;
  const sdk={settings:{async get(){return {value:structuredClone(stored),revision};},async set(value,opts){assert.equal(opts.expectedRevision,revision);stored=structuredClone(value);revision=String(Number(revision)+1);writes++;}}};
- const context={window:{MuPiBoxAdminSDK:sdk,CountdownModel:model,addEventListener(){}},document:{getElementById:get,createElement:()=>({children:[],setAttribute(){},set id(value){nodes.set(value,this);},addEventListener(name,fn){this[name]=fn;},append(...items){this.children.push(...items);}}),querySelectorAll:()=>[],querySelector:get,addEventListener(){}},Intl,Date,Map,JSON,crypto:require('node:crypto').webcrypto,Uint8Array,Blob,console};
+ const context={window:{MuPiBoxAdminSDK:sdk,AdminLibraryPicker:{create:()=>({open:async()=>sdk.selectedLink||null})},CountdownModel:model,addEventListener(){}},document:{getElementById:get,createElement:()=>({children:[],setAttribute(){},set id(value){nodes.set(value,this);},addEventListener(name,fn){this[name]=fn;},append(...items){this.children.push(...items);}}),querySelectorAll:()=>[],querySelector:get,addEventListener(){}},Intl,Date,Map,JSON,crypto:require('node:crypto').webcrypto,Uint8Array,Blob,console};
  vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../examples/countdown/admin/app.js'),'utf8'),context);
  return {get,sdk,get stored(){return stored;},get writes(){return writes;},conflict(){revision='8';}};
 }
+
+test('all 24 door references persist and template copies can be edited independently',async()=>{
+ const h=setup();await tick();h.get('page-advent').onclick();h.get('add').onclick();
+ for(let day=1;day<=24;day++){
+  h.sdk.selectedLink={folderId:'a'.repeat(32),folderTitle:'Hörbuch',index:day-1,trackTitle:'Tag '+day,trackId:day.toString(16).padStart(32,'0'),revision:'c'.repeat(32)};
+  await h.get('advent-audio-choose-'+day).onclick();
+ }
+ await h.get('save').onclick();assert.equal(h.stored.countdowns[0].adventAudio[23].index,23);
+ await h.get('reload').onclick();await tick();assert.match(h.get('advent-audio-24').textContent,/Tag 24/);
+ h.get('save-template').onclick();await h.get('save').onclick();h.get('templates').children[0].children[1].onclick();
+ h.get('advent-audio-remove-24').onclick();h.get('advent-year').value='2099';h.get('advent-year').input();await h.get('save').onclick();
+ assert.equal(h.stored.countdownTemplates[0].adventAudio[23].index,23);
+ assert.equal(h.stored.countdowns.filter(item=>item.adventAudio[23]===null).length,1);
+ assert.equal(h.stored.unrelated,'keep');
+});
 test('built-in examples create independent dated copies without changing personal templates',async()=>{
  const h=setup();await tick();assert.equal(h.writes,0);assert.equal(h.get('examples').children.length,3);
  const expected=[['Weihnachten','numbers','sleeps'],['Geburtstag','hands','days'],['Gleich geht’s los','dial','custom']];

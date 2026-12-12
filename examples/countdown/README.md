@@ -1,4 +1,75 @@
-# Wie lange noch? – Kinder-Countdown
+# Wie lange noch?
+
+## 1.2.0-beta.6: Wiedergabestatus vom Drehregler anzeigen
+
+Bei geöffnetem Türchen wird der aktuelle Box-Wiedergabestatus einmal pro
+Sekunde gelesen. Laufende Wiedergabe zeigt ein Balkensymbol, Pause zwei
+Pausebalken. Die grüne Taste setzt eine pausierte Box-Wiedergabe fort,
+ohne den Titel erneut von vorne zu starten. Nach Stopp startet sie das
+zugeordnete Türchen-Hörspiel erneut. Die Anzeige beschreibt den globalen
+Box-Player; sie behauptet keine exklusive Zuordnung zum Türchen.
+
+Für diese rein lesende Anzeige die zusätzliche Berechtigung **Wiedergabe**
+(`playback`) freigeben. Ohne Statusfreigabe bleibt die bisherige manuelle
+Steuerung möglich, der Zustand wird nicht geraten. Bei verborgenem Türchen
+oder pausierter App werden keine neuen Statusabfragen begonnen. Schließen
+sendet weiterhin keinen automatischen Stopp.
+
+## 1.2.0-beta.5: fremde Wiedergabe beim Schließen schützen
+
+Beim Schließen eines Türchens, Kalenderwechsel, Pausieren oder Verlassen
+sendet die App keinen globalen Stopp-Befehl mehr. Die Box kann inzwischen
+einen anderen Titel abspielen; die öffentliche SDK bietet keinen atomaren
+Stopp ausschließlich für die vom Kalender gestartete Wiedergabe. Die sichtbare
+Stopp-Taste bleibt eine bewusste Aktion für die aktuelle Box-Wiedergabe.
+
+Noch nicht abgeschickte Startaufträge werden beim Schließen verworfen. Ein
+bereits an die Box übermittelter Startauftrag kann über die SDK nicht sicher
+zurückgenommen werden; auch nach dessen später Bestätigung wird kein
+automatischer globaler Stopp gesendet.
+
+## 1.2.0-beta.4: Symbole und offene Türchen
+
+Die Wiedergabesteuerung verwendet große, eindeutig gezeichnete Symbole:
+ein weißes Quadrat auf Rot zum Stoppen und bei Bedarf ein weißes Dreieck
+auf Grün zum erneuten Starten. Die zugänglichen Namen bleiben erhalten.
+
+Geöffnete Türchen zeigen im Kalender ihr Bild statt wieder nur die Türnummer.
+Der normale Merkstand bleibt nach Schließen, erneutem Öffnen und App-Neustart
+erhalten. Nur „Alle Türchen schließen“ setzt ihn bewusst zurück. Der
+Testmodus verändert wie bisher nicht den normalen Öffnungsstand.
+
+## 1.2.0-beta.3: Hörspiel beim Öffnen starten
+
+Beim Antippen eines freigegebenen Türchens startet das zugeordnete Hörspiel
+nach dem Laden des Bildes automatisch. Beim bloßen Anzeigen des Kalenders
+wird nichts abgespielt. Unter dem Bild gibt es eine klar beschriftete
+Stopp-Taste; „Erneut abspielen“ erscheint nach Stopp oder bei einem Fehler.
+Schließen, Pausieren und Verlassen senden keinen globalen Stopp-Befehl.
+
+Eigene Bilder behalten Vorrang. In der Verwaltung ist ihr gespeicherter
+Dateipfad sichtbar. Ein Lesefehler wird mit Dateipfad und Fehlertext gemeldet,
+statt unbemerkt ein Standardbild anzuzeigen.
+
+## 1.2.0-beta.2: bestehende eigene Türchenbilder laden
+
+Eigene Bilder dürfen wieder in Unterordnern von `bilder/` liegen, mit
+Leerzeichen, Umlauten und JPEG-/PNG-/WebP-/GIF-Endungen. Bestehende
+Zuordnungen werden unverändert übernommen. Die Dateien werden weiter
+über die freigegebene Shared-SDK gelesen. Fehlende Dateien auf einer
+anderen Installation müssen zusätzlich kopiert werden; das Paket kopiert
+keine persönlichen Medien und löscht keine Zuordnungen.
+ – Kinder-Countdown
+
+## Hörspiele in der Verwaltung zuordnen (NG 1.0.7-alpha.1+)
+
+Auf der Adminseite **Adventskalender** kann jedes der 24 Türchen zusätzlich zum Bild/GIF ein Hörspiel erhalten. **Hörspiel auswählen** öffnet die Ordner- und Titelsuche; der zuletzt gewählte Ordner bleibt erhalten. **Alles speichern** übernimmt die Auswahl, **Hörspiel entfernen** löscht nur die Zuordnung. Bilder, Hintergründe, Türchen-Merkstand, Testmodus und Zurücksetzen bleiben unabhängig. Vorlagen übernehmen die Titelreferenzen als eigene Kopie. Nach Öffnen eines Türchens startet das Hörspiel automatisch. **Stopp** hält es an. Schließen, Pausieren und Verlassen lassen die aktuelle Wiedergabe weiterlaufen. Die Stopp-Taste stoppt bewusst die aktuelle Box-Wiedergabe.
+
+Die neue Berechtigung **Admin-Bibliothek lesen** (`admin.library.read`) muss unter **Berechtigungen & Freigaben** ausdrücklich erlaubt werden. Die Kinder-App benötigt unabhängig davon `media-library-control`, für Stopp außerdem `playback-control`. Gespeichert werden nur Kennungen, Titelindex, Anzeigenamen und die stabile Titelrevision; keine Dateipfade oder Audiodateien. Fehlt ein Titel oder wurde er nach Neuindizierung geändert, muss er neu ausgewählt werden. Auf älteren Hosts bleibt die neue Wiedergabe gesperrt.
+
+**Grenze:** Die SDK meldet noch kein eindeutiges natürliches Titelende. Die Bibliothekswiedergabe startet ab dem ausgewählten Titel und kann folgende Titel weiter abspielen. Kein automatischer Seitenwechsel und keine garantierte Einzel-Titel-Wiedergabe. Die Zuordnung spielt keine in der Verwaltung eingesprochenen Mikrofondateien ab.
+
+Automatisierte Speicher-, Referenz-, Paging- und Browserprüfungen sind enthalten. Die Abnahme von Audio und Touch auf einer echten Box bleibt erforderlich.
 
 Wie oft noch schlafen bis Weihnachten? Wann geht es in den Urlaub? Diese
 Community-App macht das Warten für Kinder sichtbar – mit Zahlen, einer

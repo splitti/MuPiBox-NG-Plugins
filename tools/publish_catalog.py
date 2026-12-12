@@ -36,7 +36,7 @@ BUILDS = {
     "mupi-wasserschlacht": ("mupi-wasserschlacht", "build_wasserschlacht.py", None),
     "funny-mupi": ("funny-mupi", "build_funny_mupi.py", None),
     "mupi-run-native": ("mupi-run-native", "package_mupi_run_scene.py", None),
-    "countdown": ("wie-lange-noch", None, None),
+    "countdown": ("wie-lange-noch", None, "capability-apps"),
     "cover-memory": ("cover-memory", "build_cover_memory.py", "first-party-apps"),
     "mupi-malbuch": ("mupi-malbuch", "build_malbuch.py", "first-party-apps"),
     "usb-cd-player": ("usb-cd-player", None, "capability-apps"),
@@ -49,6 +49,7 @@ EXCLUDED = {
 }
 BASE_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets"}
 CAPABILITIES = {
+    "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control"},
     "community.usb-cd-player": {"optical-media"},
     "community.fotospass": {"camera","photo-save","shared-assets","photo-import","storage"},
     "community.buecherkiste": {"shared-assets","audio","storage","media-library","media-library-control","playback-control"},
@@ -56,6 +57,7 @@ CAPABILITIES = {
 }
 # Reviewed permissions for new packages; published older feed entries stay immutable.
 PUBLICATION_CAPABILITIES = {**CAPABILITIES,
+    "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"},
     "community.five-buttons": {"storage", "playback-control", "media-library-control"},
 }
 

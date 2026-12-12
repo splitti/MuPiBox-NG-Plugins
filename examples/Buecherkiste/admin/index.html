@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bücherkiste – Bucheditor</title><link rel="stylesheet" href="style.css"></head><body><section id="book-admin" aria-labelledby="admin-heading">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bücherkiste – Bucheditor</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="library-picker.css"></head><body><section id="book-admin" aria-labelledby="admin-heading">
   <header class="admin-header">
     <div><h2 id="admin-heading">Buchverwaltung</h2><p id="editor-root">CommunityApps/community.buecherkiste/books/</p></div>
 
@@ -38,7 +38,7 @@
         <div class="admin-text-heading"><label for="admin-page-text">Vorlesetext dieser Seite</label><span id="admin-text-count">0 Zeichen</span></div>
         <textarea id="admin-page-text" placeholder="Was soll auf dieser Seite vorgelesen werden? Leer lassen, wenn die Seite stumm bleiben soll."></textarea>
         <div id="display-text-editor" hidden><label for="admin-display-text">Sichtbarer Text neben dem Bild</label><textarea id="admin-display-text"></textarea></div>
-        <section id="page-audio" aria-labelledby="page-audio-heading">
+        <section class="library-assignment" aria-label="Hörspiel zuordnen"><h3>Hörspiel aus der Box</h3><select id="library-scope" aria-label="Hörspiel zuordnen für"><option value="page">Diese Seite</option><option value="book">Ganzes Buch</option></select><p id="library-assigned" role="status"></p><button id="library-choose" type="button">Hörspiel auswählen</button><button id="library-remove" type="button">Zuordnung entfernen</button><p>Mit „Buch speichern“ übernehmen. Beim Blättern startet der zugeordnete Titel der neuen Seite. Kein automatischer Seitenwechsel am Titelende.</p></section><section id="page-audio" aria-labelledby="page-audio-heading">
           <h3 id="page-audio-heading">Seite selbst einsprechen</h3>
           <p class="audio-note">Aufnehmen und Anhören sind hier in der Verwaltung möglich. Die Bücherkiste auf dem Touchdisplay liest vorerst weiterhin mit TTS; eigene Aufnahmen können dort noch nicht abgespielt werden.</p>
           <p id="audio-assignment"></p>
@@ -59,4 +59,4 @@
   </div>
 <dialog id="confirm-dialog" aria-labelledby="confirm-message"><p id="confirm-message"></p><label id="confirm-label" for="confirm-id">Buch-ID bestätigen</label><input id="confirm-id" autocomplete="off"><div><button id="confirm-cancel" type="button">Abbrechen</button><button id="confirm-submit" type="button">In den Papierkorb</button></div></dialog>
 </section>
-<script src="book-store.js"></script><script src="book-recorder.js"></script><script src="app.js"></script></body></html>
+<script src="library-reference.js"></script><script src="book-store.js"></script><script src="book-recorder.js"></script><script src="library-picker.js"></script><script src="app.js"></script></body></html>

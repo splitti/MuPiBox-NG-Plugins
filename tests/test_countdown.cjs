@@ -3,6 +3,17 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const model=require('../examples/countdown/model.js');
 const event=(extra={})=>({id:'birthday',title:'Mein Geburtstag',target:'2026-12-24T11:00:00.000Z',zone:'Europe/Berlin',theme:'winter',mode:'days',image:'',animation:true,...extra});
+
+test('existing numbered door pictures in personal subfolders survive loading and saving unchanged',()=>{
+ const images=Array.from({length:24},(_,i)=>'bilder/Adventskalender/'+String(i+1).padStart(2,'0')+' - Die Überraschung.jpg');
+ const source=event({display:'advent',image:'bilder/Weihnachten/Mein Hintergrund.PNG',adventImages:images});
+ const loaded=model.validate([source])[0];assert.deepEqual(loaded.adventImages,images);assert.equal(loaded.image,source.image);
+ assert.deepEqual(model.validate([JSON.parse(JSON.stringify(loaded))])[0],loaded);
+ for(const [extension,mime] of [['JPEG','image/jpeg'],['png','image/png'],['WEBP','image/webp'],['GIF','image/gif']]){
+  const path='bilder/Kinder/01 - Schöne Wünsche.'+extension;assert.equal(model.picture(path),true);assert.equal(model.pictureMime(path),mime);
+ }
+ for(const path of ['bilder/../x.jpg','bilder/.hidden/x.jpg','bilder//x.jpg','bilder/a/./x.jpg','bilder/%2e%2e/x.jpg','bilder/a\\x.jpg','bilder/x.jpg?x=1','https://example.com/x.jpg','bilder/a.svg','bilder/ x.jpg'])assert.equal(model.picture(path),false,path);
+});
 test('admin dependencies stay within its asset directory and model copies match',()=>{
  const fs=require('node:fs'),path=require('node:path'),root=path.join(__dirname,'../examples/countdown');
  assert.equal(fs.readFileSync(path.join(root,'model.js'),'utf8'),fs.readFileSync(path.join(root,'admin/model.js'),'utf8'));
@@ -11,9 +22,9 @@ test('admin dependencies stay within its asset directory and model copies match'
   assert.ok(!match[1].includes('..'));assert.ok(fs.existsSync(path.join(root,'admin',match[1])));
  }
 });
-test('only scoped JPEG paths, valid dates and bounded event lists are accepted',()=>{
+test('only scoped image paths, valid dates and bounded event lists are accepted',()=>{
  assert.equal(model.validate([event()])[0].title,'Mein Geburtstag');
- for(const image of ['../x.jpg','bilder/../x.jpg','https://example.com/x.jpg','bilder/a.png','bilder/a.jpg?q=x'])assert.throws(()=>model.validate([event({image})]));
+ for(const image of ['../x.jpg','bilder/../x.jpg','https://example.com/x.jpg','bilder/a.svg','bilder/a.jpg?q=x'])assert.throws(()=>model.validate([event({image})]));
  for(const extra of [{target:'invalid'},{target:'2101-01-01T00:00:00Z'},{zone:'not-a-zone'},{title:''},{mode:'seconds'},{theme:'script'},{animation:'yes'}])assert.throws(()=>model.validate([event(extra)]));
  assert.throws(()=>model.validate([event(),event()]));assert.throws(()=>model.validate(Array.from({length:13},(_,i)=>event({id:String(i)}))));
 });

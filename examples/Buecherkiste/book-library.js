@@ -1,12 +1,14 @@
 /* Local/NAS references only. The host owns browsing, permissions and playback. */
 (() => {
  'use strict';
+ const mediaReference=typeof module!=='undefined'?require('./library-reference.js'):window.LibraryReference;
  const idOK=v=>typeof v==='string'&&/^[0-9a-f]{32}$/i.test(v);
  const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
  function reference(value) {
   if(!value||!idOK(value.folderId)||typeof value.folderTitle!=='string'||value.folderTitle.length>500||
      !(value.index===null||Number.isSafeInteger(value.index)&&value.index>=0)||
      typeof value.trackTitle!=='string'||value.trackTitle.length>500)throw Error('Ungültige Hörspiel-Zuordnung.');
+  if(value.trackId!==undefined||value.revision!==undefined)return mediaReference.reference(value);
   return {folderId:value.folderId,folderTitle:value.folderTitle,index:value.index,trackTitle:value.trackTitle};
  }
  function storageKey(id) {
@@ -35,7 +37,12 @@
     if(!await sdk.supports(method))throw Error('Hörspiel-Zuordnung nicht freigegeben. Bitte Box aktualisieren und die App-Rechte storage, media-library und media-library-control in der Verwaltung genehmigen.');
    }
   }
-  async function load(id) { return clean(await sdk.storage.get(storageKey(id)),id); }
+  async function load(id,overrides) {
+   const saved=clean(await sdk.storage.get(storageKey(id)),id);
+   if(overrides){if(overrides.bookLink!==undefined)saved.bookLink=overrides.bookLink===null?null:reference(overrides.bookLink);
+    for(const [path,link] of Object.entries(overrides.pages||{})){if(link===null)delete saved.pages[path];else saved.pages[path]=reference(link);}}
+   return clean(saved,id);
+  }
   async function save(id,value,baseline) {
    const next=clean(value,id),current=await load(id);
    if(JSON.stringify(current)!==JSON.stringify(baseline))throw Error('Die Zuordnung wurde zwischenzeitlich geändert. Bitte neu öffnen.');
@@ -56,6 +63,10 @@
   async function play(value) {
    const link=reference(value),run=++generation;
    if(!await sdk.supports('library.play'))throw Error('Wiedergabe nicht freigegeben. Bitte App-Berechtigungen prüfen.');
+   if(link.trackId){
+    if(run!==generation)return false;
+    await mediaReference.play(sdk,link);playing=true;return true;
+   }
    const current=await sdk.library.tracks(link.folderId,link.index??0,1);
    if(run!==generation)return false;
    const track=current?.tracks?.find(t=>t.index===(link.index??0));

@@ -2,10 +2,10 @@ name: Countdown checks
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'feature/countdown*']
-    paths: ['examples/countdown/**', 'tests/test_countdown*', '.github/workflows/countdown-audit.yml']
+    branches: [main, 'feature/countdown*', 'feature/admin-library-*']
+    paths: ['examples/countdown/**', 'tests/test_countdown*', 'tests/test_admin_library*', '.github/workflows/countdown-audit.yml']
   pull_request:
-    paths: ['examples/countdown/**', 'tests/test_countdown*', '.github/workflows/countdown-audit.yml']
+    paths: ['examples/countdown/**', 'tests/test_countdown*', 'tests/test_admin_library*', '.github/workflows/countdown-audit.yml']
 permissions:
   contents: read
 jobs:
@@ -26,7 +26,7 @@ jobs:
           node --check examples/countdown/advent.js
           node --check examples/countdown/swipe.js
           node --check examples/countdown/admin/app.js
-          node --test tests/test_countdown.cjs tests/test_countdown_admin.cjs tests/test_countdown_runtime.cjs tests/test_countdown_speech.cjs tests/test_countdown_advent.cjs tests/test_countdown_swipe.cjs
+          node --test tests/test_admin_library.cjs tests/test_countdown.cjs tests/test_countdown_admin.cjs tests/test_countdown_runtime.cjs tests/test_countdown_speech.cjs tests/test_countdown_advent.cjs tests/test_countdown_swipe.cjs
           python3 -c "from pathlib import Path; assert Path('sdk/mupibox-sdk.js').read_bytes() == Path('examples/countdown/mupibox-sdk.js').read_bytes()"
       - name: Build installation package
         id: package

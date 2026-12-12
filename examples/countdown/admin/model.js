@@ -1,6 +1,7 @@
 /* Shared validation and time arithmetic; no host or DOM dependencies. */
 (() => {
   'use strict';
+ const mediaReference=typeof module!=='undefined'?require('./library-reference.js'):window.LibraryReference;
   const themes=['birthday','winter','travel'],modes=['days','clock','sleeps','hms','hours-minutes','minutes','custom'];
   const allUnits=['days','hours','minutes','seconds'];
   const eventGifs=[
@@ -47,7 +48,11 @@
     }
     return {days:['days'],sleeps:['days'],clock:['days','hours','minutes'],hms:['hours','minutes','seconds'],'hours-minutes':['hours','minutes'],minutes:['minutes'],custom:['days']}[item.mode]||['days'];
   }
-  const picture=value=>value==='' || (typeof value==='string' && /^bilder\/[a-zA-Z0-9_-]+\.(jpg|gif)$/.test(value));
+  const picture=value=>value===''||(typeof value==='string'&&value.length<=240&&value.startsWith('bilder/')&&!/[\\:\x00-\x1f\x7f<>"|?*%]/.test(value)&&value.split('/').length<=9&&value.split('/').every(part=>part&&!part.startsWith('.')&&part===part.trim())&&/\.(jpe?g|png|webp|gif)$/i.test(value));
+  function pictureMime(path){
+    if(!path||!picture(path))throw Error('Ungültiger Bildpfad.');
+    return {jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',gif:'image/gif'}[path.split('.').pop().toLowerCase()];
+  }
   function validateGif(bytes){
     const fail=()=>{throw Error('Bitte ein gültiges GIF bis 2 MiB, 800 × 800 Pixel und 40 Einzelbilder auswählen.');};
     if(!(bytes instanceof Uint8Array)||bytes.length<14||bytes.length>2*1024*1024)fail();
@@ -107,6 +112,9 @@
       const adventTest=item.adventTest===undefined?false:item.adventTest;
       const adventShuffle=item.adventShuffle===undefined?false:item.adventShuffle;
       if(typeof adventShuffle!=='boolean')throw Error('Ungültige Türchen-Anordnung.');
+      const adventAudio=item.adventAudio===undefined?Array(24).fill(null):item.adventAudio;
+      if(!Array.isArray(adventAudio)||adventAudio.length!==24)throw Error('Ungültige Türchen-Hörspiele.');
+      const checkedAudio=adventAudio.map(link=>link===null?null:mediaReference.reference(link));
       const adventImages=item.adventImages===undefined?Array(24).fill(''):item.adventImages;
       if(!Array.isArray(adventImages)||adventImages.length!==24||adventImages.some(path=>!picture(path)))throw Error('Ungültiges eigenes Türchenbild.');
       if(typeof adventTest!=='boolean')throw Error('Ungültiger Adventskalender-Testmodus.');
@@ -115,7 +123,7 @@
       if(display==='dial'&&(!waitStart||Date.parse(waitStart)>=Date.parse(target)))throw Error('Für die Warte-Uhr muss der Start vor dem Ziel liegen.');
       if(![...allUnits,'sleeps'].includes(fingerUnit))throw Error('Ungültige Finger-Zeiteinheit.');
       const units=['dial','hands'].includes(display)&&Array.isArray(item.units)&&!item.units.length?['days']:unitsFor(item);
-      return {id,title:title.trim(),target:new Date(target).toISOString(),zone,theme,mode,image,animation,imageLayout,imageFit,showText,sleepSymbol,eventGif,units,display,waitStart,fingerUnit,speechText:speechText.trim(),adventDoors:[...adventDoors],adventImages:[...adventImages],adventResetToken,adventTest,adventShuffle};
+      return {id,title:title.trim(),target:new Date(target).toISOString(),zone,theme,mode,image,animation,imageLayout,imageFit,showText,sleepSymbol,eventGif,units,display,waitStart,fingerUnit,speechText:speechText.trim(),adventAudio:checkedAudio,adventDoors:[...adventDoors],adventImages:[...adventImages],adventResetToken,adventTest,adventShuffle};
     });
   }
   function day(date,zone){
@@ -180,7 +188,7 @@
     if(phrase==='nullmal schlafen')return 'Heute ist es so weit: '+item.title+'.';
     return 'Noch '+phrase+' bis '+item.title+'.';
   }
-  const api={adventPictures,adventAsset,validate,remaining,picture,validateGif,unitsFor,parts,dial,chronological,current,eventGifs,fingers,fingerValue,speech};
+  const api={adventPictures,adventAsset,validate,remaining,picture,pictureMime,validateGif,unitsFor,parts,dial,chronological,current,eventGifs,fingers,fingerValue,speech};
   if(typeof module!=='undefined')module.exports=api;
   if(typeof window!=='undefined')window.CountdownModel=api;
 })();

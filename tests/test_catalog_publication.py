@@ -41,6 +41,17 @@ class PublicationTests(unittest.TestCase):
             self.assertNotIn(slug,pub.EXCLUDED)
             self.assertTrue(not old or pub.version(manifest["version"]) > pub.version(old["version"]))
 
+    def test_countdown_audio_release_uses_capability_catalog(self):
+        feeds = self.feeds()
+        for feed in feeds.values():
+            for entry in feed["apps"]:
+                if entry["id"] == "community.countdown":
+                    entry["version"] = "1.1.0"
+        candidate = next(c for c in pub.plan(feeds) if c[0] == "countdown")
+        self.assertEqual(candidate[3], "capability-apps")
+        self.assertEqual(set(candidate[4]["permissions"]),
+                         {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"})
+
     def test_new_app_requires_explicit_review(self):
         with patch.dict(pub.BUILDS,{},clear=True):
             with self.assertRaisesRegex(ValueError,"Classify every app"):

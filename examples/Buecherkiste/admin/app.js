@@ -21,6 +21,8 @@
   const get = id => document.getElementById(id);
   const panel = get('book-admin');
   let loadedId = null;
+  let bookLink;
+  let picker;
   let loadedRevision = null;
   let previous = null;
   const sdk = window.MuPiBoxAdminSDK;
@@ -33,10 +35,10 @@
   let importVersion = 0;
   const fileIds = new WeakMap();let nextFileId = 0, cleanSnapshot = '';
   function draftSnapshot() {
-    return JSON.stringify({id:loadedId,title:get('admin-title').value,layout:get('layout').value,coverOnly:get('editor-cover').checked,
+    return JSON.stringify({bookLink,id:loadedId,title:get('admin-title').value,layout:get('layout').value,coverOnly:get('editor-cover').checked,
       pages:pages.map(page => {
         if (!fileIds.has(page.file)) fileIds.set(page.file,++nextFileId);
-        return {file:fileIds.get(page.file),path:page.path || '',text:page.text,displayText:page.displayText,recording:page.recording || null};
+        return {file:fileIds.get(page.file),path:page.path || '',text:page.text,displayText:page.displayText,recording:page.recording || null,libraryLink:page.libraryLink};
       })});
   }
   function markClean() { cleanSnapshot = draftSnapshot(); }
@@ -117,7 +119,28 @@
     get('admin-message').textContent = text;
   }
 
+  function renderLibrary() {
+    const link=get('library-scope').value==='book'?bookLink:pages[selected]?.libraryLink;
+    get('library-assigned').textContent=link?'Zugeordnet: '+link.folderTitle+' · '+link.trackTitle:link===null?'Keine Zuordnung (gespeicherte alte Zuordnung wird ersetzt).':'Keine Admin-Zuordnung. Bisherige Box-Zuordnungen bleiben erhalten.';
+    get('library-choose').disabled=get('library-remove').disabled=busy||importing||recordLocked||!pages[selected];
+  }
+  get('library-scope').onchange=renderLibrary;
+  get('library-choose').onclick=async()=>{
+    if(busy||importing||recordLocked||!pages[selected])return;
+    const page=pages[selected],whole=get('library-scope').value==='book',id=loadedId;
+    const link=await (picker ||= window.AdminLibraryPicker.create(sdk)).open(whole?'das ganze Buch':get('admin-page-heading').textContent);
+    if(!link||busy||recordLocked||id!==loadedId||!pages.includes(page))return;
+    if(whole)bookLink=link;else page.libraryLink=link;renderLibrary();
+    message('Hörspiel vorgemerkt. Bitte das Buch speichern.');
+  };
+  get('library-remove').onclick=()=>{
+    if(busy||recordLocked||!pages[selected])return;
+    if(get('library-scope').value==='book')bookLink=null;else pages[selected].libraryLink=null;
+    renderLibrary();message('Entfernung vorgemerkt. Bitte das Buch speichern.');
+  };
+
   function renderSelection() {
+    renderLibrary();
     const page = pages[selected];
     get('admin-empty').hidden = Boolean(page);
     get('admin-page-editor').hidden = !page;
@@ -210,7 +233,7 @@
   };
 
   function clearDraft() {
-    loadedId = null;
+    loadedId = null;bookLink=undefined;
     loadedRevision = null;
     previous = null;
     get('layout').value = 'full-page';
@@ -366,6 +389,7 @@
     for (const id of ['admin-title','editor-cover','editor-save','editor-load','editor-refresh','admin-add','admin-new','layout','new-title','new-slug','new-submit','new-cancel']) get(id).disabled = value || recordLocked;
     get('trash').disabled = value || recordLocked || !loadedId;
     get('trash-last').disabled = value || recordLocked || !previous?.pages?.length;
+    renderLibrary();
     get('admin-page-editor').inert = value;
     get('admin-pages').inert = value || recordLocked;
   }
@@ -387,11 +411,11 @@
       const data = await store.load(id);
       for (const page of data.pages) {
         const file = new File([page.blob],page.path.split('/').pop(),{type:page.blob.type});
-        incoming.push({file,url:URL.createObjectURL(file),text:page.text,displayText:page.displayText,path:page.path,recording:page.recording});
+        incoming.push({file,url:URL.createObjectURL(file),text:page.text,displayText:page.displayText,path:page.path,recording:page.recording,libraryLink:page.libraryLink});
       }
       for (const page of pages) URL.revokeObjectURL(page.url);
       pages = incoming;
-      previous = data;
+      previous = data;bookLink=data.info.libraryBookLink;
       loadedId = id;
       loadedRevision = data.revision;
       selected = 0;
@@ -427,7 +451,7 @@
     get('editor-save-status').textContent = 'Buch wird gespeichert …';
     try {
       const result = await store.save({id:get('admin-folder').value,title:get('admin-title').value,
-        pages,layout:get('layout').value,coverOnly:get('editor-cover').checked,previous},message);
+        bookLink,pages,layout:get('layout').value,coverOnly:get('editor-cover').checked,previous},message);
       loadedId = result.id;
       previous = result;
       pages.forEach((page,i) => { page.path = result.pages[i].path; });

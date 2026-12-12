@@ -2,6 +2,7 @@
   'use strict';
   const $=id=>document.getElementById(id),sdk=window.MuPiBoxAdminSDK,model=window.CountdownModel;
   let settings=null,revision='',events=[],templates=[],selected=-1,busy=false,clean='{"events":[],"templates":[]}';
+  let picker;
   const uploads=new Map();let page='countdowns';const selection={countdowns:'',advent:''};
   const matches=item=>(item.display==='advent')===(page==='advent');
   function doorKey(id,day){return id+'-door-'+day;}
@@ -23,7 +24,11 @@
     select.addEventListener('input',()=>{const item=events[selected];if(item&&!busy){item.adventDoors[day-1]=select.value;item.adventImages[day-1]='';uploads.delete(doorKey(item.id,day));file.value='';preview();}});
     file.onchange=()=>{const item=events[selected],image=file.files[0];if(!item||busy||!image)return;uploads.set(doorKey(item.id,day),{file:image,name:image.name});preview();};
     remove.onclick=()=>{const item=events[selected];if(!item||busy)return;item.adventImages[day-1]='';uploads.delete(doorKey(item.id,day));file.value='';preview();};
-    label.append(select);card.append(label,file,note,remove);$('advent-gifts').append(card);
+    const audio=document.createElement('p'),choose=document.createElement('button'),clear=document.createElement('button');
+    choose.id='advent-audio-choose-'+day;clear.id='advent-audio-remove-'+day;audio.id='advent-audio-'+day;choose.type=clear.type='button';choose.textContent='Hörspiel auswählen';clear.textContent='Hörspiel entfernen';
+    choose.onclick=async()=>{const item=events[selected];if(!item||busy)return;const link=await (picker ||= window.AdminLibraryPicker.create(sdk)).open('Türchen '+day);if(!link||busy||events[selected]!==item)return;item.adventAudio[day-1]=link;preview();};
+    clear.onclick=()=>{const item=events[selected];if(item&&!busy){item.adventAudio[day-1]=null;preview();}};
+    label.append(select);card.append(label,file,note,remove,audio,choose,clear);$('advent-gifts').append(card);
   }
 
   $('advent-reset').onclick=async()=>{
@@ -66,7 +71,7 @@
   }
   function createFromTemplate(template){
     if(busy||!settings||events.length>=12)return;
-    const item={...template,id:unique(),target:'',zone,waitStart:template.display==='dial'?new Date().toISOString():'',units:[...template.units],adventDoors:[...template.adventDoors],adventImages:[...template.adventImages]};
+    const item={...template,id:unique(),target:'',zone,waitStart:template.display==='dial'?new Date().toISOString():'',units:[...template.units],adventAudio:template.adventAudio.map(link=>link&&{...link}),adventDoors:[...template.adventDoors],adventImages:[...template.adventImages]};
     page=item.display==='advent'?'advent':'countdowns';events.push(item);copyUploads(template.id,item.id);const pending=uploads.get(template.id);if(pending)uploads.set(item.id,pending);
     selected=events.length-1;render();status('Neuer Countdown aus „'+template.title+'“ angelegt. Bitte ein neues Zieldatum wählen und anschließend alles speichern.');
   }
@@ -106,7 +111,8 @@
   }
   function preview(){
     const item=events[selected];if(!item)return;
-    for(let day=1;day<=24;day++){const pending=uploads.get(doorKey(item.id,day));$('advent-image-'+day).textContent=pending?pending.name+' · wird beim Speichern hochgeladen':item.adventImages?.[day-1]?'Eigenes Bild hinterlegt':'Eingebautes Bild/GIF';$('advent-remove-'+day).disabled=busy||(!pending&&!item.adventImages?.[day-1]);}
+    for(let day=1;day<=24;day++){const pending=uploads.get(doorKey(item.id,day));$('advent-image-'+day).textContent=pending?pending.name+' · wird beim Speichern hochgeladen':item.adventImages?.[day-1]?'Verknüpft: '+item.adventImages[day-1]:'Eingebautes Bild/GIF';$('advent-remove-'+day).disabled=busy||(!pending&&!item.adventImages?.[day-1]);}
+    for(let day=1;day<=24;day++){const link=item.adventAudio?.[day-1];$('advent-audio-'+day).textContent=link?'Hörspiel: '+link.folderTitle+' · '+link.trackTitle:'Kein Hörspiel zugeordnet';}
     $('preview').className=item.theme;$('preview-symbol').textContent={birthday:'★',winter:'❄',travel:'➜'}[item.theme];$('preview-title').textContent=item.title;
     if(!Number.isFinite(Date.parse(item.target))){$('preview-time').textContent='Bitte Datum und Uhrzeit vervollständigen.';list();return;}
     const value=model.remaining(item);

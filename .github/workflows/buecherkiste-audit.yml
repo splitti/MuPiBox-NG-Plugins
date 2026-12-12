@@ -2,7 +2,7 @@ name: Buecherkiste code audit
 on:
   workflow_dispatch:
   push:
-    branches: [main, dev/buecherkiste-aufraeumen, 'feature/buecherkiste-*']
+    branches: [main, dev/buecherkiste-aufraeumen, 'feature/buecherkiste-*', 'feature/admin-library-*']
     paths:
       - 'examples/Buecherkiste/**'
       - 'tests/test_buecherkiste_shared.js'
@@ -33,7 +33,7 @@ jobs:
           node --check examples/Buecherkiste/admin/book-store.js
           node --check examples/Buecherkiste/admin/book-recorder.js
       - name: Test book administration persistence
-        run: node --test tests/test_buecherkiste_admin_store.cjs tests/test_buecherkiste_recording.cjs tests/test_buecherkiste_recording_ui.cjs
+        run: node --test tests/test_admin_library.cjs tests/test_buecherkiste_admin_store.cjs tests/test_buecherkiste_recording.cjs tests/test_buecherkiste_recording_ui.cjs
       - name: Test administration in the sandboxed browser
         env:
           MUPIBOX_RUN_BROWSER_SMOKE: '1'

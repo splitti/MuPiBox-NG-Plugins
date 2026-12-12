@@ -25,7 +25,7 @@ function validSharedInfo(info){
  if(info.layout!==undefined&&!['full-page','image-and-text'].includes(info.layout))throw Error('Ungültiges Layout');
  if(info.text!==undefined&&(typeof info.text!=='string'||!/^text\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.text)||info.text.includes('..')))throw Error('Ungültiger Textpfad');
  if(info.tts!==undefined&&(typeof info.tts!=='string'||!/^tts\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.tts)||info.tts.includes('..')))throw Error('Ungültiger TTS-Pfad');
- return {title:info.title,cover:info.cover,coverText:typeof info.coverText==='string'?info.coverText:'',imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,attribution:attributionInfo(info)};
+ return {title:info.title,cover:info.cover,coverText:typeof info.coverText==='string'?info.coverText:'',imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,libraryBookLink:info.libraryBookLink,libraryPages:info.libraryPages,attribution:attributionInfo(info)};
 }
 function speechLines(data){
  if(!Array.isArray(data?.pages))return [];
@@ -302,6 +302,7 @@ async function loadBookInfo(which){
   const response=await fetch('books/'+bookFolder[which]+'/book.json?ts='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('HTTP '+response.status);
   const info=await response.json();
+  bookInfo[which].libraryBookLink=info.libraryBookLink;bookInfo[which].libraryPages=info.libraryPages;
   bookInfo[which].attribution=attributionInfo(info);
   // pageCount is optional: available image files determine the real number of pages.
   if(typeof info.title==='string'&&info.title)bookInfo[which].title=info.title;
@@ -514,6 +515,7 @@ $('app-exit').onclick=async()=>{
 };
 if(window.BookLibraryUI)libraryUI=window.BookLibraryUI.create({
  sdk:window.MuPiBoxSDK,
+ getAdminLinks:id=>{const info=bookInfo[id];if(!info)return null;return {bookLink:info.libraryBookLink,pages:Object.fromEntries(Object.entries(info.libraryPages||{}).map(([path,link])=>[(sharedBooks[id]||"books/"+bookFolder[id])+"/"+path,link]))};},
  getBooks:()=>shelfEntries.map(entry=>({id:entry.folder,title:entry.title})),
  prepareBook:async id=>{if(!bookInfo[id])throw Error('Buch nicht mehr vorhanden. Bitte Regal neu laden.');await loadBookInfo(id);await scanPages(id);return {title:bookInfo[id].title,pages:[...(pageFiles[id]||[])]};},
  getCurrent:()=>reader.hidden||isAttributionPage()?null:{id:book,path:pagePath(book,current)},

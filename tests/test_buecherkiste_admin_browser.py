@@ -17,7 +17,9 @@ class BookAdminBrowserTest(unittest.TestCase):
     def test_create_and_confirm_trash_in_sandbox(self):
         app = ROOT / "examples/Buecherkiste/admin"
         html = (app / "index.html").read_text(encoding="utf-8").replace('<link rel="stylesheet" href="style.css">', "")
-        script = (app / "book-recorder.js").read_text(encoding="utf-8") + "\n" + (app / "book-store.js").read_text(encoding="utf-8") + "\n" + (app / "app.js").read_text(encoding="utf-8")
+        extras = "\n".join((app / name).read_text(encoding="utf-8") for name in ["library-reference.js", "library-picker.js"])
+        html = html.replace('<script src="library-reference.js"></script>', "").replace('<script src="library-picker.js"></script>', "")
+        script = extras + "\n" + (app / "book-recorder.js").read_text(encoding="utf-8") + "\n" + (app / "book-store.js").read_text(encoding="utf-8") + "\n" + (app / "app.js").read_text(encoding="utf-8")
         mock = """
 const db = new Map();
 let fail = true, writes = 0, trashes = 0;

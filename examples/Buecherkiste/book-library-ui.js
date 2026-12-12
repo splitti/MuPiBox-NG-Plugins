@@ -111,7 +111,7 @@
    const run=++version;lock(true);
    try {
     const data=await prepareBook(id);
-    const stored=await core.load(id);
+    const stored=await core.load(id,options.getAdminLinks?.(id));
     if(run!==version||root.hidden)return;
     book={id,...data};baseline=stored;saved=JSON.parse(JSON.stringify(stored));resetChoice();
     const assigned=data.pages.filter(path=>stored.pages[path]);
@@ -215,6 +215,8 @@
   $('media-tracks').onchange=()=>{dirty=true;pageNavigation()};
   async function persist(remove=false) {
    if(busy||!book||!saved)return;
+   const admin=options.getAdminLinks?.(book.id);
+   if(admin&&(admin.bookLink!==undefined||Object.keys(admin.pages||{}).length)){status('Dieses Buch wird in der App-Verwaltung zugeordnet. Bitte dort bearbeiten und speichern.',true);return;}
    const target=$('media-target').value;
    if(!remove&&!folder){status('Bitte zuerst einen Hörspielordner auswählen.',true);return}
    const next=JSON.parse(JSON.stringify(saved));
@@ -241,7 +243,7 @@
    $('linked-audio').hidden=true;
    if(!context||paused)return;
    try {
-    const value=await core.load(context.id);
+    const value=await core.load(context.id,options.getAdminLinks?.(context.id));
     if(run!==readingVersion||paused)return;
     currentLink=core.resolve(value,context.path);
     pageAudio.setPage(key,currentLink);
