@@ -21,3 +21,19 @@ test("landscape tracks forecast date, hemisphere, temperature and actual snow",(
  assert.equal(m.landscape(day("2026-02-28",6)).season,"winter");
  assert.equal(m.landscape(day("2026-03-01",6)).season,"spring");
 });
+
+test("cold sunny or cloudy days wear warm clothing without claiming snowfall",()=>{
+ const d={code:0,min:2,max:8,rain:0,wind:5,uv:1};
+ assert.equal(m.describe(d,"de").scene,"cold");
+ assert.equal(m.describe(d,"de").condition,"Sonnig");
+ assert.match(m.describe(d,"de").tip,/warm/);
+ assert.equal(m.describe({...d,code:63},"de").scene,"rain");
+ assert.equal(m.landscape({...d,date:"2026-03-01"}).landscape,"spring");
+});
+test("all visual scenes and seasonal backdrops are packaged",()=>{
+ const fs=require("node:fs"),path=require("node:path");
+ const root=path.join(__dirname,"../examples/mupi-weather/assets");
+ for(const n of ["spring","summer","autumn","winter","snow"])assert.ok(fs.existsSync(path.join(root,"landscape-"+n+".svg")));
+ for(const n of ["sun","rain","snow","storm","wind","fog","cloud","hot","cold"])assert.ok(fs.existsSync(path.join(root,n+".svg")));
+ for(const n of ["sun","rain","snow","storm","fog","cloud","unknown"])assert.ok(fs.existsSync(path.join(root,"condition-"+n+".svg")));
+});

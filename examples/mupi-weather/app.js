@@ -43,7 +43,7 @@ function showCards(){
  const l=model.strings(lang);
  data.days.forEach((day,i)=>{
   const d=model.describe(day,lang),button=el("button","card");button.type="button";button.dataset.scene=d.scene;button.dataset.day=String(i);applyLandscape(button,day);
-  const title=el("h2","",l.days[i]),scene=el("div","card-scene"),img=el("img","mascot");img.src=art(d.scene);img.alt="";scene.append(img);
+  const title=el("h2","",l.days[i]),scene=el("div","card-scene"),img=el("img","mascot");img.src=art(d.scene);img.alt="";const weatherIcon=el("img","weather-icon");weatherIcon.src=conditionIcon(day);weatherIcon.alt="";scene.append(img,weatherIcon);
   const info=el("div","card-info"),temp=el("div","temperature");
   temp.append(el("span","high",model.format(day.max,"°C")),el("span","separator"," · "),el("span","low",model.format(day.min,"°C")));
   info.append(temp,el("div","condition",d.condition));
@@ -97,9 +97,11 @@ function example(){
 async function speak(){
  if(!data||speechBusy||!ttsAvailable||demo)return;
  speechBusy=true;$("speak").disabled=true;$("speakOverview").disabled=true;
- const index=selected===null?0:selected,day=data.days[index],d=model.describe(day,lang),dayName=model.strings(lang).days[index];
+ const indices=selected===null?[0,1,2]:[selected];
+ const speech=indices.map(index=>{const day=data.days[index],d=model.describe(day,lang),dayName=model.strings(lang).days[index];
  const temperature=day.max===null?"":(lang==="en"?" Up to ":" Bis zu ")+Math.round(day.max)+(lang==="en"?" degrees.":" Grad.");
- try{await sdk.tts.speak(dayName+". "+d.condition+"."+temperature+" "+d.tip);}
+ return dayName+". "+d.condition+"."+temperature+" "+d.tip;}).join(" ");
+ try{await sdk.tts.speak(speech.slice(0,600));}
  catch(e){status(t.speechError);}
  finally{speechBusy=false;$("speak").disabled=false;$("speakOverview").disabled=false;}
 }

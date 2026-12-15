@@ -10,8 +10,9 @@ function describe(d,lang){
  if(kind!=="storm"&&kind!=="snow"&&kind!=="rain"&&d.wind!==null&&d.wind>=40){scene="wind";tip=l.windTip;}
  else if((kind==="sun"||kind==="cloud")&&d.max!==null&&d.max>=28){scene="hot";tip=l.hotTip;}
  else if(kind==="sun"&&d.uv!==null&&d.uv>=3){scene="hot";tip=l.sunTip;}
+ if(["sun","cloud","fog"].includes(kind)&&scene!=="wind"&&d.max!==null&&d.max<=10)scene="cold";
  if(kind!=="storm"&&d.uv!==null&&d.uv>=3)tip+=" "+l.uvTip;
- if(kind!=="storm"&&kind!=="snow"&&d.min!==null&&d.min<=3)tip+=" "+l.coldTip;
+ if(kind!=="storm"&&kind!=="snow"&&((d.min!==null&&d.min<=3)||(d.max!==null&&d.max<=10)))tip+=" "+l.coldTip;
  return {scene,condition:l[kind],tip};
 }
 // Seasons are based on the forecast location's calendar day, never the box's
