@@ -42,6 +42,12 @@ jobs:
           node --check examples/crumbworm/web/logic.js
           node --check examples/crumbworm/web/app.js
           node --check examples/shared/game-i18n.js
+      - name: Test and package MuPi Weather
+        run: |
+          node --check examples/mupi-weather/app.js
+          node --test tests/mupi_weather.test.cjs
+          python3 tools/mupiapp.py pack examples/mupi-weather dist/mupi-weather.mupiapp --exclude README.md
+          python3 tools/mupiapp.py validate dist/mupi-weather.mupiapp
       - name: Build Funny MuPi offline joke app
         run: |
           node --check examples/funny-mupi/app.js
@@ -144,4 +150,5 @@ jobs:
             dist/fotospass.mupiapp
             dist/admin-settings-demo.mupiapp
             dist/funny-mupi.mupiapp
+            dist/mupi-weather.mupiapp
           if-no-files-found: error

@@ -1,0 +1,61 @@
+{
+  "apiVersion": "1",
+  "id": "community.mupi-weather",
+  "name": "MuPi Wetter",
+  "description": "Mit MuPi das Wetter für heute, morgen und übermorgen entdecken – mit Kleidungstipps, großen Bildern und Vorlesen.",
+  "author": "MuPiBox Community",
+  "version": "0.1.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "icon": "assets/sun.svg",
+  "cover": "assets/cover.png",
+  "category": "learning",
+  "permissions": [
+    "weather",
+    "storage",
+    "audio"
+  ],
+  "permissionReasons": {
+    "weather": "Ruft die Vorhersage für den von Eltern eingestellten Ort über den MuPiBox-Host und Open-Meteo ab. Kein allgemeiner Internetzugriff.",
+    "storage": "Liest die Eltern-Einstellungen für Ort und Freigabe.",
+    "audio": "Liest die Wettervorhersage nach Antippen vor."
+  },
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 800,
+    "minHeight": 480,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "adminSettings": {
+    "title": "MuPi Wetter · Standort",
+    "description": "Nur Ort oder Postleitzahl eingeben, keine Straße oder Hausnummer. Ortsangabe und ungefähre Koordinaten werden an Open-Meteo übermittelt; kostenloser Dienst nur für nichtkommerzielle Nutzung. Bitte den aufgelösten Ort in der App prüfen.",
+    "fields": [
+      {
+        "key": "enabled",
+        "label": "Online-Wetter aktivieren",
+        "type": "boolean",
+        "default": false,
+        "help": "Ich möchte die nichtkommerzielle Wetter-API verwenden und stimme der Standortübermittlung zu."
+      },
+      {
+        "key": "place",
+        "label": "Ort oder Postleitzahl",
+        "type": "string",
+        "default": "",
+        "maxLength": 80,
+        "help": "Bei Mehrdeutigkeit Ort, Region oder Postleitzahl verwenden. Keine genaue Anschrift."
+      },
+      {
+        "key": "country",
+        "label": "Ländercode (optional)",
+        "type": "string",
+        "default": "",
+        "maxLength": 2,
+        "help": "Zwei Buchstaben, z. B. DE, AT, CH oder GB."
+      }
+    ]
+  }
+}

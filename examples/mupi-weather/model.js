@@ -1,0 +1,33 @@
+(function(global){
+"use strict";
+const de={days:["Heute","Morgen","Übermorgen"],sun:"Sonnig",cloud:"Wolkig",fog:"Neblig",rain:"Regnerisch",snow:"Schnee",storm:"Gewitter",wind:"Windig",hot:"Heiß",unknown:"Wetter unbekannt",sunTip:"Draußen spielen macht Spaß!",cloudTip:"Schau, wie die Wolken ziehen!",fogTip:"Bleib gut sichtbar und pass auf den Verkehr auf.",rainTip:"Nimm deine Regenjacke und einen Schirm mit.",snowTip:"Mütze, Schal und warme Handschuhe nicht vergessen!",stormTip:"Bleib bei Gewitter drinnen und frag einen Erwachsenen.",windTip:"Halte deine Mütze fest. Bei starken Böen lieber drinnen spielen.",hotTip:"Trink Wasser, such Schatten und mach Pausen.",uvTip:"Denk an Sonnencreme, Sonnenhut und Schatten.",coldTip:"Zieh dich warm an!",unknownTip:"Frag einen Erwachsenen, wie das Wetter wird."};
+const en={days:["Today","Tomorrow","Day after tomorrow"],sun:"Sunny",cloud:"Cloudy",fog:"Foggy",rain:"Rainy",snow:"Snow",storm:"Thunderstorms",wind:"Windy",hot:"Hot",unknown:"Weather unknown",sunTip:"Have fun playing outside!",cloudTip:"Watch the clouds drift by!",fogTip:"Stay visible and be careful near traffic.",rainTip:"Take a raincoat and umbrella.",snowTip:"Don't forget your hat, scarf and warm gloves!",stormTip:"Stay indoors in a thunderstorm and ask a grown-up.",windTip:"Hold onto your hat. Play indoors if gusts are strong.",hotTip:"Drink water, find shade and take breaks.",uvTip:"Remember sunscreen, a sun hat and shade.",coldTip:"Wrap up warm!",unknownTip:"Ask a grown-up about the weather."};
+const strings=lang=>lang==="en"?en:de;
+const num=(x,min,max)=>typeof x==="number"&&Number.isFinite(x)&&x>=min&&x<=max?x:null;
+function weatherKind(code){if(!Number.isInteger(code))return "unknown";if(code===0||code===1)return "sun";if(code===2||code===3)return "cloud";if([45,48].includes(code))return "fog";if([51,53,55,56,57,61,63,65,66,67,80,81,82].includes(code))return "rain";if([71,73,75,77,85,86].includes(code))return "snow";if([95,96,99].includes(code))return "storm";return "unknown";}
+function describe(d,lang){
+ const l=strings(lang),kind=weatherKind(d.code);let scene=kind,tip=l[kind+"Tip"];
+ if(kind!=="storm"&&kind!=="snow"&&kind!=="rain"&&d.wind!==null&&d.wind>=40){scene="wind";tip=l.windTip;}
+ else if((kind==="sun"||kind==="cloud")&&d.max!==null&&d.max>=28){scene="hot";tip=l.hotTip;}
+ else if(kind==="sun"&&d.uv!==null&&d.uv>=3){scene="hot";tip=l.sunTip;}
+ if(kind!=="storm"&&d.uv!==null&&d.uv>=3)tip+=" "+l.uvTip;
+ if(kind!=="storm"&&kind!=="snow"&&d.min!==null&&d.min<=3)tip+=" "+l.coldTip;
+ return {scene,condition:l[kind],tip};
+}
+function dateInZone(now,zone,offset=0){
+ const parts=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
+ const part=k=>Number(parts.find(p=>p.type===k).value);
+ return new Date(Date.UTC(part("year"),part("month")-1,part("day")+offset)).toISOString().slice(0,10);
+}
+function normalize(raw,now=new Date()){
+ if(!raw||typeof raw.place!=="string"||!raw.place.trim()||raw.place.length>400||typeof raw.timezone!=="string"||!Array.isArray(raw.days)||raw.days.length!==3)throw Error("invalid forecast");
+ const updated=new Date(raw.updated);if(!Number.isFinite(updated.getTime())||updated.getTime()>now.getTime()+60000||now-updated>21600000)throw Error("expired forecast");
+ const time=x=>typeof x==="string"&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(x)?x.slice(11):null;
+ const days=raw.days.map((d,i)=>{if(!d||d.date!==dateInZone(now,raw.timezone,i))throw Error("wrong forecast date");
+  const min=num(d.min,-90,65),max=num(d.max,-90,65);
+  return {date:d.date,code:num(d.code,0,99),min:min!==null&&max!==null&&min>max?null:min,max:min!==null&&max!==null&&min>max?null:max,rain:num(d.rain,0,100),wind:num(d.wind,0,400),uv:num(d.uv,0,30),sunrise:time(d.sunrise),sunset:time(d.sunset)};});
+ return {place:raw.place,timezone:raw.timezone,updated:updated.toISOString(),stale:raw.stale===true,days};
+}
+const format=(n,unit="")=>n===null?"–":Math.round(n)+unit;
+const api={strings,describe,normalize,format,dateInZone,weatherKind};if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.WeatherModel=api;
+})(typeof window!=="undefined"?window:globalThis);

@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MuPi Wetter</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app">
+<header><button id="back" class="control" type="button" aria-label="Zurück">‹ <span id="backLabel">Zurück</span></button><div class="heading"><h1 id="title">MuPi Wetter</h1><p id="place"></p></div><button id="reload" class="control" type="button" aria-label="Aktualisieren">↻</button></header>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="cards" class="cards" aria-label="Wettervorhersage"></section>
+<section id="detail" hidden><div class="detailHero"><img id="detailArt" alt=""><div><h2 id="detailTitle"></h2><p id="detailCondition"></p><p id="detailTip"></p><button id="speak" class="control" type="button" hidden>Vorlesen</button></div></div><div id="metrics" class="metrics"></div></section>
+<div id="empty" hidden><img src="assets/cloud.svg" alt=""><p id="emptyText"></p><button id="demo" class="control" hidden type="button">Beispiel ansehen</button></div>
+<footer><span id="stamp"></span><span>Weather: Open-Meteo.com · CC BY 4.0 · GeoNames</span></footer>
+</main><script src="mupibox-sdk.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>

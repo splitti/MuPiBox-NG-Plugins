@@ -73,6 +73,7 @@
     "tts.speak",
     "tts.status",
     "tts.stop",
-    "tts.wait"
+    "tts.wait",
+    "weather.forecast"
   ]
 }

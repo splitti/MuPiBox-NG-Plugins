@@ -52,6 +52,14 @@ test('platform SDK exposes permission-scoped device and playback methods', async
   assert.equal('request' in sdk, false); // no arbitrary HTTP proxy
 });
 
+test('weather forecast bridge has no caller-controlled parameters', async () => {
+  const {sdk, calls} = loadSDK();
+  await sdk.weather.forecast();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [{method:'weather.forecast',payload:{}}]);
+  assert.equal(Object.isFrozen(sdk.weather), true);
+  await assert.rejects(loadSDK(false).sdk.weather.forecast(), /host unavailable/);
+});
+
 test('playback transport rejects privileged and malformed actions before host invocation', async () => {
   const {sdk, calls} = loadSDK();
   for (const invalid of ['shutdown', 'stop', '/api/admin', '', null, 123, 'NEXT']) {

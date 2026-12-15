@@ -35,6 +35,7 @@ BUILDS = {
     "mupi-klavier": ("mupi-klavier", "build_mupi_klavier.py", None),
     "mupi-wasserschlacht": ("mupi-wasserschlacht", "build_wasserschlacht.py", None),
     "funny-mupi": ("funny-mupi", "build_funny_mupi.py", None),
+    "mupi-weather": ("mupi-weather", None, "capability-apps"),
     "mupi-run-native": ("mupi-run-native", "package_mupi_run_scene.py", None),
     "countdown": ("wie-lange-noch", None, "capability-apps"),
     "cover-memory": ("cover-memory", "build_cover_memory.py", "first-party-apps"),
@@ -49,6 +50,7 @@ EXCLUDED = {
 }
 BASE_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets"}
 CAPABILITIES = {
+    "community.mupi-weather": {"weather", "storage", "audio"},
     "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control"},
     "community.usb-cd-player": {"optical-media"},
     "community.fotospass": {"camera","photo-save","shared-assets","photo-import","storage"},

@@ -72,6 +72,7 @@
           "network",
           "links",
           "homeassistant",
+          "weather",
           "device-status",
           "playback",
           "playback-control",
@@ -83,7 +84,7 @@
           "photo-import"
         ]
       },
-      "maxItems": 18
+      "maxItems": 19
     },
     "networkHosts": {
       "type": "array",

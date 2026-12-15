@@ -1,0 +1,89 @@
+(function(){
+"use strict";
+const $=id=>document.getElementById(id), sdk=window.MuPiBoxSDK, model=window.WeatherModel;
+const labels={
+ de:{title:"MuPi Wetter",back:"Zurück",reload:"Aktualisieren",loading:"MuPi schaut nach dem Wetter …",setup:"Bitte lass einen Erwachsenen den Ort und die Online-Wetter-Freigabe in den App-Einstellungen setzen.",unsupported:"Diese Box braucht eine neuere NG-Version oder die Wetter-Freigabe.",error:"MuPi findet gerade kein Wetter. Versuch es später erneut oder lass den Ort prüfen.",preview:"Browservorschau – keine Live-Wetterdaten.",demo:"Beispiel ansehen",demoPlace:"Beispielort (keine echten Wetterdaten)",demoStatus:"Nur ein Beispiel – keine echte Vorhersage!",stale:"Ältere Vorhersage – zuletzt gespeichert",updated:"Stand",hint:"Tippe für mehr",speak:"Vorlesen",speechError:"Vorlesen ist gerade nicht verfügbar.",rain:"Regenchance",wind:"Wind bis",uv:"UV-Index",sunrise:"Sonnenaufgang",sunset:"Sonnenuntergang",min:"Tiefsttemperatur",max:"Höchsttemperatur",temperature:"Temperatur",details:"Wettervorhersage"},
+ en:{title:"MuPi Weather",back:"Back",reload:"Refresh",loading:"MuPi is checking the weather …",setup:"Ask a grown-up to set the town and enable online weather in the app settings.",unsupported:"This box needs a newer NG version or weather permission.",error:"MuPi can't find the weather right now. Try again later or check the town.",preview:"Browser preview – no live weather.",demo:"Show example",demoPlace:"Example town (not live data)",demoStatus:"Example only – not a real forecast!",stale:"Older forecast – last saved",updated:"Updated",hint:"Tap for more",speak:"Read aloud",speechError:"Read aloud is not available right now.",rain:"Chance of rain",wind:"Wind up to",uv:"UV index",sunrise:"Sunrise",sunset:"Sunset",min:"Low",max:"High",temperature:"Temperature",details:"Forecast"}
+};
+let lang="de",t=labels.de,data=null,selected=null,preview=false,demo=false,busy=false,active=true,timer=null,ttsAvailable=false,speechBusy=false,request=0;
+function text(id,v){$(id).textContent=v;}
+function status(v){text("status",v);}
+function empty(message){data=null;selected=null;$("cards").replaceChildren();$("cards").hidden=true;$("detail").hidden=true;$("empty").hidden=false;text("emptyText",message);text("place","");text("stamp","");}
+function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
+function art(scene){return "assets/"+(scene==="unknown"?"cloud":scene)+".svg";}
+function showCards(){
+ if(!data)return;
+ selected=null;$("empty").hidden=true;$("detail").hidden=true;$("cards").hidden=false;$("cards").replaceChildren();
+ const l=model.strings(lang);
+ data.days.forEach((day,i)=>{
+  const d=model.describe(day,lang),b=el("button","card");b.type="button";b.dataset.scene=d.scene;
+  const h=el("h2","",l.days[i]),img=el("img");img.src=art(d.scene);img.alt="";
+  const condition=el("div","condition",d.condition),temp=el("div","temperature",model.format(day.max,"°"));
+  temp.append(el("span","low"," / "+model.format(day.min,"°")));
+  b.append(h,img,condition,temp,el("span","hint",t.hint));
+  b.addEventListener("click",()=>showDetail(i,true));$("cards").append(b);
+ });
+}
+function showDetail(i,focus=false){
+ if(!data||!data.days[i])return;selected=i;const day=data.days[i],d=model.describe(day,lang);
+ $("cards").hidden=true;$("detail").hidden=false;$("empty").hidden=true;
+ $("detailArt").src=art(d.scene);text("detailTitle",model.strings(lang).days[i]);text("detailCondition",d.condition);text("detailTip",d.tip);
+ $("speak").hidden=!ttsAvailable||demo;$("speak").disabled=speechBusy;
+ const entries=[[t.max,model.format(day.max," °C")],[t.min,model.format(day.min," °C")],[t.rain,model.format(day.rain," %")],[t.wind,model.format(day.wind," km/h")],[t.uv,model.format(day.uv)],[t.sunrise,day.sunrise||"–"],[t.sunset,day.sunset||"–"]];
+ $("metrics").replaceChildren(...entries.map(([key,value])=>{const n=el("div","metric");n.append(el("strong","",value),el("span","",key));return n;}));
+ if(focus)$("back").focus();
+}
+function render(v){
+ const old=selected;data=v;text("place",v.place);
+ status(demo?t.demoStatus:v.stale?t.stale:"");
+ text("stamp",t.updated+": "+new Intl.DateTimeFormat(lang,{timeZone:v.timezone,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(v.updated)));
+ if(old===null)showCards();else showDetail(old);
+}
+function schedule(){
+ clearTimeout(timer);
+ if(active&&!document.hidden&&!preview)timer=setTimeout(refresh,5*60*1000);
+}
+async function refresh(){
+ if(busy||!active||document.hidden||preview)return;
+ const token=++request;busy=true;$("reload").disabled=true;
+ if(!data)status(t.loading);
+ try{
+  if(!await sdk.supports("weather.forecast")){if(token===request){empty(t.unsupported);status("");}return;}
+  const config=await sdk.config.get();if(token!==request)return;
+  if(config.enabled!==true||typeof config.place!=="string"||!config.place.trim()){empty(t.setup);status("");return;}
+  const raw=await sdk.weather.forecast();if(token!==request||!active)return;
+  demo=false;render(model.normalize(raw));
+ }catch(e){if(token===request&&active){empty(t.error);status("");}}
+ finally{busy=false;$("reload").disabled=false;schedule();}
+}
+function example(){
+ const now=new Date(),zone="Europe/Berlin";
+ const values=[[0,11,21,5,12,4],[63,7,13,90,25,1],[73,-3,1,80,16,1]];
+ const days=values.map(([code,min,max,rain,wind,uv],i)=>{const date=model.dateInZone(now,zone,i);return {date,code,min,max,rain,wind,uv,sunrise:date+"T07:15",sunset:date+"T17:20"};});
+ demo=true;render(model.normalize({place:t.demoPlace,timezone:zone,updated:now.toISOString(),days}));
+}
+async function speak(){
+ if(selected===null||!data||speechBusy||!ttsAvailable||demo)return;
+ speechBusy=true;$("speak").disabled=true;
+ const day=data.days[selected],d=model.describe(day,lang),dayName=model.strings(lang).days[selected];
+ const temperature=day.max===null?"":(lang==="en"?" Up to ":" Bis zu ")+Math.round(day.max)+(lang==="en"?" degrees.":" Grad.");
+ try{await sdk.tts.speak(dayName+". "+d.condition+"."+temperature+" "+d.tip);}
+ catch(e){status(t.speechError);}
+ finally{speechBusy=false;$("speak").disabled=false;}
+}
+async function stopSpeech(){if(ttsAvailable)try{await sdk.tts.stop();}catch(e){}}
+$("back").addEventListener("click",()=>{if(selected!==null){stopSpeech();showCards();$("cards").querySelector("button")?.focus();}else{stopSpeech();sdk.exit().catch(()=>{});}});
+$("reload").addEventListener("click",()=>{if(preview){if(demo)example();}else refresh();});
+$("demo").addEventListener("click",example);$("speak").addEventListener("click",speak);
+function pause(){active=false;request++;clearTimeout(timer);stopSpeech();}
+function resume(){active=true;refresh();}
+sdk.on("lifecycle.pause",pause);sdk.on("lifecycle.resume",resume);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
+(async()=>{
+ try{const ctx=await sdk.getContext();lang=String(ctx.language||"de").toLowerCase().startsWith("de")?"de":"en";preview=ctx.preview===true;}catch(e){}
+ t=labels[lang];document.documentElement.lang=lang;text("title",t.title);text("backLabel",t.back);$("back").setAttribute("aria-label",t.back);$("reload").setAttribute("aria-label",t.reload);text("speak",t.speak);text("demo",t.demo);$("cards").setAttribute("aria-label",t.details);
+ if(preview){empty(t.preview);$("demo").hidden=false;return;}
+ try{ttsAvailable=(await sdk.tts.status()).available===true;}catch(e){}
+ refresh();
+})();
+})();
