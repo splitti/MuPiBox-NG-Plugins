@@ -4,11 +4,11 @@
   "name": "MuPi Wetter",
   "description": "Mit MuPi das Wetter für heute, morgen und übermorgen entdecken – mit Kleidungstipps, großen Bildern und Vorlesen.",
   "author": "MuPiBox Community",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "runtime": "web",
   "entry": "index.html",
-  "icon": "assets/logo-weather.svg",
-  "cover": "assets/cover.webp",
+  "icon": "assets/icon.png",
+  "cover": "assets/cover.jpg",
   "category": "learning",
   "permissions": [
     "weather",
@@ -31,7 +31,7 @@
   },
   "adminSettings": {
     "title": "MuPi Wetter · Standort",
-    "description": "Nur Ort oder Postleitzahl eingeben, keine Straße oder Hausnummer. Ortsangabe und ungefähre Koordinaten werden an Open-Meteo übermittelt; kostenloser Dienst nur für nichtkommerzielle Nutzung. Bitte den aufgelösten Ort in der App prüfen.",
+    "description": "Nur Ort oder Postleitzahl eingeben, keine Straße oder Hausnummer. Bei einer Postleitzahl den Ländercode angeben. Ortsdaten und ungefähre Koordinaten werden für Open-Meteo verarbeitet; kostenloser Dienst nur für nichtkommerzielle Nutzung. Bitte den aufgelösten Ort in der App prüfen.",
     "fields": [
       {
         "key": "enabled",
@@ -46,15 +46,15 @@
         "type": "string",
         "default": "",
         "maxLength": 80,
-        "help": "Bei Mehrdeutigkeit Ort, Region oder Postleitzahl verwenden. Keine genaue Anschrift."
+        "help": "Bei mehrdeutigen Orten Ort und Region angeben. Falls die PLZ nicht aufgelöst wird, den Ortsnamen verwenden. Keine genaue Anschrift."
       },
       {
         "key": "country",
-        "label": "Ländercode (optional)",
+        "label": "Ländercode (für PLZ erforderlich)",
         "type": "string",
         "default": "",
         "maxLength": 2,
-        "help": "Zwei Buchstaben, z. B. DE, AT, CH oder GB."
+        "help": "Zwei Buchstaben, z. B. DE, AT, CH oder GB. Für reine Ortsnamen optional."
       }
     ]
   }

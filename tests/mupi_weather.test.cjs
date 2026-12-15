@@ -40,9 +40,19 @@ test("all visual scenes and seasonal backdrops are packaged",()=>{
 
 test("illustrated assets are real bounded WebP files and old mascot vectors are removed",()=>{
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../examples/mupi-weather/assets");
- const names=["sun","hot","rain","snow","cold","wind","storm","fog","cloud","landscape-spring","landscape-summer","landscape-autumn","landscape-winter","landscape-snow","cover"];
+ const names=["sun","hot","rain","snow","cold","wind","storm","fog","cloud","landscape-spring","landscape-summer","landscape-autumn","landscape-winter","landscape-snow"];
  let total=0;
  for(const name of names){const b=fs.readFileSync(path.join(root,name+".webp"));assert.equal(b.toString("ascii",0,4),"RIFF");assert.equal(b.toString("ascii",8,12),"WEBP");total+=b.length;assert.ok(!fs.existsSync(path.join(root,name+".svg")));}
  assert.ok(total<1250000);
- const manifest=JSON.parse(fs.readFileSync(path.join(root,"../manifest.json"),"utf8"));assert.equal(manifest.cover,"assets/cover.webp");
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,"../manifest.json"),"utf8"));assert.equal(manifest.cover,"assets/cover.jpg");assert.equal(manifest.icon,"assets/icon.png");
+ const icon=fs.readFileSync(path.join(root,"icon.png"));assert.deepEqual([...icon.subarray(0,8)],[137,80,78,71,13,10,26,10]);
+ const cover=fs.readFileSync(path.join(root,"cover.jpg"));assert.equal(cover[0],0xff);assert.equal(cover[1],0xd8);assert.ok(cover.length>10000&&cover.length<250000);assert.ok(!fs.existsSync(path.join(root,"cover.webp")));
+});
+
+test("weather errors explain the location or missing country without leaking raw upstream errors",()=>{
+ assert.equal(m.errorKind(new Error("forecast unavailable: place not found; check town or postcode")),"place");
+ assert.equal(m.errorKind(new Error("forecast unavailable: postcode requires country code")),"country");
+ assert.equal(m.errorKind(new Error("weather permission not granted")),"permission");
+ assert.equal(m.errorKind(new Error("forecast unavailable: weather retry later")),"retry");
+ assert.equal(m.errorKind(new Error("private provider details")),"unavailable");
 });

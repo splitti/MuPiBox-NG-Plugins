@@ -42,5 +42,14 @@ function normalize(raw,now=new Date()){
  return {place:raw.place,timezone:raw.timezone,hemisphere:raw.hemisphere==="south"?"south":"north",updated:updated.toISOString(),stale:raw.stale===true,days};
 }
 const format=(n,unit="")=>n===null?"–":Math.round(n)+unit;
-const api={strings,describe,normalize,format,dateInZone,weatherKind,landscape};if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.WeatherModel=api;
+// Only classify stable, known host errors. Never display raw upstream text.
+function errorKind(error){
+ const message=String(error?.message||error||"");
+ if(message.includes("postcode requires country code"))return "country";
+ if(message.includes("place not found")||message.includes("invalid weather location"))return "place";
+ if(message.includes("weather permission not granted"))return "permission";
+ if(message.includes("weather retry later")||message.includes("weather update already running"))return "retry";
+ return "unavailable";
+}
+const api={strings,describe,normalize,format,dateInZone,weatherKind,landscape,errorKind};if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.WeatherModel=api;
 })(typeof window!=="undefined"?window:globalThis);
