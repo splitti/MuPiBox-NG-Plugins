@@ -52,6 +52,18 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(set(candidate[4]["permissions"]),
                          {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"})
 
+    def test_weather_only_in_compatible_catalog(self):
+        feeds = self.feeds()
+        for feed in feeds.values():
+            for e in feed["apps"]:
+                if e["id"] == "community.mupi-weather":
+                    e["version"] = "0.0.1"
+        candidate = next(c for c in pub.plan(feeds) if c[0] == "mupi-weather")
+        self.assertEqual(candidate[3], "capability-apps")
+        self.assertEqual(set(candidate[4]["permissions"]), {"weather", "storage", "audio"})
+        self.assertNotIn("weather", pub.BASE_PERMISSIONS)
+        self.assertNotIn("community.mupi-weather", [e["id"] for e in feeds["apps"]["apps"]])
+
     def test_new_app_requires_explicit_review(self):
         with patch.dict(pub.BUILDS,{},clear=True):
             with self.assertRaisesRegex(ValueError,"Classify every app"):
