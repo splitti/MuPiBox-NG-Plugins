@@ -33,7 +33,16 @@ test("cold sunny or cloudy days wear warm clothing without claiming snowfall",()
 test("all visual scenes and seasonal backdrops are packaged",()=>{
  const fs=require("node:fs"),path=require("node:path");
  const root=path.join(__dirname,"../examples/mupi-weather/assets");
- for(const n of ["spring","summer","autumn","winter","snow"])assert.ok(fs.existsSync(path.join(root,"landscape-"+n+".svg")));
- for(const n of ["sun","rain","snow","storm","wind","fog","cloud","hot","cold"])assert.ok(fs.existsSync(path.join(root,n+".svg")));
+ for(const n of ["spring","summer","autumn","winter","snow"])assert.ok(fs.existsSync(path.join(root,"landscape-"+n+".webp")));
+ for(const n of ["sun","rain","snow","storm","wind","fog","cloud","hot","cold"])assert.ok(fs.existsSync(path.join(root,n+".webp")));
  for(const n of ["sun","rain","snow","storm","fog","cloud","unknown"])assert.ok(fs.existsSync(path.join(root,"condition-"+n+".svg")));
+});
+
+test("illustrated assets are real bounded WebP files and old mascot vectors are removed",()=>{
+ const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"../examples/mupi-weather/assets");
+ const names=["sun","hot","rain","snow","cold","wind","storm","fog","cloud","landscape-spring","landscape-summer","landscape-autumn","landscape-winter","landscape-snow","cover"];
+ let total=0;
+ for(const name of names){const b=fs.readFileSync(path.join(root,name+".webp"));assert.equal(b.toString("ascii",0,4),"RIFF");assert.equal(b.toString("ascii",8,12),"WEBP");total+=b.length;assert.ok(!fs.existsSync(path.join(root,name+".svg")));}
+ assert.ok(total<1250000);
+ const manifest=JSON.parse(fs.readFileSync(path.join(root,"../manifest.json"),"utf8"));assert.equal(manifest.cover,"assets/cover.webp");
 });

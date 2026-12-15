@@ -14,7 +14,7 @@ function empty(message){
  const root=$("app");root.dataset.landscape="spring";root.dataset.temperature="unknown";root.dataset.weather="unknown";
 }
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
-function art(scene){return "assets/"+(scene==="unknown"?"cloud":scene)+".svg";}
+function art(scene){return "assets/"+(scene==="unknown"?"cloud":scene)+".webp";}
 function setView(view){
  $("app").dataset.view=view;
  $("brand").hidden=view==="detail";

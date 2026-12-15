@@ -4,16 +4,16 @@ html,body{margin:0;min-height:100%;font-family:"DejaVu Sans",system-ui,sans-seri
 body{background:#83c9e8}
 [hidden]{display:none!important}
 #app{
- --landscape:url("assets/landscape-spring.svg");--tint:transparent;--weather-tint:transparent;
+ --landscape:url("assets/landscape-spring.webp");--tint:transparent;--weather-tint:transparent;
  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:7px;padding:8px 18px 4px;
  background-image:linear-gradient(var(--weather-tint),var(--weather-tint)),linear-gradient(var(--tint),var(--tint)),var(--landscape);
  background-position:center;background-size:cover;background-attachment:scroll;
 }
-[data-landscape="spring"]{--landscape:url("assets/landscape-spring.svg")!important}
-[data-landscape="summer"]{--landscape:url("assets/landscape-summer.svg")!important}
-[data-landscape="autumn"]{--landscape:url("assets/landscape-autumn.svg")!important}
-[data-landscape="winter"]{--landscape:url("assets/landscape-winter.svg")!important}
-[data-landscape="snow"]{--landscape:url("assets/landscape-snow.svg")!important}
+[data-landscape="spring"]{--landscape:url("assets/landscape-spring.webp")!important}
+[data-landscape="summer"]{--landscape:url("assets/landscape-summer.webp")!important}
+[data-landscape="autumn"]{--landscape:url("assets/landscape-autumn.webp")!important}
+[data-landscape="winter"]{--landscape:url("assets/landscape-winter.webp")!important}
+[data-landscape="snow"]{--landscape:url("assets/landscape-snow.webp")!important}
 [data-temperature="frost"]{--tint:#83c2fc33!important}
 [data-temperature="cool"]{--tint:#9bd6ef22!important}
 [data-temperature="mild"]{--tint:transparent!important}
