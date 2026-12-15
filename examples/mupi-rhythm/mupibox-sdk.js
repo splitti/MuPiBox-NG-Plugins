@@ -429,6 +429,9 @@
   // API parity is a reviewed capability list, not a generic HTTP gateway.
   // The trusted host identifies the installed app and enforces permission,
   // parental control and local touch-session checks on every call.
+  const weather = Object.freeze({
+    async forecast() { return invoke('weather.forecast', {}); }
+  });
   const device = Object.freeze({
     async info() { return invoke('device.info', {}); },
     async system() { return invoke('device.system', {}); },
@@ -562,6 +565,7 @@
     shared,
     links,
     homeassistant,
+    weather,
     device,
     playback,
     library,
