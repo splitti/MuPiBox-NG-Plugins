@@ -2,6 +2,9 @@
 
 A bilingual (German/English) touch app for three local forecast dates. Large weather illustrations, simple clothing/outdoor tips, touch details, high/low, rain probability, wind, UV, sunrise and sunset. Optional host TTS on explicit tap. Original local vector artwork; MIT. Forecasts are not official severe-weather warnings. No tracking, GPS, exact address, external scripts or direct network access.
 
+## Artwork and seasonal display (0.1.1)
+The visual layout follows the approved illustrated mockup: wooden logo sign, three large framed forecast cards, orange MuPi, today's speech bubble, optional overview TTS, and a detail view with warm/cool temperature values, a clothing tip and five illustrated metric tiles. Local vector scenery changes with each forecast date and temperature, not the box clock: spring blossom, summer meadow, autumn foliage, winter without snow, and snow only for actual snow codes. Frost/cool/mild/warm/hot tinting and weather tinting are independent; the overview uses today's backdrop while each card and detail view use their own date. Southern-hemisphere seasons are reversed if supplied by the compatible host, otherwise north is the fallback. No animation loops or remote assets.
+
 ## Setup
 Install on a compatible NG host (companion host PR splitti/MuPiBox-NG#51). Approve weather, storage and optionally audio. In the authenticated app settings enter only city or postcode and optional ISO country code; enable online weather after reading the privacy notice. Verify the resolved city/region/country shown in the app; the provider ranks matches. Narrow ambiguous places with a postcode or region. Open-Meteo receives the location query and approximate coordinates; service is free only for noncommercial use. Forecast attribution: Open-Meteo.com, CC BY 4.0; geocoding: GeoNames. See https://open-meteo.com/en/terms and https://open-meteo.com/en/docs/geocoding-api .
 

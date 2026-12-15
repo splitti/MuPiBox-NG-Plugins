@@ -14,6 +14,18 @@ function describe(d,lang){
  if(kind!=="storm"&&kind!=="snow"&&d.min!==null&&d.min<=3)tip+=" "+l.coldTip;
  return {scene,condition:l[kind],tip};
 }
+// Seasons are based on the forecast location's calendar day, never the box's
+// local clock. The hemisphere is a coarse host-provided flag, not coordinates.
+function landscape(day,hemisphere="north"){
+ const month=typeof day?.date==="string"?Number(day.date.slice(5,7)):0;
+ const index=month>=1&&month<=12?Math.floor(month%12/3):0;
+ const season=["winter","spring","summer","autumn"][(index+(hemisphere==="south"?2:0))%4];
+ const high=num(day?.max,-90,65);
+ const temperature=high===null?"unknown":high<=0?"frost":high<=10?"cool":high<=20?"mild":high<28?"warm":"hot";
+ const kind=weatherKind(day?.code);
+ // Winter alone does not imply snow, nor does frost imply snowfall.
+ return {season,temperature,weather:kind,landscape:kind==="snow"?"snow":season};
+}
 function dateInZone(now,zone,offset=0){
  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(now);
  const part=k=>Number(parts.find(p=>p.type===k).value);
@@ -26,8 +38,8 @@ function normalize(raw,now=new Date()){
  const days=raw.days.map((d,i)=>{if(!d||d.date!==dateInZone(now,raw.timezone,i))throw Error("wrong forecast date");
   const min=num(d.min,-90,65),max=num(d.max,-90,65);
   return {date:d.date,code:num(d.code,0,99),min:min!==null&&max!==null&&min>max?null:min,max:min!==null&&max!==null&&min>max?null:max,rain:num(d.rain,0,100),wind:num(d.wind,0,400),uv:num(d.uv,0,30),sunrise:time(d.sunrise),sunset:time(d.sunset)};});
- return {place:raw.place,timezone:raw.timezone,updated:updated.toISOString(),stale:raw.stale===true,days};
+ return {place:raw.place,timezone:raw.timezone,hemisphere:raw.hemisphere==="south"?"south":"north",updated:updated.toISOString(),stale:raw.stale===true,days};
 }
 const format=(n,unit="")=>n===null?"–":Math.round(n)+unit;
-const api={strings,describe,normalize,format,dateInZone,weatherKind};if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.WeatherModel=api;
+const api={strings,describe,normalize,format,dateInZone,weatherKind,landscape};if(typeof module!=="undefined"&&module.exports)module.exports=api;else global.WeatherModel=api;
 })(typeof window!=="undefined"?window:globalThis);

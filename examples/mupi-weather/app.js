@@ -2,39 +2,71 @@
 "use strict";
 const $=id=>document.getElementById(id), sdk=window.MuPiBoxSDK, model=window.WeatherModel;
 const labels={
- de:{title:"MuPi Wetter",back:"Zurück",reload:"Aktualisieren",loading:"MuPi schaut nach dem Wetter …",setup:"Bitte lass einen Erwachsenen den Ort und die Online-Wetter-Freigabe in den App-Einstellungen setzen.",unsupported:"Diese Box braucht eine neuere NG-Version oder die Wetter-Freigabe.",error:"MuPi findet gerade kein Wetter. Versuch es später erneut oder lass den Ort prüfen.",preview:"Browservorschau – keine Live-Wetterdaten.",demo:"Beispiel ansehen",demoPlace:"Beispielort (keine echten Wetterdaten)",demoStatus:"Nur ein Beispiel – keine echte Vorhersage!",stale:"Ältere Vorhersage – zuletzt gespeichert",updated:"Stand",hint:"Tippe für mehr",speak:"Vorlesen",speechError:"Vorlesen ist gerade nicht verfügbar.",rain:"Regenchance",wind:"Wind bis",uv:"UV-Index",sunrise:"Sonnenaufgang",sunset:"Sonnenuntergang",min:"Tiefsttemperatur",max:"Höchsttemperatur",temperature:"Temperatur",details:"Wettervorhersage"},
- en:{title:"MuPi Weather",back:"Back",reload:"Refresh",loading:"MuPi is checking the weather …",setup:"Ask a grown-up to set the town and enable online weather in the app settings.",unsupported:"This box needs a newer NG version or weather permission.",error:"MuPi can't find the weather right now. Try again later or check the town.",preview:"Browser preview – no live weather.",demo:"Show example",demoPlace:"Example town (not live data)",demoStatus:"Example only – not a real forecast!",stale:"Older forecast – last saved",updated:"Updated",hint:"Tap for more",speak:"Read aloud",speechError:"Read aloud is not available right now.",rain:"Chance of rain",wind:"Wind up to",uv:"UV index",sunrise:"Sunrise",sunset:"Sunset",min:"Low",max:"High",temperature:"Temperature",details:"Forecast"}
+ de:{title:"MuPi Wetter",titleWord:"Wetter",tipLabel:"Tipp von MuPi:",speakOverview:"Vorhersage vorlesen",maxShort:"Höchstwert",minShort:"Tiefstwert",back:"Zurück",reload:"Aktualisieren",loading:"MuPi schaut nach dem Wetter …",setup:"Bitte lass einen Erwachsenen den Ort und die Online-Wetter-Freigabe in den App-Einstellungen setzen.",unsupported:"Diese Box braucht eine neuere NG-Version oder die Wetter-Freigabe.",error:"MuPi findet gerade kein Wetter. Versuch es später erneut oder lass den Ort prüfen.",preview:"Browservorschau – keine Live-Wetterdaten.",demo:"Beispiel ansehen",demoPlace:"Beispielort (keine echten Wetterdaten)",demoStatus:"Nur ein Beispiel – keine echte Vorhersage!",stale:"Ältere Vorhersage – zuletzt gespeichert",updated:"Stand",hint:"Tippe für mehr",speak:"Vorlesen",speechError:"Vorlesen ist gerade nicht verfügbar.",rain:"Regenchance",wind:"Wind bis",uv:"UV-Index",sunrise:"Sonnenaufgang",sunset:"Sonnenuntergang",min:"Tiefsttemperatur",max:"Höchsttemperatur",temperature:"Temperatur",details:"Wettervorhersage"},
+ en:{title:"MuPi Weather",titleWord:"Weather",tipLabel:"MuPi’s tip:",speakOverview:"Read forecast aloud",maxShort:"High",minShort:"Low",back:"Back",reload:"Refresh",loading:"MuPi is checking the weather …",setup:"Ask a grown-up to set the town and enable online weather in the app settings.",unsupported:"This box needs a newer NG version or weather permission.",error:"MuPi can't find the weather right now. Try again later or check the town.",preview:"Browser preview – no live weather.",demo:"Show example",demoPlace:"Example town (not live data)",demoStatus:"Example only – not a real forecast!",stale:"Older forecast – last saved",updated:"Updated",hint:"Tap for more",speak:"Read aloud",speechError:"Read aloud is not available right now.",rain:"Chance of rain",wind:"Wind up to",uv:"UV index",sunrise:"Sunrise",sunset:"Sunset",min:"Low",max:"High",temperature:"Temperature",details:"Forecast"}
 };
 let lang="de",t=labels.de,data=null,selected=null,preview=false,demo=false,busy=false,active=true,timer=null,ttsAvailable=false,speechBusy=false,request=0;
 function text(id,v){$(id).textContent=v;}
 function status(v){text("status",v);}
-function empty(message){data=null;selected=null;$("cards").replaceChildren();$("cards").hidden=true;$("detail").hidden=true;$("empty").hidden=false;text("emptyText",message);text("place","");text("stamp","");}
+function empty(message){
+ data=null;selected=null;setView("overview");$("cards").replaceChildren();$("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=true;$("empty").hidden=false;
+ $("place").hidden=true;text("emptyText",message);text("place","");text("stamp","");
+ const root=$("app");root.dataset.landscape="spring";root.dataset.temperature="unknown";root.dataset.weather="unknown";
+}
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
 function art(scene){return "assets/"+(scene==="unknown"?"cloud":scene)+".svg";}
+function setView(view){
+ $("app").dataset.view=view;
+ $("brand").hidden=view==="detail";
+ text("titleWord",view==="detail"&&selected!==null?model.strings(lang).days[selected]:t.titleWord);
+}
+function applyLandscape(element,day){
+ const p=model.landscape(day,data?.hemisphere);
+ element.dataset.season=p.season;
+ element.dataset.landscape=p.landscape;
+ element.dataset.temperature=p.temperature;
+ element.dataset.weather=p.weather;
+}
+function summary(day,i){
+ const d=model.describe(day,lang),name=model.strings(lang).days[i];
+ const temp=day.max===null?"":(lang==="en"?" · Up to ":" · Bis zu ")+Math.round(day.max)+" °C";
+ return name+": "+d.condition+temp+".";
+}
+function conditionIcon(day){
+ const type=model.weatherKind(day.code);
+ return "assets/condition-"+type+".svg";
+}
 function showCards(){
  if(!data)return;
- selected=null;$("empty").hidden=true;$("detail").hidden=true;$("cards").hidden=false;$("cards").replaceChildren();
+ selected=null;setView("overview");applyLandscape($("app"),data.days[0]);
+ $("empty").hidden=true;$("detail").hidden=true;$("overviewTip").hidden=false;$("cards").hidden=false;$("cards").replaceChildren();
  const l=model.strings(lang);
  data.days.forEach((day,i)=>{
-  const d=model.describe(day,lang),b=el("button","card");b.type="button";b.dataset.scene=d.scene;
-  const h=el("h2","",l.days[i]),img=el("img");img.src=art(d.scene);img.alt="";
-  const condition=el("div","condition",d.condition),temp=el("div","temperature",model.format(day.max,"°"));
-  temp.append(el("span","low"," / "+model.format(day.min,"°")));
-  b.append(h,img,condition,temp,el("span","hint",t.hint));
-  b.addEventListener("click",()=>showDetail(i,true));$("cards").append(b);
+  const d=model.describe(day,lang),button=el("button","card");button.type="button";button.dataset.scene=d.scene;button.dataset.day=String(i);applyLandscape(button,day);
+  const title=el("h2","",l.days[i]),scene=el("div","card-scene"),img=el("img","mascot");img.src=art(d.scene);img.alt="";scene.append(img);
+  const info=el("div","card-info"),temp=el("div","temperature");
+  temp.append(el("span","high",model.format(day.max,"°C")),el("span","separator"," · "),el("span","low",model.format(day.min,"°C")));
+  info.append(temp,el("div","condition",d.condition));
+  button.append(title,scene,info);button.setAttribute("aria-label",summary(day,i)+" "+t.hint);
+  button.addEventListener("click",()=>showDetail(i,true));$("cards").append(button);
  });
+ const today=data.days[0],d=model.describe(today,lang);$("overviewArt").src=art(d.scene);
+ text("overviewTitle",summary(today,0));text("overviewText",d.tip);
+ $("speakOverview").hidden=!ttsAvailable||demo;$("speakOverview").disabled=speechBusy;
 }
 function showDetail(i,focus=false){
- if(!data||!data.days[i])return;selected=i;const day=data.days[i],d=model.describe(day,lang);
- $("cards").hidden=true;$("detail").hidden=false;$("empty").hidden=true;
- $("detailArt").src=art(d.scene);text("detailTitle",model.strings(lang).days[i]);text("detailCondition",d.condition);text("detailTip",d.tip);
+ if(!data||!data.days[i])return;selected=i;setView("detail");const day=data.days[i],d=model.describe(day,lang);applyLandscape($("app"),day);
+ $("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=false;$("empty").hidden=true;
+ $("detailArt").src=art(d.scene);$("detailIcon").src=conditionIcon(day);
+ text("detailMax",model.format(day.max," °C"));text("detailMin",model.format(day.min," °C"));
+ text("detailCondition",d.condition);text("detailSummary",summary(day,i));text("detailTip",d.tip);
  $("speak").hidden=!ttsAvailable||demo;$("speak").disabled=speechBusy;
- const entries=[[t.max,model.format(day.max," °C")],[t.min,model.format(day.min," °C")],[t.rain,model.format(day.rain," %")],[t.wind,model.format(day.wind," km/h")],[t.uv,model.format(day.uv)],[t.sunrise,day.sunrise||"–"],[t.sunset,day.sunset||"–"]];
- $("metrics").replaceChildren(...entries.map(([key,value])=>{const n=el("div","metric");n.append(el("strong","",value),el("span","",key));return n;}));
+ const entries=[[t.rain,model.format(day.rain," %"),"rain"],[t.wind,model.format(day.wind," km/h"),"wind"],[t.uv,model.format(day.uv),"uv"],[t.sunrise,day.sunrise||"–","sunrise"],[t.sunset,day.sunset||"–","sunset"]];
+ $("metrics").replaceChildren(...entries.map(([key,value,icon])=>{const n=el("div","metric"),img=el("img");img.src="assets/metric-"+icon+".svg";img.alt="";n.append(img,el("span","",key),el("strong","",value));return n;}));
  if(focus)$("back").focus();
 }
 function render(v){
- const old=selected;data=v;text("place",v.place);
+ const old=selected;data=v;text("place",v.place);$("place").hidden=false;
  status(demo?t.demoStatus:v.stale?t.stale:"");
  text("stamp",t.updated+": "+new Intl.DateTimeFormat(lang,{timeZone:v.timezone,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(v.updated)));
  if(old===null)showCards();else showDetail(old);
@@ -63,25 +95,25 @@ function example(){
  demo=true;render(model.normalize({place:t.demoPlace,timezone:zone,updated:now.toISOString(),days}));
 }
 async function speak(){
- if(selected===null||!data||speechBusy||!ttsAvailable||demo)return;
- speechBusy=true;$("speak").disabled=true;
- const day=data.days[selected],d=model.describe(day,lang),dayName=model.strings(lang).days[selected];
+ if(!data||speechBusy||!ttsAvailable||demo)return;
+ speechBusy=true;$("speak").disabled=true;$("speakOverview").disabled=true;
+ const index=selected===null?0:selected,day=data.days[index],d=model.describe(day,lang),dayName=model.strings(lang).days[index];
  const temperature=day.max===null?"":(lang==="en"?" Up to ":" Bis zu ")+Math.round(day.max)+(lang==="en"?" degrees.":" Grad.");
  try{await sdk.tts.speak(dayName+". "+d.condition+"."+temperature+" "+d.tip);}
  catch(e){status(t.speechError);}
- finally{speechBusy=false;$("speak").disabled=false;}
+ finally{speechBusy=false;$("speak").disabled=false;$("speakOverview").disabled=false;}
 }
 async function stopSpeech(){if(ttsAvailable)try{await sdk.tts.stop();}catch(e){}}
 $("back").addEventListener("click",()=>{if(selected!==null){stopSpeech();showCards();$("cards").querySelector("button")?.focus();}else{stopSpeech();sdk.exit().catch(()=>{});}});
 $("reload").addEventListener("click",()=>{if(preview){if(demo)example();}else refresh();});
-$("demo").addEventListener("click",example);$("speak").addEventListener("click",speak);
+$("demo").addEventListener("click",example);$("speak").addEventListener("click",speak);$("speakOverview").addEventListener("click",speak);
 function pause(){active=false;request++;clearTimeout(timer);stopSpeech();}
 function resume(){active=true;refresh();}
 sdk.on("lifecycle.pause",pause);sdk.on("lifecycle.resume",resume);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
 (async()=>{
  try{const ctx=await sdk.getContext();lang=String(ctx.language||"de").toLowerCase().startsWith("de")?"de":"en";preview=ctx.preview===true;}catch(e){}
- t=labels[lang];document.documentElement.lang=lang;text("title",t.title);text("backLabel",t.back);$("back").setAttribute("aria-label",t.back);$("reload").setAttribute("aria-label",t.reload);text("speak",t.speak);text("demo",t.demo);$("cards").setAttribute("aria-label",t.details);
+ t=labels[lang];document.documentElement.lang=lang;setView("overview");$("back").setAttribute("aria-label",t.back);$("reload").setAttribute("aria-label",t.reload);text("speakText",t.speak);text("speakOverviewText",t.speakOverview);text("tipLabel",t.tipLabel);text("maxLabel",t.maxShort);text("minLabel",t.minShort);text("demo",t.demo);$("cards").setAttribute("aria-label",t.details);
  if(preview){empty(t.preview);$("demo").hidden=false;return;}
  try{ttsAvailable=(await sdk.tts.status()).available===true;}catch(e){}
  refresh();
