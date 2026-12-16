@@ -1,0 +1,34 @@
+# MuPiBox-NG-Plugins – Entwicklungsstatus
+
+Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine Stable-Freigabe. Fehlende oder veraltete Bewertungen werden ausdrücklich markiert.
+
+**Offene Issues: 3 · Offene PRs: 1**
+
+## Offene Vorgänge
+
+| Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [#138](https://github.com/splitti/MuPiBox-NG-Plugins/issues/138) | Admin-SDK: lokale/NAS-Hörspiele für Bücherkiste und Adventskalender auswählen | Feature | Praxistest offen | Maintainer | Passende App-Pakete mit Admin-Bibliotheksrecht im Zusammenspiel testen. | [#139](https://github.com/splitti/MuPiBox-NG-Plugins/pull/139), [#141](https://github.com/splitti/MuPiBox-NG-Plugins/pull/141) | NG 1.0.7-alpha.1 (Host) |
+| [#106](https://github.com/splitti/MuPiBox-NG-Plugins/issues/106) | MuPi Run: 1:1 Qt-Quick-Port und reproduzierbarer Web-vs-Native-Benchmark | Technik | Blockiert | Entwicklung | Isolierte native Laufzeit/Host-SDK und fairen Gerätevergleich abschließen. | [#107](https://github.com/splitti/MuPiBox-NG-Plugins/pull/107) | – |
+| [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
+
+## Feature Requests
+
+| Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [#138](https://github.com/splitti/MuPiBox-NG-Plugins/issues/138) | Admin-SDK: lokale/NAS-Hörspiele für Bücherkiste und Adventskalender auswählen | Feature | Praxistest offen | Maintainer | Passende App-Pakete mit Admin-Bibliotheksrecht im Zusammenspiel testen. | [#139](https://github.com/splitti/MuPiBox-NG-Plugins/pull/139), [#141](https://github.com/splitti/MuPiBox-NG-Plugins/pull/141) | NG 1.0.7-alpha.1 (Host) |
+| [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
+
+## Offene Pull Requests
+
+| PR | Thema | Status | Zuordnung |
+| --- | --- | --- | --- |
+| [#135](https://github.com/splitti/MuPiBox-NG-Plugins/pull/135) | feat: add Audiobookshelf sync and on-demand offline cache plugin | PR – Review | Zuordnung prüfen |
+
+## Zuletzt geschlossene Issues (max. 20)
+
+Geschlossen bedeutet nicht automatisch veröffentlicht oder praktisch abgenommen.
+
+| Issue | Thema | Schließgrund | Datum |
+| --- | --- | --- | --- |
+| [#145](https://github.com/splitti/MuPiBox-NG-Plugins/issues/145) | MuPi Weather – child-friendly three-day forecast | completed | 2026-12-15 |
