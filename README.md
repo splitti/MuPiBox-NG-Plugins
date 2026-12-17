@@ -8,7 +8,7 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Anwender / Maintainer | Fix über NG PR #74 in main. Test-Backport in NG PR #75 wartet auf manuellen Merge und Geräteabnahme; Original-App am Touchscreen nach Veröffentlichung prüfen. | – | – |
+| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG PR #74; Test-Backport NG PR #75 wartet auf Merge und Abnahme. Nach bestätigter Testveröffentlichung Nachtestschritte melden. | – | – |
 | [#106](https://github.com/splitti/MuPiBox-NG-Plugins/issues/106) | MuPi Run: 1:1 Qt-Quick-Port und reproduzierbarer Web-vs-Native-Benchmark | Technik | Blockiert | Entwicklung | Isolierte native Laufzeit/Host-SDK und fairen Gerätevergleich abschließen. | [#107](https://github.com/splitti/MuPiBox-NG-Plugins/pull/107) | – |
 | [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
 
@@ -16,7 +16,7 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Anwender / Maintainer | Fix über NG PR #74 in main. Test-Backport in NG PR #75 wartet auf manuellen Merge und Geräteabnahme; Original-App am Touchscreen nach Veröffentlichung prüfen. | – | – |
+| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG PR #74; Test-Backport NG PR #75 wartet auf Merge und Abnahme. Nach bestätigter Testveröffentlichung Nachtestschritte melden. | – | – |
 
 ## Feature Requests
 
