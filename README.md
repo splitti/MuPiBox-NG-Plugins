@@ -2,15 +2,15 @@
 
 Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine Stable-Freigabe. Fehlende oder veraltete Bewertungen werden ausdrücklich markiert.
 
-**Offene Issues: 5 · Offene PRs: 2**
+**Offene Issues: 5 · Offene PRs: 4**
 
 ## Offene Vorgänge
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | Entscheidung nötig | Maintainer | NG-Host-Schnittstelle für freigegebene eigene Aufnahmen festlegen. Audio-Fokus, Ende-Ereignis, Formate und Timerstart aus NG #30 abdecken. | – | – |
-| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Fix #151 prüfen. Für offizielle Katalogmetadaten kompatiblen Feed oder Host-Umstieg festlegen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG PR #74; Test-Backport NG PR #75 wartet auf Merge und Abnahme. Nach bestätigter Testveröffentlichung Nachtestschritte melden. | – | – |
+| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
+| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG #74. Test-Backport #75 und Sammelentwurf NG #93 enthalten die Änderung. Review, Geräteabnahme und Testveröffentlichung offen. | – | – |
 | [#106](https://github.com/splitti/MuPiBox-NG-Plugins/issues/106) | MuPi Run: 1:1 Qt-Quick-Port und reproduzierbarer Web-vs-Native-Benchmark | Technik | Blockiert | Entwicklung | Isolierte native Laufzeit/Host-SDK und fairen Gerätevergleich abschließen. | [#107](https://github.com/splitti/MuPiBox-NG-Plugins/pull/107) | – |
 | [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
 
@@ -18,8 +18,8 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Fix #151 prüfen. Für offizielle Katalogmetadaten kompatiblen Feed oder Host-Umstieg festlegen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG PR #74; Test-Backport NG PR #75 wartet auf Merge und Abnahme. Nach bestätigter Testveröffentlichung Nachtestschritte melden. | – | – |
+| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
+| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG #74. Test-Backport #75 und Sammelentwurf NG #93 enthalten die Änderung. Review, Geräteabnahme und Testveröffentlichung offen. | – | – |
 
 ## Feature Requests
 
@@ -32,6 +32,8 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | PR | Thema | Status | Wartet auf | Nächster Schritt | Zuordnung |
 | --- | --- | --- | --- | --- | --- |
+| [#153](https://github.com/splitti/MuPiBox-NG-Plugins/pull/153) | Test the cover memory fallback and repeated taps | PR – Entwurf | Maintainer | Regressionstests für Cover-Fallback und wiederholtes Antippen. SDK-CI grün. Review offen. | Eigenständiger PR / Zuordnung prüfen |
+| [#152](https://github.com/splitti/MuPiBox-NG-Plugins/pull/152) | Add the timer interface to the public SDK | PR – Entwurf | Maintainer | Öffentlichen Timer-Vertrag, SDK und Packager abgleichen. CI grün. Review und Gerätetest mit einer über das SDK gebauten App offen. | Eigenständiger PR / Zuordnung prüfen |
 | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | Support optional store categories in plugin manifests | PR – Entwurf | Maintainer | SDK- und Beispiel-CI grün. Draft prüfen und öffentliche Feed-Kompatibilität mit älteren NG-Hosts klären. | Mit Issue verknüpft |
 | [#135](https://github.com/splitti/MuPiBox-NG-Plugins/pull/135) | feat: add Audiobookshelf sync and on-demand offline cache plugin | Änderungen verlangt | Entwicklung / Beitragender | Security-Review: Host-Provider-Architektur statt externer systemd-/IPC-Lösung prüfen. Nicht unverändert mergen. | Eigenständiger PR / Zuordnung prüfen |
 
