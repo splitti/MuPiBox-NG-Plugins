@@ -223,3 +223,37 @@ Nur in der eigenen, authentifizierten App-Verwaltung: `MuPiBoxAdminSDK.audio`.
 ## MuPi Weather (compatible host required)
 
 `sdk.weather.forecast()` invokes `weather.forecast` with no arguments. This is a dedicated capability for the reviewed `community.mupi-weather` app, requiring approved `weather` and `storage` permissions and an explicit enabled flag in owner-managed settings. No general network access is granted. The host chooses the configured city/postcode, optionally narrowed by country/region, and returns `{place, timezone, hemisphere, updated, stale, days:[{date,code,min,max,rain,wind,uv,sunrise,sunset}]}` for three local dates. The optional coarse hemisphere flag is "north" or "south" and enables seasonal artwork without exposing coordinates. Numeric values can be null. Units: °C, precipitation probability %, km/h, UV index; WMO weather codes. Time strings are local to the forecast location. Use `supports('weather.forecast')` before invoking; denied/unavailable is not sunny weather. Open-Meteo's free service is for non-commercial use only. Show attribution (weather data by Open-Meteo.com, CC BY 4.0; geocoding by GeoNames), and disclose that the town/postcode and approximate coordinates are sent to the service. No GPS, street address or child-provided query.
+
+## Timer (`timers`, NG ab 1.1.2, nur auf der Box)
+
+| SDK-Funktion | Bridge | Ergebnis / Verhalten |
+| --- | --- | --- |
+| `sdk.timer.set(slot, delaySeconds)` | `timer.set` | Startet oder ersetzt Timer 1 oder 2. 5 Sekunden bis 30 Tage. |
+| `sdk.timer.cancel(slot)` | `timer.cancel` | Löscht den Timer, auch wenn er schon abgelaufen ist. |
+| `sdk.timer.list()` | `timer.list` | `{timers:[{slot,dueAt,delivered}]}`, `dueAt` als UTC-Zeit. |
+| `sdk.timer.onFired(callback)` | Ereignis `timer.fired` | Liefert `{slot}`. Der Rückgabewert meldet den Listener ab. |
+
+- Jede App hat je Benutzerprofil zwei eigene Timer. Sie überstehen einen
+  Neustart der Box. Ein App-Update, das Deaktivieren der App und der Entzug des
+  Rechts löschen sie.
+- Läuft die App bei Ablauf, erhält sie `timer.fired`. Läuft sie nicht, öffnet
+  die Box sie, sofern Profil, Recht und Elternschutz das erlauben. Dann kommt
+  kein Ereignis; `list()` zeigt den Timer mit `delivered: true`.
+- Im Standby öffnet die Box nichts. Ist ein Timer um mehr als fünf Minuten
+  überfällig, startet die App nicht mehr von selbst; `list()` zeigt ihn weiter
+  mit `delivered: false`.
+- Deshalb nach jedem Start erst den Listener anmelden und dann einmal `list()`
+  aufrufen. Einen behandelten Timer mit `cancel()` löschen, sonst steht er beim
+  nächsten Start wieder in der Liste.
+- Vor der Nutzung `sdk.supports('timer.set')` prüfen. Versionen vor 1.1.2
+  lehnen Apps mit dem Recht `timers` bei der Installation ab. Solche Apps
+  gehören deshalb nicht in den allgemeinen Katalog `apps.json`.
+
+```js
+async function handle(slot) { ring(slot); await sdk.timer.cancel(slot); }
+sdk.timer.onFired(({slot}) => handle(slot));
+for (const t of (await sdk.timer.list()).timers) {
+  if (t.delivered || Date.parse(t.dueAt) <= Date.now()) await handle(t.slot);
+}
+await sdk.timer.set(1, 10 * 60);
+```

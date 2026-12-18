@@ -48,7 +48,7 @@ Example manifest:
 | `runtime` | `"web"` or experimental `"qtquick-scene"` (declarative JSON; no QML code) |
 | `entry`, `icon` | Relative paths inside the package, no absolute paths or `..` |
 | `cover` | Optional raster home-tile image (PNG/JPG/JPEG/WebP) relative to the package root; not the app background |
-| `permissions` | Requested privileges, **not grants**: `storage`, `controller`, `audio`, `camera`, `photo-save`, `shared-assets`, `links`, `homeassistant`, `weather`, `device-status`, `playback`, `playback-control`, `media-library`, `media-library-control`, `photo-import`, `optical-media`, `cover-art`, `coloring-pages` (`network` is reserved in the packaging schema for backwards compatibility but not supported by the host; see [SDK API reference](sdk-api-reference.md)) |
+| `permissions` | Requested privileges, **not grants**: `storage`, `controller`, `audio`, `camera`, `photo-save`, `shared-assets`, `links`, `homeassistant`, `weather`, `timers`, `device-status`, `playback`, `playback-control`, `media-library`, `media-library-control`, `photo-import`, `optical-media`, `cover-art`, `coloring-pages` (`network` is reserved in the packaging schema for backwards compatibility but not supported by the host; see [SDK API reference](sdk-api-reference.md)) |
 | `networkHosts` | Explicit hostname allowlist **required** when requesting `network` |
 | `category` | Preferred native menu location: `games`, `creative`, `learning`, `tools`, or `other` (defaults to `games`) |
 | `display` | Preferred orientation, minimum size and optional native MuPiBox chrome settings |

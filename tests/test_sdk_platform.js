@@ -60,6 +60,44 @@ test('weather forecast bridge has no caller-controlled parameters', async () => 
   await assert.rejects(loadSDK(false).sdk.weather.forecast(), /host unavailable/);
 });
 
+test('timers validate slots and delays before they reach the host', async () => {
+  const {sdk, calls} = loadSDK();
+  assert.equal(Object.isFrozen(sdk.timer), true);
+  await sdk.timer.set(1, 5);
+  await sdk.timer.set(2, 2592000);
+  await sdk.timer.cancel(2);
+  await sdk.timer.list();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    {method: 'timer.set', payload: {slot: 1, delaySeconds: 5}},
+    {method: 'timer.set', payload: {slot: 2, delaySeconds: 2592000}},
+    {method: 'timer.cancel', payload: {slot: 2}},
+    {method: 'timer.list', payload: {}}
+  ]);
+  for (const slot of [0, 3, '1', 1.5, null, undefined]) {
+    await assert.rejects(sdk.timer.set(slot, 60), {name: 'TypeError'});
+    await assert.rejects(sdk.timer.cancel(slot), {name: 'TypeError'});
+  }
+  for (const delay of [4, 2592001, 5.5, '60', NaN, undefined]) {
+    await assert.rejects(sdk.timer.set(1, delay), {name: 'TypeError'});
+  }
+  assert.equal(calls.length, 4);
+  await assert.rejects(loadSDK(false).sdk.timer.list(), /host unavailable/);
+});
+
+test('a due timer reaches the app and the listener can be removed', () => {
+  let deliver;
+  const window = {console, navigator: {language: 'de'}, addEventListener() {},
+    __MUPIBOX_BRIDGE__: {invoke: async () => ({}), subscribe(callback) { deliver = callback; }}};
+  vm.runInNewContext(source, {window, console});
+  const slots = [];
+  const stop = window.MuPiBoxSDK.timer.onFired(({slot}) => slots.push(slot));
+  deliver({event: 'timer.fired', payload: {slot: 2}});
+  deliver({event: 'admin.reboot', payload: {slot: 1}});
+  stop();
+  deliver({event: 'timer.fired', payload: {slot: 1}});
+  assert.deepEqual(slots, [2]);
+});
+
 test('playback transport rejects privileged and malformed actions before host invocation', async () => {
   const {sdk, calls} = loadSDK();
   for (const invalid of ['shutdown', 'stop', '/api/admin', '', null, 123, 'NEXT']) {

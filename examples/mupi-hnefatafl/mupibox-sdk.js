@@ -429,6 +429,27 @@
   // API parity is a reviewed capability list, not a generic HTTP gateway.
   // The trusted host identifies the installed app and enforces permission,
   // parental control and local touch-session checks on every call.
+  // Two timers per app and user profile, kept by the box across restarts.
+  // A running app gets the event. If the box had to open the app, there is no
+  // event: call list() once after the start and cancel() every handled timer.
+  function checkTimerSlot(slot) {
+    if (slot !== 1 && slot !== 2) throw new TypeError('timer slot must be 1 or 2');
+  }
+  const timer = Object.freeze({
+    async set(slot, delaySeconds) {
+      checkTimerSlot(slot);
+      if (!Number.isInteger(delaySeconds) || delaySeconds < 5 || delaySeconds > 2592000)
+        throw new TypeError('timer delay must be 5 seconds to 30 days');
+      return invoke('timer.set', {slot, delaySeconds});
+    },
+    async cancel(slot) {
+      checkTimerSlot(slot);
+      return invoke('timer.cancel', {slot});
+    },
+    async list() { return invoke('timer.list', {}); },
+    onFired(callback) { return on('timer.fired', callback); }
+  });
+
   const weather = Object.freeze({
     async forecast() { return invoke('weather.forecast', {}); }
   });
@@ -566,6 +587,7 @@
     links,
     homeassistant,
     weather,
+    timer,
     device,
     playback,
     library,
@@ -618,7 +640,7 @@
   if (bridge && typeof bridge.subscribe === 'function') {
     bridge.subscribe((message) => {
       if (!message || typeof message.event !== 'string') return;
-      if (['input', 'controller.connection', 'lifecycle.pause', 'lifecycle.resume', 'camera.stopped'].includes(message.event)) {
+      if (['input', 'controller.connection', 'lifecycle.pause', 'lifecycle.resume', 'camera.stopped', 'timer.fired'].includes(message.event)) {
         emit(message.event, message.payload || {});
       }
     });
