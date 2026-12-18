@@ -32,7 +32,7 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | PR | Thema | Status | Wartet auf | Nächster Schritt | Zuordnung |
 | --- | --- | --- | --- | --- | --- |
-| [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | Support optional store categories in plugin manifests | PR – Entwurf | Maintainer | Manifest-Schema und Packager mit neuer Katalogkategorie prüfen. Öffentliche Feed-Kompatibilität mit älteren NG-Hosts klären. | Mit Issue verknüpft |
+| [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | Support optional store categories in plugin manifests | PR – Entwurf | Maintainer | SDK- und Beispiel-CI grün. Draft prüfen und öffentliche Feed-Kompatibilität mit älteren NG-Hosts klären. | Mit Issue verknüpft |
 | [#135](https://github.com/splitti/MuPiBox-NG-Plugins/pull/135) | feat: add Audiobookshelf sync and on-demand offline cache plugin | Änderungen verlangt | Entwicklung / Beitragender | Security-Review: Host-Provider-Architektur statt externer systemd-/IPC-Lösung prüfen. Nicht unverändert mergen. | Eigenständiger PR / Zuordnung prüfen |
 
 ## Zuletzt geschlossene Issues (max. 20)
