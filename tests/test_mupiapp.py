@@ -180,6 +180,22 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result["category"], "creative")
         self.assertFalse(validate_package(self.output)["display"]["showBackButton"])
 
+    def test_store_category_is_optional_and_independent_of_menu_category(self):
+        self.assertNotIn("storeCategory", validate_manifest(self.manifest, {"index.html"}))
+        self.manifest.update(category="tools", storeCategory="information")
+        (self.source / "manifest.json").write_text(json.dumps(self.manifest))
+        pack(self.source, self.output)
+        result = validate_package(self.output)
+        self.assertEqual(result["category"], "tools")
+        self.assertEqual(result["storeCategory"], "information")
+
+    def test_invalid_store_categories_are_rejected(self):
+        for value in ("", "unknown", None, ["information"]):
+            with self.subTest(value=value):
+                self.manifest["storeCategory"] = value
+                with self.assertRaisesRegex(PackageError, "invalid app store category"):
+                    validate_manifest(self.manifest, {"index.html"})
+
     def test_optional_raster_cover_is_packaged_and_validated(self):
         self.manifest["cover"] = "assets/cover.png"
         (self.source / "assets").mkdir()
