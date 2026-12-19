@@ -257,3 +257,41 @@ for (const t of (await sdk.timer.list()).timers) {
 }
 await sdk.timer.set(1, 10 * 60);
 ```
+
+## Eigene Aufnahmen (`audio` und `shared-assets`, Host mit `audio.recording.play`, nur auf der Box)
+
+Spielt auf dem Touchdisplay ab, was Eltern in der App-Verwaltung aufgenommen
+haben, etwa eine vorgelesene Buchseite. Kein Mikrofonzugriff nötig.
+
+| SDK-Funktion | Bridge | Ergebnis / Verhalten |
+| --- | --- | --- |
+| `sdk.recording.play(path)` | `audio.recording.play`, `.wait` | Startet die Aufnahme und liefert `{ended, stop()}`. |
+| `ended` | `audio.recording.wait` | Promise, endet genau einmal mit `completed`, `stopped` oder `error`. |
+| `stop()` am Ergebnis | `audio.recording.stop` | Stoppt nur diese Aufnahme, nie eine spätere. |
+| `sdk.recording.stop()` | `audio.recording.stop` | Stoppt die laufende Aufnahme der App. |
+| `sdk.recording.status()` | `audio.recording.status` | `{state, playing, request_id}` |
+
+- `path` ist relativ zum Ordner der App, zum Beispiel
+  `books/mein-buch/seite-01.ogg`. Erlaubt sind `.ogg` und `.webm` aus den
+  freigegebenen Ordnern der eigenen App, höchstens 8 MiB und 3 Minuten.
+- Aufnahme und Sprachausgabe teilen sich einen Platz. Läuft schon etwas, lehnt
+  der Host den Start ab. Vor der nächsten Seite deshalb erst stoppen.
+- Musik pausiert und läuft danach weiter, außer jemand hat sie inzwischen
+  gestoppt oder die Elternkontrolle sperrt. Es gilt die Lautstärke der Box.
+- Beim Verlassen der App, im Standby und bei einer Sperre endet die Aufnahme.
+- Vor der Nutzung `sdk.supports('audio.recording.play')` prüfen und auf älteren
+  Hosts die Schaltfläche ausblenden. Im Browser gibt es die Funktion nicht.
+- Öffnet ein Timer die App, kann sie die Aufnahme genauso starten.
+
+```js
+let current = null;
+async function readPage(path) {
+  await current?.stop();
+  current = await sdk.recording.play(path);
+  showPlaying(true);
+  const mine = current;
+  const state = await mine.ended;       // completed, stopped oder error
+  if (mine === current) showPlaying(false);
+  return state;
+}
+```
