@@ -8,7 +8,7 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | Wartet auf Anwender | Anwender / Entwicklung | App, App-Version und Auslöser klären: längere Pause oder App-Update. Verwandt mit NG #26. Prüfung im NG-Host läuft. | – | – |
+| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | PR – Entwurf | Maintainer | Anwender meldet den Hinweis direkt nach einem App-Update. NG #106 präzisiert den Text. Review und Touchscreen-Prüfung offen. | – | – |
 | [#154](https://github.com/splitti/MuPiBox-NG-Plugins/issues/154) | &#91;Feature&#93; SDK Funktion zur Abfrage des app Status | Feature | Entscheidung nötig | Maintainer | Aktiv/Inaktiv für die eigene App genügt. Host- und SDK-Vertrag sowie erlaubte Aufrufkontexte vor Umsetzung festlegen. | – | – |
 | [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | PR – Entwurf | Maintainer | Wiedergabe eigener Aufnahmen in NG #105 und SDK #155. Codeprüfungen grün. CLA, Review und Gerätetest offen. | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155) | – |
 | [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
@@ -20,7 +20,7 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | Wartet auf Anwender | Anwender / Entwicklung | App, App-Version und Auslöser klären: längere Pause oder App-Update. Verwandt mit NG #26. Prüfung im NG-Host läuft. | – | – |
+| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | PR – Entwurf | Maintainer | Anwender meldet den Hinweis direkt nach einem App-Update. NG #106 präzisiert den Text. Review und Touchscreen-Prüfung offen. | – | – |
 | [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
 | [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG #74. Test-Backport #75 und Sammelentwurf NG #93 enthalten die Änderung. Review, Geräteabnahme und Testveröffentlichung offen. | – | – |
 
