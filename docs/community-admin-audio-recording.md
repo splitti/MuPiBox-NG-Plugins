@@ -118,6 +118,8 @@ Metadaten-Aktualisierung optional in den Papierkorb verschieben.
 Die Kinder-App kann freigegebene Dateien über MuPiBoxSDK.shared.read lesen.
 **Direkte Blob-Audio-Wiedergabe in der normalen Touch-Web-App ist in Alpha 87
 nicht freigegeben (media-src CSP); nicht als funktionsfähig voraussetzen.**
+Auf dem Touchdisplay spielt `sdk.recording.play(path)` die Aufnahme über die Box
+ab, siehe [SDK-Referenz](sdk-api-reference.md).
 Admin-Wiedergabe ist davon unabhängig.
 
 ## Sofort testen
