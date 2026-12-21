@@ -28,7 +28,7 @@ class PianoUiTests(unittest.TestCase):
         self.assertTrue((ROOT / "assets" / "treble-clef.svg").is_file())
         self.assertIn("#keyboard", css)
         self.assertNotIn("Draw the clef as vector curves", js)
-        self.assertEqual(manifest["version"], "0.1.3")
+        self.assertEqual(manifest["version"], "0.1.4")
         self.assertEqual(manifest["icon"], "assets/icon.png")
         self.assertEqual(manifest["cover"], "assets/cover.jpg")
         self.assertEqual(manifest["display"]["minWidth"], 800)
