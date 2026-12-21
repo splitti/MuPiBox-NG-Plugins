@@ -2,7 +2,7 @@
 
 Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine Stable-Freigabe. Fehlende oder veraltete Bewertungen werden ausdrücklich markiert.
 
-**Offene Issues: 7 · Offene PRs: 6**
+**Offene Issues: 7 · Offene PRs: 5**
 
 ## Offene Vorgänge
 
@@ -36,7 +36,6 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | PR | Thema | Status | Wartet auf | Nächster Schritt | Zuordnung |
 | --- | --- | --- | --- | --- | --- |
-| [#157](https://github.com/splitti/MuPiBox-NG-Plugins/pull/157) | Draw the piano only when something changes | PR – Entwurf | Maintainer | SDK-/App-CI grün. Vor dem Merge Sicherheits-/Lizenzcheck und Messung auf einem Raspberry Pi durchführen; Merge würde 0.1.4 automatisch in den Katalog veröffentlichen. Kein manueller Release. | Eigenständiger PR / Zuordnung prüfen |
 | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155) | Add playback of own recordings to the public SDK | PR – Entwurf | Maintainer | SDK für Wiedergabe eigener Aufnahmen. Abhängig von #152 und NG #105. SDK-CI grün. Review und Gerätetest offen. | Mit Issue verknüpft |
 | [#153](https://github.com/splitti/MuPiBox-NG-Plugins/pull/153) | Test the cover memory fallback and repeated taps | PR – Entwurf | Maintainer | Regressionstests für Cover-Fallback und wiederholtes Antippen. SDK-CI grün. Review offen. | Eigenständiger PR / Zuordnung prüfen |
 | [#152](https://github.com/splitti/MuPiBox-NG-Plugins/pull/152) | Add the timer interface to the public SDK | PR – Entwurf | Maintainer | Timer-Vertrag, SDK und Packager abgeglichen. CI grün. Anwender bestätigt alle drei Ablauf-Szenarien in NG #30. Maintainer-Review offen. | Eigenständiger PR / Zuordnung prüfen |
