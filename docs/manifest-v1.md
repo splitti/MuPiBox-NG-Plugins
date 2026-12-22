@@ -51,6 +51,7 @@ Example manifest:
 | `permissions` | Requested privileges, **not grants**: `storage`, `controller`, `audio`, `camera`, `photo-save`, `shared-assets`, `links`, `homeassistant`, `weather`, `timers`, `device-status`, `playback`, `playback-control`, `media-library`, `media-library-control`, `photo-import`, `optical-media`, `cover-art`, `coloring-pages` (`network` is reserved in the packaging schema for backwards compatibility but not supported by the host; see [SDK API reference](sdk-api-reference.md)) |
 | `networkHosts` | Explicit hostname allowlist **required** when requesting `network` |
 | `category` | Preferred native menu location: `games`, `creative`, `learning`, `tools`, or `other` (defaults to `games`) |
+| `storeCategory` | Optional Admin catalog group on supporting NG hosts: `games`, `creative`, `learning`, `tools`, `other`, `music`, or `information` |
 | `display` | Preferred orientation, minimum size and optional native MuPiBox chrome settings |
 | `galleryDirectories` | Optional, scoped album directory declarations; requires `photo-save` |
 | `sharedDirectories` | Optional explicit SMB directory allowlist; requires `shared-assets`; max 8 paths |
@@ -79,6 +80,15 @@ On hosts supporting `admin.library.read`, the `library.read` admin capability re
 **Integrity and provenance:** ZIP files are **not signed** in v1. The curated catalog publishes SHA-256 digests for reviewed GitHub Release artifacts; independent publisher signatures and automatic updates remain future work. A hash alone verifies downloaded bytes, not publisher trust.
 
 **`photo-save` (host development):** Explicit, parent-approved permission to save PNG/JPEG image Blobs through `MuPiBoxSDK.photos`, not arbitrary file access. The API is available on the local touch runner only (no remote Admin preview). Max 8 MiB/file, 16 MP, 250 MiB and 1000 photos per application. The host owns all paths and IDs; photos survive plugin updates/uninstall. See `GETTING_STARTED.en.md`.
+
+## Admin catalog grouping
+
+The optional `storeCategory` field uses the same keys as the Admin catalog filter on
+supporting NG versions. It expresses an app’s suggested store group independently of
+the installed touchscreen menu. For example, a countdown app can use
+`"category": "tools"` and `"storeCategory": "information"` (Daily life & information).
+The catalog can still use its own metadata and mappings. The published feed follows
+the [catalog compatibility rules](../catalog/README.md).
 
 ## Native app appearance and navigation (NG 0.2.0-alpha.30+)
 

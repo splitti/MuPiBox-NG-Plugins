@@ -255,7 +255,7 @@
     {
       "id": "community.mupi-klavier",
       "name": "MuPi Klavier",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "permissions": [
         "audio",
         "storage",
@@ -264,9 +264,9 @@
       "description": "Freies Klavierspielen und Lieder lernen mit fallenden Noten oder Notenblatt.",
       "category": "learning",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.71",
+      "releaseTag": "v0.1.0-preview.50899658849",
       "asset": "mupi-klavier.mupiapp",
-      "sha256": "a2f5beb9a1916cd83e663743fda026d67b6a16de3bb5ad4a0d7e0a113988c507",
+      "sha256": "10802a47dd9317ce796a5f18f44fe189ad4d2d6ab2f1aba0bbc1cd403aba0eb6",
       "icon": "examples/mupi-klavier/assets/cover.jpg"
     },
     {

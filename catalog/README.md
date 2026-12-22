@@ -4,6 +4,11 @@
 
 Every entry must have: `id`, `name`, `description`, `category`, `author`, `version`, `releaseTag`, `asset`, `sha256` (lowercase SHA-256 of the **published Release asset**), and `permissions`. No arbitrary download URLs, alternate hosts or shell executables.
 
+The manifest’s optional `storeCategory` is separate from the legacy feed’s
+required `category`. Keep the existing shared feed format compatible with older
+NG hosts, which reject unknown catalog fields. Publishing store-specific metadata
+requires a compatible feed or a host upgrade plan.
+
 ## Release review
 
 Community apps require source, dependency, license, permissions and package review before publication. Catalog entries must match the actual vetted GitHub Release asset and its SHA-256 digest. Existing internal app IDs are kept for backward-compatible updates; visible display names may differ.

@@ -146,6 +146,11 @@
         "other"
       ]
     },
+    "storeCategory": {
+      "description": "Optional Admin store grouping, independent of the native menu category.",
+      "type": "string",
+      "enum": ["games", "creative", "learning", "tools", "other", "music", "information"]
+    },
     "galleryDirectories": {
       "type": "array",
       "maxItems": 8,

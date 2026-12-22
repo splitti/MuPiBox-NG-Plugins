@@ -1,10 +1,11 @@
 'use strict';
 const sdk = window.MuPiBoxSDK, music = window.PianoMusic;
 const $ = id => document.getElementById(id);
-let index=0, progress=0, demo=false, paused=false, last=0, selected=0, generation=0;
+let index=0, progress=0, demo=false, paused=false, last=0, selected=0, generation=0, request=0, changed=true;
 const buttons=new Map();
 // A real vector engraving instead of approximating a G-clef with freehand curves.
 const trebleClef=new Image();
+trebleClef.onload=()=>redraw();
 trebleClef.src='assets/treble-clef.svg';
 const song=()=>music.songs[Number($('song').value)||0];
 const mode=()=>$('mode').value;
@@ -25,6 +26,7 @@ function refresh() {
   for(const [n,b] of buttons)b.classList.toggle('target',n===target());
   $('hint').textContent=mode()==='free'?'Spiel deine eigene Melodie':index>=song().notes.length?'Geschafft! ↺ für eine neue Runde':label(target())+' drücken · '+index+' / '+song().notes.length;
   $('demo').textContent=demo?'■ Stopp':'▶ Vorspielen';
+  redraw();
 }
 function stop(){demo=false;generation++;refresh();}
 function reset(){stop();index=0;progress=0;refresh();}
@@ -130,17 +132,28 @@ function draw() {
     }
   }
 }
+// Only falling notes and the demo change with time. Everything else is drawn
+// once per change, because a permanent loop keeps a Raspberry Pi busy and warm.
+function moving() {
+  return !paused&&mode()!=='free'&&index<song().notes.length&&(demo||(mode()==='fall'&&progress<1));
+}
+function schedule(){if(!request)request=requestAnimationFrame(frame);}
+function redraw(){changed=true;schedule();}
 function frame(now) {
-  const dt=Math.min(100,now-last||0);last=now;
+  request=0;
+  const dt=last?Math.min(100,now-last):0;last=now;
   if(!paused&&mode()!=='free'&&index<song().notes.length){
     progress=Math.min(1,progress+dt/(60000/Number($('tempo').value)*song().beats[index]));
     if(demo&&progress>=1){index++;progress=0;refresh();if(index<song().notes.length)sound(song().notes[index]);else{stop();save();}}
   }
-  draw();requestAnimationFrame(frame);
+  if(changed||mode()==='fall'){changed=false;draw();}
+  if(moving())schedule();else last=0;
 }
+// Also notices a change of the canvas alone and its first real size.
+new ResizeObserver(redraw).observe($('score'));
 sdk.on('lifecycle.pause',()=>{paused=true;stop();});
-sdk.on('lifecycle.resume',()=>{paused=false;last=performance.now();});
-document.addEventListener('visibilitychange',()=>{paused=document.hidden;if(paused)stop();});
+sdk.on('lifecycle.resume',()=>{paused=false;last=0;redraw();});
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;last=0;if(paused)stop();else redraw();});
 sdk.on('input',({button,action})=>{
   if(action!=='press')return;
   if(button==='B'||button==='BACK'){$('exit').click();return;}
@@ -154,5 +167,5 @@ document.addEventListener('keydown',e=>{
 (async()=>{
   for(const id of ['volume','instrument']){try{const v=await sdk.storage.get(id);if(id==='volume'&&Number.isFinite(Number(v))&&v!==null)$(id).value=Math.max(0,Math.min(100,Number(v)));else if(id==='instrument'&&Array.from($(id).options).some(o=>o.value===v))$(id).value=v;}catch{}}
   try{const p=await sdk.storage.get('progress');if(p&&Number.isInteger(p.song)&&music.songs[p.song]){$('song').value=p.song;index=Math.max(0,Math.min(song().notes.length,Number(p.index)||0));if(['free','fall','staff'].includes(p.mode))$('mode').value=p.mode;}}catch{}
-  refresh();requestAnimationFrame(frame);
+  refresh();
 })();

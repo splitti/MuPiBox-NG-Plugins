@@ -13,7 +13,7 @@ APPS = (
     ("klang-memory", "cover.jpg", "icon.png", "0.1.4"),
     ("Buecherkiste", "cover-axolotl-v028.jpg", "icon-axolotl-v028.png", "1.2.0-beta.16"),
     ("fotospass", "cover.jpg", "icon.png", "1.3.1-beta.3"),
-    ("mupi-klavier", "assets/cover.jpg", "assets/icon.png", "0.1.3"),
+    ("mupi-klavier", "assets/cover.jpg", "assets/icon.png", "0.1.4"),
 )
 
 def jpeg_dimensions(data):

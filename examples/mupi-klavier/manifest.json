@@ -4,7 +4,7 @@
   "name": "MuPi Klavier",
   "description": "Freies Klavierspielen und Lieder lernen mit fallenden Noten oder Notenblatt.",
   "author": "MuPiBox Community",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "runtime": "web",
   "entry": "index.html",
   "icon": "assets/icon.png",
