@@ -107,6 +107,8 @@ await MuPiBoxSDK.audio.playNote('C4', 30, 'musicbox');
 
 The supported range is C4–C5 (including sharps); instruments are `musicbox`, `piano`, `epiano`, `glockenspiel`, `xylophone`, `marimba` and `harp`. The host verifies permission, parent/child Games restrictions, limits frequency, and caps the note volume against the box's configured startup/maximum volume before rendering through native PipeWire. Unsupported/unapproved requests are rejected. Standalone browser previews use the SDK's WebAudio fallback, which may require a user gesture. This API is for musical notes, **not** audio streams or file playback.
 
+**Browser audio is muted on the box** (NG 1.1.3-test.2 and newer): HTML audio/video sound, `new Audio()`, WebAudio and `speechSynthesis` play only in the browser preview. Use the host methods (`playNote`, `playChord`, `playSample`, `playMusic`, `playClip`, `tts.speak`) for every sound on the box; the host applies the maximum volume, the headphone limit, parental controls and box volume 0. See [Sound on the box goes through the host only](docs/manifest-v1.md#sound-on-the-box-goes-through-the-host-only-ng-113-test2-and-newer).
+
 ### Camera access and per-app sound settings (MuPiBox-NG alpha.23+)
 
 **Audio:** To build an optional 0–100% volume slider, call `await MuPiBoxSDK.audio.playNote('C4', volume, 'musicbox', {relative:true})`. Relative volume can never exceed the configured box startup/maximum limits. The original three-argument call is unchanged. Save the slider value with `MuPiBoxSDK.storage.set('volume', volume)` and restore it with `storage.get('volume')`. See `examples/klang-memory/` v0.1.2.

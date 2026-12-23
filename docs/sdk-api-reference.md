@@ -13,6 +13,18 @@ identifiziert die installierte App anhand ihrer Host-Sitzung und kontrolliert
 bei *jedem* Aufruf die genehmigten Manifest-Berechtigungen. Sie erhält niemals
 das Admin-Cookie oder einen Touch-Token.
 
+## Ton auf der Box (NG 1.1.3-test.2 und neuer)
+
+Die Box schaltet den Browser-Ton von Web-Apps stumm: HTML-Audio und -Video,
+`new Audio()`, WebAudio und `speechSynthesis`. Dieser Ton lief bisher an der
+Box-Lautstärke, der Maximallautstärke und dem Kopfhörerlimit vorbei. Jeder Ton
+auf der Box läuft über die Host-Methoden (`audio.playNote`, `playChord`,
+`playSample`, `playMusic`, `playClip`, `tts.speak`, `recording.play`; alle mit
+Berechtigung `audio`). Der Host wendet Maximallautstärke, Kopfhörerlimit,
+Elternkontrolle und Box-Lautstärke 0 an. Browser-Ton nur in der
+Browser-Vorschau verwenden (`sdk.isHosted` ist dort `false`). Details und
+Beispiel: [`manifest-v1.md`](manifest-v1.md#sound-on-the-box-goes-through-the-host-only-ng-113-test2-and-newer).
+
 ## Plattform-Methoden
 
 Alle Methoden geben ein `Promise` zurück. Eine ungültige Eingabe führt zu

@@ -459,6 +459,61 @@ Use this for level-finish fanfares and game-over themes; never use the
 5-second `playSample` route for long recordings. Older hosts ignore
 unknown `loop` fields, so one-shot parity requires the updated NG host.
 
+## Sound on the box goes through the host only (NG 1.1.3-test.2 and newer)
+
+The touchscreen mutes the browser audio of community web apps. This covers
+HTML `<audio>` and `<video>` sound, `new Audio()`, WebAudio
+(`AudioContext`) and `speechSynthesis`. Chromium has no route into the box's
+audio bus. Older NG versions let it fall back to the sound card directly, so
+that sound bypassed the box volume, the maximum volume, the wired-headphone
+limit and the `audio` permission. Media elements and audio contexts still run
+while muted, and their events (`ended`, `timeupdate`, `onstart`) still fire.
+Only the output is silent.
+
+Use the host methods for every sound on the box. All of them need the `audio`
+permission:
+
+| Sound | SDK method | Host behaviour |
+| --- | --- | --- |
+| Notes and chords | `audio.playNote`, `audio.playChord` | box audio bus |
+| Short effects | `audio.prepareSample`, `audio.playSample`, `audio.setSampleVolume` | box audio bus |
+| Background music, fanfares | `audio.playMusic` and the music controls | box audio bus |
+| Clips | `audio.playClip` | follows the current box volume |
+| Speech | `tts.speak` | follows the current box volume |
+| Recordings | `recording.play` | follows the current box volume |
+
+The host applies the box limits to notes, effects and music:
+
+- the parent's maximum volume and, with wired headphones selected, the
+  headphone limit;
+- never louder than box music at that maximum;
+- silent while the box volume is 0;
+- parental controls and the per-app rate limits.
+
+`{relative:true}` still scales 0–100 by the configured startup and maximum
+volume. Planned for 1.2.0: a central audio service lets every app sound
+follow the current box volume as well.
+
+Keep browser audio for the standalone browser preview only, as the official
+apps do:
+
+```js
+const sdk = window.MuPiBoxSDK;
+const ctx = sdk.isHosted ? await sdk.getContext() : null;
+if (sdk.isHosted) {
+  // On the box: host audio, never browser audio.
+  if (ctx?.audioSamples === true) await sdk.audio.playSample('assets/audio/hit.ogg', 60, {relative: true});
+} else {
+  // Standalone browser preview only.
+  new Audio('assets/audio/hit.ogg').play().catch(() => {});
+}
+```
+
+An app that played browser audio on the box before 1.1.3-test.2 is silent
+there now. Move its sounds to the host methods above. On older hosts without
+`audio.sample`/`audio.music`, check `host.context` (`audioSamples`,
+`audioMusic`) and stay silent instead of falling back to browser audio.
+
 ## Native Qt Quick scene runtime (experimental host support)
 
 `"runtime":"qtquick-scene"` uses `"entry":"scene.json"`; the trusted NG

@@ -64,9 +64,9 @@ per app. The NG host branch now includes a bounded `audio.chord` call (up to fou
 voices per step in one request), which is appropriate for the initial BeatBox.
 This is still **not** a sample-accurate clock, DAW or sample player. Rhythm Game uses
 an original simple practice pattern, not licensed soundtrack material.
-Chromium WebAudio does not currently have a guaranteed route to the MuPiBox
-appliance's PipeWire stream; a reliable synchronized music engine remains a
-separate feature.
+Chromium WebAudio has no route to the MuPiBox appliance's PipeWire stream and
+is muted on the box from NG 1.1.3-test.2; a reliable synchronized music engine
+remains a separate feature.
 
 ## Security model and host-facing APIs
 
