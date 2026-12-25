@@ -311,7 +311,12 @@ class PackageTests(unittest.TestCase):
             validate_package(self.output)
 
     def test_rejects_symlink_in_source(self):
-        (self.source / "link.txt").symlink_to(self.source / "index.html")
+        try:
+            (self.source / "link.txt").symlink_to(self.source / "index.html")
+        except OSError as error:
+            if getattr(error, "winerror", None) == 1314:
+                self.skipTest("Windows account cannot create symbolic links")
+            raise
         with self.assertRaises(PackageError):
             pack(self.source, self.output)
 

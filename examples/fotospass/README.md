@@ -1,5 +1,10 @@
 # FotoSpaß – MuPiBox-NG Plugin
 
+## Version 1.3.1
+
+Aktualisierte Hauptmenü- und Katalogzuordnung im Manifest.
+
+
 FotoSpaß ist ein kindgerechtes Fotobox-Plugin für MuPiBox-NG.
 
 ## 1.3.1-beta.3: aktueller Reviewstand mit SDK 1.2

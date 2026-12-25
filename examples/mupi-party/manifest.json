@@ -1,0 +1,379 @@
+{
+  "apiVersion": "1",
+  "id": "community.mupi-party",
+  "name": "MuPi Party",
+  "version": "1.0.0",
+  "description": "Kinderparty mit Stopptanz, Bilderraten und Was fehlt – per Touch, Tastatur oder weitergeleitetem Buzzer.",
+  "author": "Striker62",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "games",
+  "icon": "assets/cover.png",
+  "cover": "assets/cover.png",
+  "permissions": [
+    "storage",
+    "audio",
+    "shared-assets",
+    "controller",
+    "media-library-control",
+    "playback",
+    "playback-control"
+  ],
+  "permissionReasons": {
+    "storage": "Liest die Spielauswahl, Zeiten und Bildzuordnungen dieser App.",
+    "audio": "Spielt ausschließlich mitgelieferte Partymelodien und liest Spielregeln über die TTS-Stimme der Box.",
+    "shared-assets": "Liest ausdrücklich hochgeladene Ratebilder aus dem eigenen images-Ordner.",
+    "controller": "Empfängt vom Host weitergeleitete A-/Start-Tastendrücke als Buzzer.",
+    "admin.settings.read": "Lädt ausschließlich die Einstellungen von MuPi Party.",
+    "admin.settings.write": "Speichert Spielauswahl, Zeiten und Bildzuordnungen revisionsgeprüft.",
+    "admin.files.read": "Zeigt die eigenen Partybilder als Vorschau.",
+    "admin.files.write": "Speichert bewusst ausgewählte Bilder im eigenen Party-Bildordner.",
+    "media-library-control": "Startet den in der Verwaltung ausdrücklich ausgewählten Stopptanz-Titel.",
+    "playback": "Prüft Titel und Warteschlangensitzung, bevor Stopptanz die Wiedergabe pausiert oder fortsetzt.",
+    "playback-control": "Pausiert und setzt während des ausdrücklich gestarteten Stopptanz-Spiels den gewählten Box-Titel fort; auch beim bewussten Verlassen des Spiels.",
+    "admin.library.read": "Zeigt die indizierten lokalen und NAS-Titel zur Auswahl der Stopptanz-Musik."
+  },
+  "sharedDirectories": [
+    "images"
+  ],
+  "adminSettings": {
+    "title": "MuPi Party · Spielleitung",
+    "fields": [
+      {
+        "key": "dance",
+        "type": "boolean",
+        "label": "Stopptanz",
+        "default": true,
+        "group": "Spiele"
+      },
+      {
+        "key": "guess",
+        "type": "boolean",
+        "label": "Bilderraten",
+        "default": true,
+        "group": "Spiele"
+      },
+      {
+        "key": "memory",
+        "type": "boolean",
+        "label": "Was fehlt?",
+        "default": true,
+        "group": "Spiele"
+      },
+      {
+        "key": "grid",
+        "type": "select",
+        "label": "Bilderraten: Raster",
+        "default": "3",
+        "options": [
+          {
+            "value": "3",
+            "label": "3 × 3 Felder"
+          },
+          {
+            "value": "4",
+            "label": "4 × 4 Felder"
+          }
+        ]
+      },
+      {
+        "key": "revealSeconds",
+        "type": "select",
+        "label": "Bilderraten: nächstes Feld",
+        "default": "4",
+        "options": [
+          {
+            "value": "2",
+            "label": "2 Sekunden"
+          },
+          {
+            "value": "4",
+            "label": "4 Sekunden"
+          },
+          {
+            "value": "6",
+            "label": "6 Sekunden"
+          }
+        ]
+      },
+      {
+        "key": "memorySeconds",
+        "type": "select",
+        "label": "Was fehlt: Merkzeit",
+        "default": "6",
+        "options": [
+          {
+            "value": "4",
+            "label": "4 Sekunden"
+          },
+          {
+            "value": "6",
+            "label": "6 Sekunden"
+          },
+          {
+            "value": "8",
+            "label": "8 Sekunden"
+          }
+        ]
+      },
+      {
+        "key": "memoryCount",
+        "type": "select",
+        "label": "Was fehlt: Bilderanzahl",
+        "default": "4",
+        "options": [
+          {
+            "value": "3",
+            "label": "3 Bilder"
+          },
+          {
+            "value": "4",
+            "label": "4 Bilder"
+          },
+          {
+            "value": "6",
+            "label": "6 Bilder"
+          }
+        ]
+      },
+      {
+        "key": "danceMin",
+        "type": "select",
+        "label": "Stopptanz: Musik mindestens",
+        "default": "8",
+        "options": [
+          {
+            "value": "8",
+            "label": "8 Sekunden"
+          },
+          {
+            "value": "12",
+            "label": "12 Sekunden"
+          },
+          {
+            "value": "16",
+            "label": "16 Sekunden"
+          }
+        ]
+      },
+      {
+        "key": "danceMax",
+        "type": "select",
+        "label": "Stopptanz: Musik höchstens",
+        "default": "25",
+        "options": [
+          {
+            "value": "15",
+            "label": "15 Sekunden"
+          },
+          {
+            "value": "25",
+            "label": "25 Sekunden"
+          },
+          {
+            "value": "35",
+            "label": "35 Sekunden"
+          }
+        ]
+      },
+      {
+        "key": "freezeSeconds",
+        "type": "select",
+        "label": "Stopptanz: Stillstehen",
+        "default": "5",
+        "options": [
+          {
+            "value": "3",
+            "label": "3 Sekunden"
+          },
+          {
+            "value": "5",
+            "label": "5 Sekunden"
+          },
+          {
+            "value": "7",
+            "label": "7 Sekunden"
+          }
+        ]
+      },
+      {
+        "key": "tune",
+        "type": "select",
+        "label": "Partymelodie",
+        "default": "bounce",
+        "options": [
+          {
+            "value": "bounce",
+            "label": "Fröhlich hüpfen"
+          },
+          {
+            "value": "march",
+            "label": "Bunte Parade"
+          }
+        ]
+      },
+      {
+        "key": "voice",
+        "type": "boolean",
+        "label": "Sprachregeln automatisch vorlesen",
+        "default": false
+      },
+      {
+        "key": "picture01",
+        "type": "string",
+        "label": "Eigenes Ratebild 1 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture02",
+        "type": "string",
+        "label": "Eigenes Ratebild 2 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture03",
+        "type": "string",
+        "label": "Eigenes Ratebild 3 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture04",
+        "type": "string",
+        "label": "Eigenes Ratebild 4 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture05",
+        "type": "string",
+        "label": "Eigenes Ratebild 5 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture06",
+        "type": "string",
+        "label": "Eigenes Ratebild 6 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture07",
+        "type": "string",
+        "label": "Eigenes Ratebild 7 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture08",
+        "type": "string",
+        "label": "Eigenes Ratebild 8 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture09",
+        "type": "string",
+        "label": "Eigenes Ratebild 9 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture10",
+        "type": "string",
+        "label": "Eigenes Ratebild 10 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture11",
+        "type": "string",
+        "label": "Eigenes Ratebild 11 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "picture12",
+        "type": "string",
+        "label": "Eigenes Ratebild 12 (App-Verwaltung)",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "songFolder",
+        "type": "string",
+        "label": "Musikordner-ID",
+        "default": "",
+        "maxLength": 32
+      },
+      {
+        "key": "songTrack",
+        "type": "string",
+        "label": "Musiktitel-ID",
+        "default": "",
+        "maxLength": 32
+      },
+      {
+        "key": "songRevision",
+        "type": "string",
+        "label": "Musiktitel-Revision",
+        "default": "",
+        "maxLength": 32
+      },
+      {
+        "key": "songTitle",
+        "type": "string",
+        "label": "Gewähltes Lied",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "songFolderTitle",
+        "type": "string",
+        "label": "Musikordner",
+        "default": "",
+        "maxLength": 200
+      },
+      {
+        "key": "songIndex",
+        "type": "integer",
+        "label": "Titelposition",
+        "default": 0,
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "key": "ownOnly",
+        "type": "boolean",
+        "label": "Beim Bilderraten nur eigene Bilder verwenden",
+        "default": false
+      }
+    ]
+  },
+  "admin": {
+    "entry": "admin/index.html",
+    "capabilities": [
+      "settings.read",
+      "settings.write",
+      "files.read",
+      "files.write",
+      "library.read"
+    ],
+    "directories": [
+      "images"
+    ]
+  },
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 480,
+    "minHeight": 320,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "storeCategory": "games"
+}

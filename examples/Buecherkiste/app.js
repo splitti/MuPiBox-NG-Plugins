@@ -1,5 +1,6 @@
 (()=>{'use strict';const $=id=>document.getElementById(id),shelf=$('shelf'),reader=$('reader'),viewport=$('viewport');let henText=["Es war einmal eine Henne und ein Adler, die Freunde waren. Sie lebten friedlich mit all den anderen Vögeln. Keiner von ihnen konnte fliegen.", "Eines Tages überkam eine Hungersnot das Land. Adler musste sehr weit laufen, um Essen zu finden. Sie kam sehr müde zurück. „Es muss eine leichtere Art der Fortbewegung geben!“, rief Adler.", "Nach einer erholsamen Nacht hatte Henne eine großartige Idee. Sie machte sich daran, alle ausgefallenen Federn ihrer Vogelfreunde einzusammeln. „Lasst uns sie über unsere eigenen Federn nähen“, meinte sie. „Vielleicht wird so die Fortbewegung leichter.“", "Adler war die einzige mit einer Nadel, also nähte sie zuerst. Sie nähte sich ein Paar wunderschöne Flügel und flog hoch über Henne. Henne borgte sich die Nadel, aber sie verlor schnell die Lust am Nähen. Sie ließ die Nadel auf dem Schrank und ging in die Küche, um Essen für ihre Kinder zu machen.", "Aber die anderen Vögel hatten Adler davonfliegen sehen. Sie baten Henne, ihnen die Nadel zu leihen, um sich selbst auch Flügel zu nähen. Schon bald flogen am ganzen Himmel Vögel.", "Als der letzte Vogel die geliehene Nadel zurückbrachte, war Henne nicht da. Also nahmen ihre Kinder die Nadel und spielten damit. Als sie keine Lust mehr am Spielen hatten, ließen sie die Nadel im Sand liegen.", "Später am Nachmittag kam Adler zurück. Sie fragte nach der Nadel, um einige Federn, die sich beim Flug gelockert hatten, zu reparieren. Henne sah auf dem Schrank nach. Sie sah in der Küche nach. Sie sah im Garten nach. Aber die Nadel war nirgends zu finden.", "„Gib mir bloß einen Tag“, bat Henne Adler. „Dann kannst du deinen Flügel reparieren und davonfliegen, um Essen zu holen.“ „Nur ein Tag“, sagte Adler, „Wenn du die Nadel bis dann nicht findest, musst du mir eins deiner Küken zur Wiedergutmachung geben.“", "Als Adler am nächsten Tag vorbeikam, fand sie Henne im Sand scharren, aber ohne Nadel. Daher ging Adler in den Sturzflug und schnappte sich eins der Küken. Sie trug es davon. Seitdem, immer wenn Adler auftaucht, sieht sie Henne im Sand auf der Suche nach der Nadel scharren.", "Wenn Adlers Flügel Schatten auf den Boden werfen, warnt Henne ihre Küken: „Meidet das freie und trockene Land.“ Und sie antworten: „Wir sind keine Narren. Wir werden laufen.“"];fetch("books/henne-und-adler/text/pages.json").then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(data=>{if(Array.isArray(data.pages)){const values=data.pages.map(p=>p.text);if(values.length===10){henText=values;if(book==="henne"&&!reader.hidden)show()}}}).catch(()=>{});let book='ole',current=1,zoomed=false;
 let libraryUI=null;
+const recordedSpeech=window.RecordedSpeech.create(window.MuPiBoxSDK);let recordingAvailable=false;
 let shelfEntries=[],shelfPage=0,shelfCols=3,shelfRows=2;
 const bookInfo=Object.assign(Object.create(null),{ole:{pageCount:15,title:'Ole und der verschwundene Knopf',imagePattern:'images/{page:02d}.jpg',layout:'full-page'},henne:{pageCount:10,title:'Henne und Adler',imagePattern:'images/{page_plus_one:02d}.jpg',layout:'image-and-text'}});
 const bookFolder=Object.assign(Object.create(null),{ole:'ole',henne:'henne-und-adler'});const bookTexts=Object.create(null);
@@ -25,7 +26,7 @@ function validSharedInfo(info){
  if(info.layout!==undefined&&!['full-page','image-and-text'].includes(info.layout))throw Error('Ungültiges Layout');
  if(info.text!==undefined&&(typeof info.text!=='string'||!/^text\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.text)||info.text.includes('..')))throw Error('Ungültiger Textpfad');
  if(info.tts!==undefined&&(typeof info.tts!=='string'||!/^tts\/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*\.json$/.test(info.tts)||info.tts.includes('..')))throw Error('Ungültiger TTS-Pfad');
- return {title:info.title,cover:info.cover,coverText:typeof info.coverText==='string'?info.coverText:'',imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,libraryBookLink:info.libraryBookLink,libraryPages:info.libraryPages,attribution:attributionInfo(info)};
+ return {title:info.title,cover:info.cover,coverText:typeof info.coverText==='string'?info.coverText:'',imagePattern:info.imagePattern,layout:info.layout||'full-page',text:info.text,tts:info.tts,pageCount:1,libraryBookLink:info.libraryBookLink,libraryPages:info.libraryPages,pageRecordings:info.pageRecordings,attribution:attributionInfo(info)};
 }
 function speechLines(data){
  if(!Array.isArray(data?.pages))return [];
@@ -67,10 +68,13 @@ const speechButtons = {
  'on-turn': ['read-turn', 'Beim Blättern vorlesen'],
  manual: ['read-aloud', 'Diese Seite vorlesen']
 };
-function readablePage(){
- const text=pageSpeechText();
- return speechAvailable&&Boolean(text.trim());
+function recordingForImage(which,image){
+ if(!sharedBooks[which])return '';
+ const base=sharedBooks[which]+'/',path=bookInfo[which].pageRecordings?.[image]?.path;
+ return typeof path==='string'&&/^audio\/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(ogg|webm)$/.test(path)&&!path.includes('..')?base+path:'';
 }
+function pageRecording(){return reader.hidden||isAttributionPage()?'':recordingForImage(book,pagePath(book,current).slice((sharedBooks[book]+'/').length))}
+function readablePage(){return pageRecording()?recordingAvailable:speechAvailable&&Boolean(pageSpeechText().trim())}
 // Preserve every character, including whitespace and Unicode surrogate pairs.
 function splitSpeechText(text){
  const characters=Array.from(text),blocks=[];
@@ -110,6 +114,7 @@ function updateSpeakControl(){
   return;
  }
  const readable=readablePage();
+ if(pageRecording()&&!recordingAvailable)$('recording-status').textContent='Eigene Aufnahme: Wiedergabe nur auf einer aktuellen Box mit Audio- und Medienfreigabe.';
  $('speech-controls').hidden=reader.hidden||(!readable&&!speechMode);
  for(const [mode,[id,label]] of Object.entries(speechButtons)){
   const button=$(id),active=speechMode===mode;
@@ -128,6 +133,7 @@ async function prepareFollowingPages(){
  const selectedBook=book,selectedPage=current,version=speechRun;
  let requested=0;
  for(let page=selectedPage;page<=Math.min(getImageTotal(selectedBook),selectedPage+2);page++){
+  if(recordingForImage(selectedBook,pagePath(selectedBook,page).slice((sharedBooks[selectedBook]+'/').length)))continue;
   for(const block of splitSpeechText(speechForPage(selectedBook,page))){
    if(version!==speechRun||book!==selectedBook||current!==selectedPage||reader.hidden)return;
    if(!block.trim()||preparedTexts.has(block))continue;
@@ -147,6 +153,7 @@ async function prepareFollowingPages(){
  }finally{preparationRunning=false}
 }
 async function refreshSpeechAvailability(){
+ try{recordingAvailable=Boolean(await window.MuPiBoxSDK?.supports?.("audio.recording.play"));}catch{recordingAvailable=false;}
  try{
   const status=await window.MuPiBoxSDK?.tts?.status();
   speechAvailable=status?.available===true;
@@ -155,11 +162,11 @@ async function refreshSpeechAvailability(){
  updateSpeakControl();
 }
 function haltSpeech({keepMode=false}={}){
- const version=++speechRun;
+ const version=++speechRun;$('recording-status').textContent='';
  if(!keepMode)speechMode=null;
  updateSpeakControl();
  const stop=window.MuPiBoxSDK?.tts?.stop;
- return {version,done:Promise.resolve(typeof stop==='function'?stop():null).catch(e=>{
+ return {version,done:Promise.all([recordedSpeech.stop(),Promise.resolve(typeof stop==='function'?stop():null)]).catch(e=>{
   console.warn('Vorlesen konnte nicht gestoppt werden:',e);
  })};
 }
@@ -169,7 +176,9 @@ async function readPageAloud(version){
  updateSpeakControl();
  let finished=false;
  try{
-  for(const block of blocks){
+  const recording=pageRecording();
+  if(recording){$('recording-status').textContent='Eigene Aufnahme wird abgespielt …';const result=await recordedSpeech.play(recording);finished=result==='completed';if(version===speechRun)$('recording-status').textContent=result==='error'?'Die eigene Aufnahme konnte nicht abgespielt werden.':'';}
+  else for(const block of blocks){
    if(version!==speechRun||reader.hidden)return;
    if(!block.trim())continue;
    const pending=preparedTexts.get(block);
@@ -183,7 +192,7 @@ async function readPageAloud(version){
    if(!finished)break;
   }
  }catch(e){
-  console.warn('Vorlesen nicht verfügbar:',e);
+  console.warn('Vorlesen nicht verfügbar:',e);if(version===speechRun)$('recording-status').textContent='Vorlesen nicht verfügbar: '+e.message;
  }
  if(version!==speechRun)return;
  if(finished&&speechMode==='continuous'&&current<getImageTotal(book)){
@@ -438,6 +447,8 @@ async function readCoverAloud(entry,button,generation){
  if(run.version!==speechRun||generation!==coverRender||!reader.hidden)return;
  try{
   const sdk=window.MuPiBoxSDK;
+  const recording=entry.folder&&recordingForImage(entry.folder,bookInfo[entry.folder]?.cover);
+  if(recording){if(!await sdk?.supports?.('audio.recording.play'))return;if(run.version!==speechRun||generation!==coverRender||!reader.hidden)return;button.classList.add('cover-speaking');await recordedSpeech.play(recording);return;}
   const status=await sdk?.tts?.status();
   if(!status?.available||run.version!==speechRun||generation!==coverRender||!reader.hidden)return;
   button.classList.add('cover-speaking');

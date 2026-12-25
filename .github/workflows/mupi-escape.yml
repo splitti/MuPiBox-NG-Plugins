@@ -1,0 +1,37 @@
+name: MuPi-Escape checks
+on:
+  push:
+    branches: [main, 'feature/mupi-escape*']
+    paths: ['examples/mupi-escape/**', 'tests/test_mupi_escape*', 'tests/mupi_escape_browser_driver.cjs', '.github/workflows/mupi-escape.yml']
+  pull_request:
+    paths: ['examples/mupi-escape/**', 'tests/test_mupi_escape*', '.github/workflows/mupi-escape.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node --check examples/mupi-escape/app.js
+          node --check examples/mupi-escape/admin/app.js
+          cmp sdk/mupibox-sdk.js examples/mupi-escape/mupibox-sdk.js
+          cmp examples/mupi-escape/model.js examples/mupi-escape/admin/model.js
+          cmp examples/mupi-escape/art.js examples/mupi-escape/admin/art.js
+          node --test tests/test_mupi_escape.cjs
+          python -m py_compile tests/test_mupi_escape*.py
+      - run: |
+          python tools/mupiapp.py pack examples/mupi-escape dist/MuPi-Escape-0.1.0.mupiapp --exclude README.md --exclude ARTWORK.md
+          python tools/mupiapp.py validate dist/MuPi-Escape-0.1.0.mupiapp
+          test "$(wc -c < dist/MuPi-Escape-0.1.0.mupiapp)" -lt 25000000
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MuPi-Escape-0.1.0
+          path: dist/MuPi-Escape-0.1.0.mupiapp

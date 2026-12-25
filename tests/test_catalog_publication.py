@@ -64,6 +64,18 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("weather", pub.BASE_PERMISSIONS)
         self.assertNotIn("community.mupi-weather", [e["id"] for e in feeds["apps"]["apps"]])
 
+    def test_new_apps_are_enrolled_without_putting_timers_in_legacy_feeds(self):
+        candidates={row[0]:row for row in pub.plan(self.feeds())}
+        for slug in ['mupi-escape','mupi-mathe-mission','mupi-rechenspass']:
+            self.assertIn(slug,candidates)
+            self.assertEqual(candidates[slug][3],'apps')
+            self.assertLessEqual(set(candidates[slug][4]['permissions']),pub.BASE_PERMISSIONS)
+        self.assertEqual(candidates['mupi-party'][3],'capability-apps')
+        self.assertIn('mupi-wochenplan',pub.EXCLUDED)
+        self.assertNotIn('mupi-wochenplan',candidates)
+        self.assertNotIn('timers',pub.BASE_PERMISSIONS)
+        self.assertTrue(all('timers' not in row[4]['permissions'] for row in candidates.values()))
+
     def test_new_app_requires_explicit_review(self):
         with patch.dict(pub.BUILDS,{},clear=True):
             with self.assertRaisesRegex(ValueError,"Classify every app"):

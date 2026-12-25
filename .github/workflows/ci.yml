@@ -139,10 +139,16 @@ jobs:
           python3 -c "from pathlib import Path; assert Path('examples/fotospass/mupibox-sdk.js').read_bytes() == Path('sdk/mupibox-sdk.js').read_bytes(), 'FotoSpaß SDK must match canonical SDK'"
           python3 tools/mupiapp.py pack examples/fotospass dist/fotospass.mupiapp --exclude README.md
           python3 tools/mupiapp.py validate dist/fotospass.mupiapp
+      - name: Test and package the nine community app releases
+        run: |
+          node --test tests/test_wochenplan*.cjs tests/test_mathe_mission.cjs tests/test_rechenspass.cjs tests/test_mupi_escape.cjs tests/mupi-party.test.cjs tests/test_recorded_speech.cjs tests/test_buecherkiste_shared.js tests/test_five_buttons.cjs
+          python3 tools/build_community_apps.py
       - uses: actions/upload-artifact@v4
         with:
           name: board-games-and-examples-preview
           path: |
+            dist/community-release/*.mupiapp
+            dist/community-release/packages.json
             dist/mupi-kreuz-kreis.mupiapp
             dist/four-in-a-row.mupiapp
             dist/crumbworm.mupiapp

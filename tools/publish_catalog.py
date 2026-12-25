@@ -42,9 +42,16 @@ BUILDS = {
     "mupi-malbuch": ("mupi-malbuch", "build_malbuch.py", "first-party-apps"),
     "usb-cd-player": ("usb-cd-player", None, "capability-apps"),
     "five-buttons": ("phoniebox-emulator", None, "capability-apps"),
+    "mupi-escape": ("mupi-escape", None, None),
+    "mupi-mathe-mission": ("mupi-mathe-mission", None, None),
+    "mupi-rechenspass": ("mupi-rechenspass", None, None),
+    "mupi-party": ("mupi-party", None, "capability-apps"),
 }
 # These examples are intentionally not official installable catalog entries.
 EXCLUDED = {
+    # The weekly planner is packaged/released separately until a timer-capable
+    # feed is agreed with the host maintainer. Stable 1.1.1 rejects timers.
+    "mupi-wochenplan",
     "admin-audio-recording-demo", "admin-settings-demo", "photo-library-demo",
     "qtquick-scene-demo", "mupi-run", "mupi-links", "mupi-homeassistant",
 }
@@ -56,11 +63,13 @@ CAPABILITIES = {
     "community.fotospass": {"camera","photo-save","shared-assets","photo-import","storage"},
     "community.buecherkiste": {"shared-assets","audio","storage","media-library","media-library-control","playback-control"},
     "community.five-buttons": {"storage","playback-control"},
+    "community.mupi-party": {"storage", "audio", "shared-assets", "controller", "media-library-control", "playback", "playback-control"},
 }
 # Reviewed permissions for new packages; published older feed entries stay immutable.
 PUBLICATION_CAPABILITIES = {**CAPABILITIES,
     "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"},
     "community.five-buttons": {"storage", "playback-control", "media-library-control"},
+    "community.mupi-party": {"storage", "audio", "shared-assets", "controller", "media-library-control", "playback", "playback-control"},
 }
 
 def run(*args, **kwargs):
@@ -118,7 +127,9 @@ def build(candidates, target):
             import shutil
             shutil.copyfile(folder/target_file.name, target_file)
         else:
-            excludes = ["README.md"]
+            # Repository documentation must never enter a host-installable ZIP.
+            excludes = [p.relative_to(ROOT/"examples"/slug).as_posix()
+                        for p in (ROOT/"examples"/slug).rglob("*.md")]
             if slug == "usb-cd-player":
                 excludes += ["cover-art.svg"]
             pack(ROOT/"examples"/slug, target_file, excluded=excludes)

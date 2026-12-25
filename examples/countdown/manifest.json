@@ -4,7 +4,7 @@
   "name": "Wie lange noch?",
   "description": "Kinder-Countdowns für Geburtstag, Weihnachten und Urlaub – eingerichtet von Eltern.",
   "author": "Striker62",
-  "version": "1.2.0-beta.6",
+  "version": "1.2.0",
   "runtime": "web",
   "entry": "index.html",
   "category": "tools",
@@ -48,5 +48,6 @@
     ]
   },
   "cover": "assets/cover.jpg",
-  "icon": "assets/icon.png"
+  "icon": "assets/icon.png",
+  "storeCategory": "information"
 }

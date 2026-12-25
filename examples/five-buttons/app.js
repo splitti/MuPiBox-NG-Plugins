@@ -1,5 +1,10 @@
 (() => {
  'use strict';
+ // Keep browser gestures from stealing the fixed panel's touch input. Normal
+ // one-finger taps and keyboard activation continue through native buttons.
+ const cancelGesture=event=>{if(event.cancelable)event.preventDefault();};
+ for(const name of ['gesturestart','gesturechange','gestureend','contextmenu','dblclick'])window.addEventListener(name,cancelGesture,{capture:true,passive:false});
+ for(const name of ['touchstart','touchmove'])window.addEventListener(name,event=>{if(event.touches?.length>1)cancelGesture(event);},{capture:true,passive:false});
  const sdk=window.MuPiBoxSDK,model=window.FiveButtons,board=document.getElementById('board'),message=document.getElementById('status');
  let config=model.defaults(),busy=false,paused=false,closed=false,loadVersion=0;
  function status(text,error=false){message.textContent=text;message.classList.toggle('error',error)}

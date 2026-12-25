@@ -1,0 +1,40 @@
+{
+  "apiVersion": "1",
+  "id": "community.mupi-escape",
+  "name": "MuPi-Escape",
+  "version": "0.1.0",
+  "description": "Ein buntes Kita-Suchabenteuer mit zwei Spielvarianten, vorgelesenen Aufgaben und selbst markierbaren Suchobjekten.",
+  "author": "Striker62",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "learning",
+  "icon": "assets/cover.png",
+  "cover": "assets/cover.png",
+  "permissions": [
+    "storage",
+    "audio",
+    "controller"
+  ],
+  "permissionReasons": {
+    "storage": "Liest die eigenen Einstellungen und merkt auf Wunsch den Fortschritt im Kita-Abenteuer.",
+    "audio": "Liest nach bewusstem Start Aufgaben, Hilfen und freundliche Rückmeldungen über die TTS-Stimme der Box.",
+    "controller": "Ermöglicht die Auswahl einer der drei Bildantworten mit weitergeleiteten Richtungstasten und A/Start."
+  },
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 480,
+    "minHeight": 320,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "admin": {
+    "entry": "admin/index.html",
+    "capabilities": [
+      "settings.read",
+      "settings.write"
+    ]
+  },
+  "storeCategory": "learning"
+}

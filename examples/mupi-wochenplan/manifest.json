@@ -1,0 +1,54 @@
+{
+  "apiVersion": "1",
+  "id": "community.mupi-wochenplan",
+  "name": "MuPi-Wochenplan",
+  "version": "1.3.0",
+  "description": "Eine bunte Magnettafel für Kinder: die Woche selbst planen, Magnete verschieben und den Tag vorlesen lassen.",
+  "author": "Striker62",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "tools",
+  "icon": "assets/cover.png",
+  "cover": "assets/cover.png",
+  "permissions": [
+    "storage",
+    "audio",
+    "shared-assets",
+    "timers"
+  ],
+  "permissionReasons": {
+    "storage": "Merkt den eigenen Wochenplan auf der Box und liest die von Eltern eingerichteten Magnete.",
+    "audio": "Liest Tagespläne vor und spielt ausdrücklich eingeschaltete Erinnerungstöne oder eigene Sprachnachrichten.",
+    "shared-assets": "Liest eigene Magnetbilder und zugeordnete Sprachnachrichten aus magnete und aufnahmen.",
+    "timers": "Merkt die nächsten zwei eingeschalteten Termin-Erinnerungen auf der Box vor, auch nach dem Schließen oder Ausschalten.",
+    "admin.audio.record": "Eltern nehmen Erinnerungsnachrichten mit einem ausdrücklich ausgewählten Browser- oder Box-Mikrofon auf."
+  },
+  "sharedDirectories": [
+    "magnete",
+    "aufnahmen"
+  ],
+  "admin": {
+    "entry": "admin/index.html",
+    "capabilities": [
+      "settings.read",
+      "settings.write",
+      "files.read",
+      "files.write",
+      "audio.record"
+    ],
+    "directories": [
+      "magnete",
+      "aufnahmen"
+    ]
+  },
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 480,
+    "minHeight": 320,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "storeCategory": "information"
+}

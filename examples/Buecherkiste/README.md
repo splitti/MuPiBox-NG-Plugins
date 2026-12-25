@@ -1,5 +1,33 @@
 # Bücherkiste für MuPiBox NG
 
+## Version 1.2.0
+
+Aktualisierte Hauptmenü- und Katalogzuordnung im Manifest.
+Eigene Seitenaufnahmen werden über die öffentliche Host-Schnittstelle abgespielt.
+**Offener Praxistest:** Aufnahme und hörbare Wiedergabe mit einem angeschlossenen Mikrofon.
+
+
+## 1.2.0-beta.18: Katalogkategorie Musik & Audio
+
+Das Manifest ordnet die Bücherkiste mit `storeCategory: music` der
+Kataloggruppe **Musik & Audio** zu. Der Hauptmenübereich der Box bleibt
+unverändert. Enthält auch die eigene Aufnahme-Wiedergabe aus beta.17.
+
+## 1.2.0-beta.17: Eigene Seitenaufnahmen abspielen
+
+Benötigt MuPiBox NG **1.1.3-test.2 oder neuer** mit Audio- und Medienfreigabe.
+Die in der Web-Verwaltung aufgenommenen, zugeordneten und gespeicherten
+Seitenaufnahmen werden mit den vorhandenen Vorlesetasten abgespielt:
+einzelne Seite, beim Blättern oder das ganze Buch. Seiten ohne Aufnahme
+verwenden weiterhin die Sprachausgabe. Auch zugeordnete Cover-Aufnahmen
+werden beim langen Antippen des Buches im Regal verwendet.
+
+Blättern, Stoppen, Verlassen und Standby beenden die zugehörige Aufnahme.
+Ein Bibliotheks-Hörspiel behält seine bisherige eigene Wiedergabesteuerung.
+Aufnahmen werden auf der Box abgespielt; eine Browser-Vorschau bietet
+keine Aufnahme-Wiedergabe. Anhören in der Verwaltung ist weiterhin möglich.
+Die Dateien bleiben im bisherigen Buchordner `books/<Buch>/audio/`.
+
 ## 1.2.0-beta.16: Speichern von Hörspiel-Zuordnungen
 
 Behebt `mediaReference is undefined`: Die Bibliotheksdatei wird vor dem
@@ -151,10 +179,9 @@ Unter der ausgewählten Inhaltsseite gibt es **Seite selbst einsprechen**:
    Die Aufnahme folgt beim Umsortieren dem Seitenbild und nicht seiner alten
    Seitennummer. Die Vorlesetexte werden nicht durch Aufnahme-Metadaten ersetzt.
 
-**Wichtig:** Dies ist eine Aufnahmeverwaltung, noch keine Wiedergabe eigener
-Aufnahmen in der Kinderansicht auf dem Touchdisplay. Die öffentliche
-Admin-Audio-Dokumentation für Alpha 87 sperrt dort direkte Blob-Audio-Ausgabe.
-Die Bücherkiste liest weiterhin mit ihrer vorhandenen TTS-Funktion vor.
+Seit **1.2.0-beta.17** spielt die Kinderansicht diese Zuordnungen über die
+öffentliche Aufnahme-Wiedergabe ab (NG 1.1.3-test.2+). Direkte Blob-Audio-
+Ausgabe bleibt gesperrt. Seiten ohne Aufnahme verwenden weiterhin TTS.
 
 Die neue **Admin-Capability `audio.record`** muss separat in der App-Verwaltung
 freigegeben werden; die normale Kinder-App erhält kein Mikrofonrecht.
