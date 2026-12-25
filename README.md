@@ -2,17 +2,16 @@
 
 Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine Stable-Freigabe. Fehlende oder veraltete Bewertungen werden ausdrücklich markiert.
 
-**Offene Issues: 7 · Offene PRs: 5**
+**Offene Issues: 6 · Offene PRs: 3**
 
 ## Offene Vorgänge
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | PR – Entwurf | Maintainer | Anwender meldet den Hinweis direkt nach einem App-Update. NG #106 präzisiert den Text. CI grün. Review und Touchscreen-Prüfung offen. | – | – |
+| [#160](https://github.com/splitti/MuPiBox-NG-Plugins/issues/160) | &#91;Feature&#93; Eigene Aufnahmen und Sprachausgabe in gekoppelten App-Webansichten auf dem Tablet abspielen | Feature | Entscheidung nötig | Maintainer | Stufe 1 prüfen: eigene Aufnahmen im gekoppelten Browser abspielen, mit App-Freigabe und Widerruf. Box-Wiedergabe bleibt unbeeinflusst. TTS als eigene Stufe entscheiden. | – | – |
+| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | Anwender bestätigt | Maintainer | Die neue Meldung nach App-Update ist für den Anwender in NG 1.1.3-test.2 verständlich. Freigabe offen. Die Meldung benennt das Update nicht als Ursache. | – | 1.1.3-test.2 |
 | [#154](https://github.com/splitti/MuPiBox-NG-Plugins/issues/154) | &#91;Feature&#93; SDK Funktion zur Abfrage des app Status | Feature | Entscheidung nötig | Maintainer | Aktiv/Inaktiv für die eigene App genügt. Host- und SDK-Vertrag sowie erlaubte Aufrufkontexte vor Umsetzung festlegen. | – | – |
-| [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | PR – Entwurf | Maintainer | Wiedergabe eigener Aufnahmen in NG #105 und SDK #155. Codeprüfungen grün. CLA, Review und Gerätetest offen. | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155) | – |
-| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG #74. Test-Backport #75 und Sammelentwurf NG #93 enthalten die Änderung. Review, Geräteabnahme und Testveröffentlichung offen. | – | – |
+| [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | Im Testrelease | Maintainer / Anwender | Host und SDK unterstützen eigene Aufnahmen ab NG 1.1.3-test.2. Plugin-PR #161 ergänzt Bücherkiste und Wochenplan. Offizielle Katalogfreigabe und Nachtest am Gerät offen. | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155), [#161](https://github.com/splitti/MuPiBox-NG-Plugins/pull/161) | 1.1.3-test.2 |
 | [#106](https://github.com/splitti/MuPiBox-NG-Plugins/issues/106) | MuPi Run: 1:1 Qt-Quick-Port und reproduzierbarer Web-vs-Native-Benchmark | Technik | Blockiert | Entwicklung | Isolierte native Laufzeit/Host-SDK und fairen Gerätevergleich abschließen. | [#107](https://github.com/splitti/MuPiBox-NG-Plugins/pull/107) | – |
 | [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
 
@@ -20,26 +19,23 @@ Automatisch aus öffentlichen GitHub-Daten erzeugt. Ein Testrelease ist keine St
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | PR – Entwurf | Maintainer | Anwender meldet den Hinweis direkt nach einem App-Update. NG #106 präzisiert den Text. CI grün. Review und Touchscreen-Prüfung offen. | – | – |
-| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | Bug | PR – Entwurf | Maintainer | SDK-Entwurf #151 und kompatible Metadaten im Host-Entwurf NG #97 prüfen. Anzeige auf der Box abnehmen. | [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | – |
-| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | Bug | Gemergt | Maintainer | Fix in NG #74. Test-Backport #75 und Sammelentwurf NG #93 enthalten die Änderung. Review, Geräteabnahme und Testveröffentlichung offen. | – | – |
+| [#156](https://github.com/splitti/MuPiBox-NG-Plugins/issues/156) | Sitzung abgelaufen. App neu öffnen | Bug | Anwender bestätigt | Maintainer | Die neue Meldung nach App-Update ist für den Anwender in NG 1.1.3-test.2 verständlich. Freigabe offen. Die Meldung benennt das Update nicht als Ursache. | – | 1.1.3-test.2 |
 
 ## Feature Requests
 
 | Issue | Thema | Typ | Status | Wartet auf | Nächster Schritt | PR | Bestätigte Testversion |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| [#160](https://github.com/splitti/MuPiBox-NG-Plugins/issues/160) | &#91;Feature&#93; Eigene Aufnahmen und Sprachausgabe in gekoppelten App-Webansichten auf dem Tablet abspielen | Feature | Entscheidung nötig | Maintainer | Stufe 1 prüfen: eigene Aufnahmen im gekoppelten Browser abspielen, mit App-Freigabe und Widerruf. Box-Wiedergabe bleibt unbeeinflusst. TTS als eigene Stufe entscheiden. | – | – |
 | [#154](https://github.com/splitti/MuPiBox-NG-Plugins/issues/154) | &#91;Feature&#93; SDK Funktion zur Abfrage des app Status | Feature | Entscheidung nötig | Maintainer | Aktiv/Inaktiv für die eigene App genügt. Host- und SDK-Vertrag sowie erlaubte Aufrufkontexte vor Umsetzung festlegen. | – | – |
-| [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | PR – Entwurf | Maintainer | Wiedergabe eigener Aufnahmen in NG #105 und SDK #155. Codeprüfungen grün. CLA, Review und Gerätetest offen. | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155) | – |
+| [#150](https://github.com/splitti/MuPiBox-NG-Plugins/issues/150) | &#91;Feature&#93;  SDK-Wiedergabe eigener Sprachaufnahmen für Bücherkiste und Wochenplan | Feature | Im Testrelease | Maintainer / Anwender | Host und SDK unterstützen eigene Aufnahmen ab NG 1.1.3-test.2. Plugin-PR #161 ergänzt Bücherkiste und Wochenplan. Offizielle Katalogfreigabe und Nachtest am Gerät offen. | [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155), [#161](https://github.com/splitti/MuPiBox-NG-Plugins/pull/161) | 1.1.3-test.2 |
 | [#34](https://github.com/splitti/MuPiBox-NG-Plugins/issues/34) | Bücherkiste: Auto-Vorlesen und erweitertes TTS-SDK (abhängig von NG #96) | Feature | Praxistest offen | Maintainer | Vorlesen auf echtem Raspberry Pi mit Audio/UI abnehmen. | [#35](https://github.com/splitti/MuPiBox-NG-Plugins/pull/35) | Bücherkiste 0.2.30 / NG alpha.59 |
 
 ## Offene Pull Requests
 
 | PR | Thema | Status | Wartet auf | Nächster Schritt | Zuordnung |
 | --- | --- | --- | --- | --- | --- |
-| [#155](https://github.com/splitti/MuPiBox-NG-Plugins/pull/155) | Add playback of own recordings to the public SDK | PR – Entwurf | Maintainer | SDK für Wiedergabe eigener Aufnahmen. Abhängig von #152 und NG #105. SDK-CI grün. Review und Gerätetest offen. | Mit Issue verknüpft |
-| [#153](https://github.com/splitti/MuPiBox-NG-Plugins/pull/153) | Test the cover memory fallback and repeated taps | PR – Entwurf | Maintainer | Regressionstests für Cover-Fallback und wiederholtes Antippen. SDK-CI grün. Review offen. | Eigenständiger PR / Zuordnung prüfen |
-| [#152](https://github.com/splitti/MuPiBox-NG-Plugins/pull/152) | Add the timer interface to the public SDK | PR – Entwurf | Maintainer | Timer-Vertrag, SDK und Packager abgeglichen. CI grün. Anwender bestätigt alle drei Ablauf-Szenarien in NG #30. Maintainer-Review offen. | Eigenständiger PR / Zuordnung prüfen |
-| [#151](https://github.com/splitti/MuPiBox-NG-Plugins/pull/151) | Support optional store categories in plugin manifests | PR – Entwurf | Maintainer | SDK- und Beispiel-CI grün. Draft prüfen und öffentliche Feed-Kompatibilität mit älteren NG-Hosts klären. | Mit Issue verknüpft |
+| [#161](https://github.com/splitti/MuPiBox-NG-Plugins/pull/161) | Release nine community apps with menu/store categories and recording support | PR – Review | Maintainer | Sieben CI-Prüfungen erfolgreich. Maintainer-Review, Geräteprüfung von Aufnahme und Wiedergabe und Freigabe für den offiziellen Katalog offen. | Mit Issue verknüpft |
+| [#158](https://github.com/splitti/MuPiBox-NG-Plugins/pull/158) | Keep Blob reads of the Bücherkiste browser test in memory | PR – Entwurf | Maintainer | PR und Tests prüfen; keine automatische Freigabe | Eigenständiger PR / Zuordnung prüfen |
 | [#135](https://github.com/splitti/MuPiBox-NG-Plugins/pull/135) | feat: add Audiobookshelf sync and on-demand offline cache plugin | Änderungen verlangt | Entwicklung / Beitragender | Security-Review: Host-Provider-Architektur statt externer systemd-/IPC-Lösung prüfen. Nicht unverändert mergen. | Eigenständiger PR / Zuordnung prüfen |
 
 ## Zuletzt geschlossene Issues (max. 20)
@@ -48,5 +44,7 @@ Geschlossen bedeutet nicht automatisch veröffentlicht oder praktisch abgenommen
 
 | Issue | Thema | Schließgrund | Datum |
 | --- | --- | --- | --- |
+| [#149](https://github.com/splitti/MuPiBox-NG-Plugins/issues/149) | Zuordnung der Apps zu kategorien | completed | 2026-12-24 |
+| [#148](https://github.com/splitti/MuPiBox-NG-Plugins/issues/148) | Touch screen startet ohne ersichtlichen grund beim langen drücken auf die touch oberfläche neu. | completed | 2026-12-24 |
 | [#138](https://github.com/splitti/MuPiBox-NG-Plugins/issues/138) | Admin-SDK: lokale/NAS-Hörspiele für Bücherkiste und Adventskalender auswählen | completed | 2026-12-17 |
 | [#145](https://github.com/splitti/MuPiBox-NG-Plugins/issues/145) | MuPi Weather – child-friendly three-day forecast | completed | 2026-12-15 |
