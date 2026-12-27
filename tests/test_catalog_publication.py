@@ -7,7 +7,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
 import publish_catalog as pub
-from test_catalog import validate
+from test_catalog import INTEGRATION_PERMISSIONS, PERMISSIONS, validate
 
 class PublicationTests(unittest.TestCase):
     def feeds(self):
@@ -37,11 +37,21 @@ class PublicationTests(unittest.TestCase):
         for name,data in feeds.items():
             # Empty until the first of these apps is published.
             if name != "integration-apps" or data["apps"]:
-                validate(data)
+                validate(data, INTEGRATION_PERMISSIONS if name == "integration-apps" else PERMISSIONS)
         for slug,asset,builder,dest,manifest,old in pub.plan(feeds):
             self.assertIn(slug,pub.BUILDS)
             self.assertNotIn(slug,pub.EXCLUDED)
             self.assertTrue(not old or pub.version(manifest["version"]) > pub.version(old["version"]))
+
+    def test_new_permissions_only_in_the_integration_catalog(self):
+        # Published entries, not only the empty file before the first release.
+        entry = dict(self.feeds()["capability-apps"]["apps"][0], id="community.tidal", permissions=["tidal", "playback-control"])
+        catalog = {"schema": 1, "apps": [entry]}
+        validate(catalog, INTEGRATION_PERMISSIONS)
+        with self.assertRaises(ValueError):
+            validate(catalog)
+        with self.assertRaises(ValueError):
+            validate({"schema": 1, "apps": [dict(entry, permissions=["unknown"])]}, INTEGRATION_PERMISSIONS)
 
     def test_countdown_audio_release_uses_capability_catalog(self):
         feeds = self.feeds()
