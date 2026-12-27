@@ -12,7 +12,10 @@ ASSET = re.compile(r"^[a-z0-9][a-z0-9-]*\.mupiapp$")
 SHA = re.compile(r"^[0-9a-f]{64}$")
 PERMISSIONS = {"storage","controller","audio","camera","photo-save","shared-assets","links","homeassistant","device-status","playback","playback-control","media-library","media-library-control","photo-import","optical-media", "cover-art", "coloring-pages", "weather"}
 
-def validate(catalog):
+# Apps for NG 1.2.0 and later live in their own catalog file; older boxes never read it.
+INTEGRATION_PERMISSIONS = PERMISSIONS | {"wled", "audiobookshelf", "tidal"}
+
+def validate(catalog, permitted=PERMISSIONS):
     if not isinstance(catalog, dict) or set(catalog) != {"schema", "apps"} or catalog["schema"] != 1:
         raise ValueError("unsupported schema")
     apps = catalog["apps"]
@@ -38,7 +41,7 @@ def validate(catalog):
         if not 1 <= len(app["name"]) <= 100 or len(app["description"]) > 1000 or len(app["author"]) > 100 or app["category"] not in ("games","learning","creative","tools","other"):
             raise ValueError("invalid metadata")
         perms = app["permissions"]
-        if not isinstance(perms, list) or len(perms) != len(set(perms)) or not set(perms) <= PERMISSIONS:
+        if not isinstance(perms, list) or len(perms) != len(set(perms)) or not set(perms) <= permitted:
             raise ValueError("invalid permissions")
     return apps
 
