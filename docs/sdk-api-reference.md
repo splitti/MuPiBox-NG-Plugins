@@ -270,7 +270,7 @@ for (const t of (await sdk.timer.list()).timers) {
 await sdk.timer.set(1, 10 * 60);
 ```
 
-## Eigene Aufnahmen (`audio` und `shared-assets`, Host mit `audio.recording.play`, nur auf der Box)
+## Eigene Aufnahmen (`audio` und `shared-assets`, Host mit `audio.recording.play`)
 
 Spielt auf dem Touchdisplay ab, was Eltern in der App-Verwaltung aufgenommen
 haben, etwa eine vorgelesene Buchseite. Kein Mikrofonzugriff nötig.
@@ -292,7 +292,14 @@ haben, etwa eine vorgelesene Buchseite. Kein Mikrofonzugriff nötig.
   gestoppt oder die Elternkontrolle sperrt. Es gilt die Lautstärke der Box.
 - Beim Verlassen der App, im Standby und bei einer Sperre endet die Aufnahme.
 - Vor der Nutzung `sdk.supports('audio.recording.play')` prüfen und auf älteren
-  Hosts die Schaltfläche ausblenden. Im Browser gibt es die Funktion nicht.
+  Hosts die Schaltfläche ausblenden.
+- Ab NG 1.2.0 spielt ein gekoppelter Browser die Aufnahme selbst, wenn die
+  Freigabe die Medienordner einschließt. Die Box und ihre Musik bleiben
+  unberührt, ein neuer Start löst den laufenden ab. Verlangt der Browser eine
+  erste Berührung, zeigt die Box-Seite den Knopf „Ton einschalten“. Nach Ablauf
+  oder Widerruf scheitert der Start. Ob `.ogg` und `.webm` laufen, hängt vom
+  Browser ab, vor allem bei älteren iPads. Ohne Kopplung, etwa in der
+  Admin-Vorschau, gibt es die Funktion nicht.
 - Öffnet ein Timer die App, kann sie die Aufnahme genauso starten.
 
 ```js
@@ -307,3 +314,87 @@ async function readPage(path) {
   return state;
 }
 ```
+
+## Statusleiste (kein zusätzliches Recht, NG ab 1.2.0, nur auf der Box)
+
+Eine App darf ein Symbol in der Statusleiste anbieten. Symbole und Aktionen
+stehen fest im Manifest; Eltern geben das Symbol je App frei (optional je
+Profil). Ohne Freigabe erscheint nichts.
+
+```json
+"statusBar": {
+  "icons": [{"id": "off", "symbol": "light", "label": "Licht"},
+            {"id": "on", "symbol": "star", "label": "Licht an"}],
+  "tap": {"type": "open"},
+  "longPress": {"type": "info"}
+}
+```
+
+- `symbol`: `animal`, `bell`, `book`, `game`, `heart`, `info`, `light`, `moon`,
+  `music`, `radio`, `star`.
+- `type`: `open` (App öffnen), `info` (Name und Text zeigen) oder
+  `homeassistant` mit `target` und `command`. Letzteres braucht das Recht
+  `homeassistant`; ausgeführt wird nur, was Eltern für Home Assistant erlaubt
+  haben.
+
+| Aufruf | Methode | Wirkung |
+|---|---|---|
+| `sdk.statusbar.set({icon, text, ttlSeconds})` | `statusbar.set` | Wählt ein Symbol und einen Text bis 8 Zeichen. Gilt 1 Stunde, höchstens 24 Stunden. Höchstens eine Änderung je Sekunde. |
+| `sdk.statusbar.clear()` | `statusbar.clear` | Zurück zum ersten Symbol ohne Text. |
+
+Die App läuft nach dem Schließen nicht weiter: Der Wert bleibt bis zum Ablauf
+oder Neustart der Box stehen. Vor der Nutzung `sdk.supports('statusbar.set')`
+prüfen. Ältere Versionen ignorieren den Block `statusBar`.
+
+## App status (MuPiBox NG 1.2.0, no permission)
+
+`sdk.appStatus()` (`app.status`) resolves to `{running}`: whether this app is on
+the box's screen now. A management page uses `MuPiBoxAdminSDK.app.status()` to
+tell parents when something only takes effect while the app is open on the box.
+Older boxes reject the method; treat that as unknown, not as stopped.
+
+## TIDAL (MuPiBox NG 1.2.0 or later, permission `tidal`)
+
+The box's TIDAL service is unofficial. TIDAL has not approved it and can change
+or block access at any time. Parents agree to use it at their own risk in Admin;
+until then calls answer `tidal:setup`.
+
+| SDK call | Bridge method | Result |
+| --- | --- | --- |
+| `sdk.tidal.tiles()` | `tidal.tiles` | `{items:[{type,id,title}]}`, the tiles parents chose for the active profile |
+| `sdk.tidal.browse(type,id)` | `tidal.browse` | `{items:[{type,id,title,info}]}` |
+| `sdk.tidal.cover(type,id)` | `tidal.cover` | `{image}` as a `data:` URL |
+| `sdk.tidal.play(type,id,parent)` | `tidal.play` | `{started}`; `parent` is `album:<id>` or `playlist:<id>` |
+
+Only tiles and what was listed below them can be opened. After a change of
+profile or tiles a call is refused; load `tidal.tiles` again. Errors are
+`tidal:setup`, `tidal:locked` or `tidal:unavailable`.
+
+## Audiobookshelf (MuPiBox NG 1.2.0, permission `audiobookshelf`)
+
+The box holds server address and token; an app only sees book IDs, titles,
+covers and positions of the approved libraries. Positions count over the whole
+book and are kept per profile.
+
+| SDK | Bridge method | Result |
+| --- | --- | --- |
+| `sdk.audiobookshelf.books({library,page})` | `audiobookshelf.books` | `{libraries,library,books:[{id,title,author,position,duration,finished}],total,recent}` |
+| `sdk.audiobookshelf.cover(id)` | `audiobookshelf.cover` | `{image}` as a `data:` URL |
+| `sdk.audiobookshelf.play(id,{restart})` | `audiobookshelf.play` | `{started}`; continues where the profile stopped |
+
+A refused request rejects with the message `audiobookshelf:setup`, `audiobookshelf:token`, `audiobookshelf:locked`, `audiobookshelf:inactive` (parents just switched the function off) or `audiobookshelf:unavailable`.
+Apps with this permission belong to `capability-apps.json` only.
+
+## WLED lights (MuPiBox NG 1.2.0, permission `wled`)
+
+The box talks to the controllers; an app never sees an address. Only devices a
+parent has allowed for apps are listed. Commands are refused during rest times,
+and at most five per second are accepted.
+
+| Call | Method | Effect |
+|---|---|---|
+| `sdk.wled.list()` | `wled.list` | `{devices:[{id,name,reachable,on,brightness,preset,effects,presets}]}` |
+| `sdk.wled.command({id,on,brightness,preset,effect,color})` | `wled.command` | Changes only the given fields. `brightness` 1–255, `preset` 1–250, `color` `#rrggbb`. |
+
+Apps with this permission belong to `capability-apps.json` only, so that older
+boxes skip them.

@@ -1,9 +1,4 @@
-
-:root{font-family:system-ui,-apple-system,sans-serif;background:#09182b;color:#f7fbff;color-scheme:dark}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}main{height:100%;display:flex;flex-direction:column;padding:10px 15px;gap:8px}
-header,.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:22px;margin:0}button,select,input{font:inherit;border-radius:10px;border:1px solid #5b789e;padding:8px 10px;color:#fff;background:#1b3656}
-button{cursor:pointer;min-height:43px}button:focus-visible{outline:3px solid #fdd873}button.primary{background:#1375bf}button.danger{background:#8a3949}
-button.active{background:#1a9d8b}label{font-size:13px;display:flex;gap:5px;align-items:center}
-small,.muted{color:#a9c8dd}#status{min-height:24px;color:#fbd66c}section{flex:1;min-height:0;overflow:auto}
-
-.favorites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.favorite{background:#235176;border:2px solid #6c9abc;min-height:120px;font-weight:700;font-size:21px;overflow-wrap:anywhere}@media(max-width:650px){.favorites{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html,body{margin:0;height:100%}
+body{background:#101e36;color:#f7fbff;font-family:system-ui,sans-serif}
+main{box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+p{max-width:34em;font-size:20px;line-height:1.5}

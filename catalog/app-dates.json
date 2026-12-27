@@ -3,95 +3,207 @@
   "apps": {
     "community.tictactoe": {
       "publishedAt": "2026-11-03T17:04:10Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-four-in-a-row": {
       "publishedAt": "2026-11-04T04:47:19Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-kruemelwurm": {
       "publishedAt": "2026-11-04T04:47:19Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-chess": {
       "publishedAt": "2026-11-08T22:05:31Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "learning"
+      ]
     },
     "official.klang-memory": {
       "publishedAt": "2026-11-03T17:04:10Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "learning"
+      ]
     },
     "official.webcam-preview": {
       "publishedAt": "2026-11-03T21:46:38Z",
-      "updatedAt": "2026-11-03T21:46:38Z"
+      "updatedAt": "2026-11-03T21:46:38Z",
+      "storeCategories": [
+        "creative"
+      ]
     },
     "community.fotospass": {
       "publishedAt": "2026-11-06T21:32:35Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "creative"
+      ]
     },
     "community.buecherkiste": {
       "publishedAt": "2026-11-08T21:33:28Z",
-      "updatedAt": "2026-12-12T01:10:53Z"
+      "updatedAt": "2026-12-12T01:10:53Z",
+      "storeCategories": [
+        "audiobooks",
+        "learning"
+      ]
     },
     "community.mupi-beatbox": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "music",
+        "creative"
+      ]
     },
     "community.mupi-soundquiz": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "learning",
+        "games"
+      ]
     },
     "community.mupi-rhythm": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "music"
+      ]
     },
     "community.mupi-muehle": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-reversi": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-dame": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-wuerfelrennen": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-hnefatafl": {
       "publishedAt": "2026-11-14T06:37:19Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.mupi-klavier": {
       "publishedAt": "2026-11-17T15:39:17Z",
-      "updatedAt": "2026-12-21T21:10:12Z"
+      "updatedAt": "2026-12-21T21:10:12Z",
+      "storeCategories": [
+        "music",
+        "learning"
+      ]
     },
     "community.mupi-wasserschlacht": {
       "publishedAt": "2026-11-18T07:27:32Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.funny-mupi": {
       "publishedAt": "2026-11-18T07:32:00Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "entertainment"
+      ]
     },
     "community.mupi-run-native": {
       "publishedAt": "2026-11-21T06:41:27Z",
-      "updatedAt": "2026-12-08T21:17:08Z"
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
     },
     "community.countdown": {
       "publishedAt": "2026-12-01T23:27:01Z",
-      "updatedAt": "2026-12-12T01:10:53Z"
+      "updatedAt": "2026-12-12T01:10:53Z",
+      "storeCategories": [
+        "information"
+      ]
     },
     "community.five-buttons": {
       "publishedAt": "2026-12-08T21:17:08Z",
-      "updatedAt": "2026-12-09T15:43:46Z"
+      "updatedAt": "2026-12-09T15:43:46Z",
+      "storeCategories": [
+        "tools"
+      ]
     },
     "community.mupi-weather": {
       "publishedAt": "2026-12-15T19:22:03Z",
-      "updatedAt": "2026-12-15T23:21:14Z"
+      "updatedAt": "2026-12-15T23:21:14Z",
+      "storeCategories": [
+        "information"
+      ]
+    },
+    "community.usb-cd-player": {
+      "storeCategories": [
+        "music",
+        "audiobooks"
+      ]
+    },
+    "official.cover-memory": {
+      "storeCategories": [
+        "games"
+      ]
+    },
+    "official.mupi-malbuch": {
+      "storeCategories": [
+        "creative"
+      ]
+    },
+    "community.wled": {
+      "storeCategories": [
+        "tools"
+      ]
+    },
+    "community.audiobookshelf": {
+      "storeCategories": [
+        "audiobooks"
+      ]
+    },
+    "community.mupi-links": {
+      "storeCategories": [
+        "tools"
+      ]
+    },
+    "community.tidal": {
+      "storeCategories": [
+        "streaming"
+      ]
     }
   }
 }

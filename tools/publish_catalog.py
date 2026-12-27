@@ -12,7 +12,9 @@ from mupiapp import pack, validate_package
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "splitti/MuPiBox-NG-Plugins"
-FEEDS = ("apps", "first-party-apps", "capability-apps")
+# integration-apps holds what needs NG 1.2.0; no older release reads it.
+FEEDS = ("apps", "first-party-apps", "capability-apps", "integration-apps")
+REVIEWED_FEEDS = ("capability-apps", "integration-apps")
 # Explicit enrollment prevents demos and unreviewed prototypes entering the store.
 # slug: (asset, build script, optional compatibility feed)
 BUILDS = {
@@ -42,11 +44,16 @@ BUILDS = {
     "mupi-malbuch": ("mupi-malbuch", "build_malbuch.py", "first-party-apps"),
     "usb-cd-player": ("usb-cd-player", None, "capability-apps"),
     "five-buttons": ("phoniebox-emulator", None, "capability-apps"),
+    "mupi-wled": ("mupi-licht", None, "integration-apps"),
+    "mupi-hoerbuecher": ("mupi-hoerbuecher", None, "integration-apps"),
+    "mupi-homeassistant": ("mupi-homeassistant", None, "integration-apps"),
+    "mupi-links": ("mupi-links", None, "integration-apps"),
+    "mupi-tidal": ("mupi-tidal", None, "integration-apps"),
 }
 # These examples are intentionally not official installable catalog entries.
 EXCLUDED = {
     "admin-audio-recording-demo", "admin-settings-demo", "photo-library-demo",
-    "qtquick-scene-demo", "mupi-run", "mupi-links", "mupi-homeassistant",
+    "qtquick-scene-demo", "mupi-run", "statusbar-demo",
 }
 BASE_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets"}
 CAPABILITIES = {
@@ -56,11 +63,25 @@ CAPABILITIES = {
     "community.fotospass": {"camera","photo-save","shared-assets","photo-import","storage"},
     "community.buecherkiste": {"shared-assets","audio","storage","media-library","media-library-control","playback-control"},
     "community.five-buttons": {"storage","playback-control"},
+    "community.wled": {"wled"},
+    "community.audiobookshelf": {"audiobookshelf","playback-control"},
+    "community.mupi-homeassistant": {"controller","homeassistant"},
+    "community.mupi-links": {"links"},
+    "community.tidal": {"tidal","playback-control"},
 }
 # Reviewed permissions for new packages; published older feed entries stay immutable.
 PUBLICATION_CAPABILITIES = {**CAPABILITIES,
     "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"},
     "community.five-buttons": {"storage", "playback-control", "media-library-control"},
+}
+
+# The oldest MuPiBox NG release an app runs on, where it matters. It has to match
+# requires.ng in the manifest; the older catalog files cannot carry it.
+MIN_NG = {
+    "community.wled": "1.2.0",
+    "community.audiobookshelf": "1.2.0",
+    "community.mupi-links": "1.2.0",
+    "community.tidal": "1.2.0",
 }
 
 def run(*args, **kwargs):
@@ -78,6 +99,26 @@ def version(v):
     pre = match[4]
     return (*map(int, match.groups()[:3]), pre is None,
             tuple((0, int(x)) if x.isdigit() else (1, x) for x in pre.split(".")) if pre else ())
+# Groups that only the new catalog knows; older releases drop an unknown group.
+STORE_GROUPS = {"community.wled": ["smart-home"], "community.mupi-homeassistant": ["smart-home"]}
+
+def store_feed(feeds, dates):
+    """The one catalog for NG 1.2.0 and later: the newest entry of every app."""
+    latest = {}
+    for data in feeds.values():
+        for entry in data["apps"]:
+            old = latest.get(entry["id"])
+            if old is None or version(entry["version"]) > version(old["version"]):
+                latest[entry["id"]] = entry
+    apps = []
+    for app, entry in sorted(latest.items()):
+        merged = {**entry, **dates["apps"].get(app, {})}
+        if app in STORE_GROUPS:
+            merged["storeCategories"] = STORE_GROUPS[app]
+        if app in MIN_NG:
+            merged["minNg"] = MIN_NG[app]
+        apps.append(merged)
+    return {"schema": 2, "apps": apps}
 def plan(feeds):
     examples = {p.parent.name for p in (ROOT/"examples").glob("*/manifest.json")}
     if examples != set(BUILDS) | EXCLUDED or set(BUILDS) & EXCLUDED:
@@ -93,11 +134,13 @@ def plan(feeds):
         current = latest.get(manifest["id"])
         if current and version(manifest["version"]) <= version(current[1]["version"]):
             continue
+        if manifest.get("requires", {}).get("ng") != MIN_NG.get(manifest["id"]):
+            raise ValueError(f"requires.ng and MIN_NG differ: {slug}")
         dest = dest or (current[0] if current else "apps")
         perms = set(manifest["permissions"])
         if dest == "apps" and not perms <= BASE_PERMISSIONS:
             raise ValueError(f"New permissions require compatible catalog: {slug}")
-        if dest == "capability-apps" and perms != PUBLICATION_CAPABILITIES.get(manifest["id"]):
+        if dest in REVIEWED_FEEDS and perms != PUBLICATION_CAPABILITIES.get(manifest["id"]):
             raise ValueError(f"Unreviewed capability set: {slug}")
         candidates.append((slug, asset, builder, dest, manifest, current[1] if current else {}))
     return candidates
@@ -202,12 +245,18 @@ def publish(candidates, target, tag, commit, feeds):
             apps.append(entry)
         else:
             apps[pos] = entry
-        dates["apps"].setdefault(m["id"],{"publishedAt":now})["updatedAt"] = now
-        if dest == "capability-apps":
-            entry.update(dates["apps"][m["id"]])
+        # An app may already have an entry with its store categories only.
+        known = dates["apps"].setdefault(m["id"],{})
+        if not old:
+            known.setdefault("publishedAt",now)
+        known["updatedAt"] = now
+        if dest in REVIEWED_FEEDS:
+            # Store groups stay in app-dates.json only.
+            entry.update({k:v for k,v in dates["apps"][m["id"]].items() if k != "storeCategories"})
     for feed,data in feeds.items():
         save(ROOT/"catalog"/(feed+".json"),data)
     save(dates_path,dates)
+    save(ROOT/"catalog/store-v2.json",store_feed(feeds,dates))
 def check_pr(base):
     """Require a version bump for changed curated app runtime files."""
     if not re.fullmatch(r"[0-9a-f]{40}",base):
@@ -231,11 +280,15 @@ def main():
     parser.add_argument("--publish",action="store_true")
     parser.add_argument("--check-pr",metavar="BASE_SHA")
     parser.add_argument("--needs-release",action="store_true")
+    parser.add_argument("--store-feed",action="store_true",help="rewrite catalog/store-v2.json from the other catalog files")
     parser.add_argument("--tag")
     parser.add_argument("--packages",type=Path,default=ROOT/"dist/catalog-publish")
     parser.add_argument("--use-built",action="store_true")
     args = parser.parse_args()
     feeds = {f:load(ROOT/"catalog"/(f+".json")) for f in FEEDS}
+    if args.store_feed:
+        save(ROOT/"catalog/store-v2.json",store_feed(feeds,load(ROOT/"catalog/app-dates.json")))
+        return
     candidates = plan(feeds)
     if args.needs_release:
         print("true" if candidates else "false")

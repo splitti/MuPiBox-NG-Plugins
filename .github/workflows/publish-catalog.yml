@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m unittest discover -s tests -p 'test_catalog*.py' -v
-          git add catalog/apps.json catalog/first-party-apps.json catalog/capability-apps.json catalog/app-dates.json
+          git add catalog/apps.json catalog/first-party-apps.json catalog/capability-apps.json catalog/integration-apps.json catalog/app-dates.json catalog/store-v2.json
           if git diff --cached --quiet; then
             echo "Catalog is already current."
             exit 0

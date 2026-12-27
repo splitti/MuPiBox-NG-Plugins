@@ -240,3 +240,20 @@ test('SDK 1.2 library uses bounded pages and opaque IDs, never paths', async () 
   await assert.rejects(sdk.library.play(id,2,{track_id:id}),{name:'TypeError'});
   assert.equal(calls.length,6);
 });
+
+test('status bar values are checked before they reach the host', async () => {
+  const {sdk, calls} = loadSDK();
+  await assert.rejects(sdk.statusbar.set({text: '123456789'}), {name: 'TypeError'});
+  await assert.rejects(sdk.statusbar.set({icon: 'A b'}), {name: 'TypeError'});
+  await assert.rejects(sdk.statusbar.set({ttlSeconds: 86401}), {name: 'TypeError'});
+});
+
+test('status bar sends the declared icon and text', async () => {
+  const {sdk, calls} = loadSDK();
+  await sdk.statusbar.set({icon: 'on', text: '5'});
+  await sdk.statusbar.clear();
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)), [
+    {method: 'statusbar.set', payload: {icon: 'on', text: '5', ttlSeconds: 0}},
+    {method: 'statusbar.clear', payload: {}},
+  ]);
+});
