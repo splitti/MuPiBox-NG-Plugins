@@ -188,22 +188,34 @@
     "community.wled": {
       "storeCategories": [
         "tools"
-      ]
+      ],
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z"
     },
     "community.audiobookshelf": {
       "storeCategories": [
         "audiobooks"
-      ]
+      ],
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z"
     },
     "community.mupi-links": {
       "storeCategories": [
         "tools"
-      ]
+      ],
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z"
     },
     "community.tidal": {
       "storeCategories": [
         "streaming"
-      ]
+      ],
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z"
+    },
+    "community.mupi-homeassistant": {
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z"
     }
   }
 }

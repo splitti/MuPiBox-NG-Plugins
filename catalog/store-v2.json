@@ -2,6 +2,28 @@
   "schema": 2,
   "apps": [
     {
+      "id": "community.audiobookshelf",
+      "name": "MuPi Hörbücher",
+      "version": "0.1.0",
+      "permissions": [
+        "audiobookshelf",
+        "playback-control"
+      ],
+      "description": "Hörbücher vom eigenen Audiobookshelf-Server hören und an der gemerkten Stelle weitermachen. Eltern richten Server und Bibliotheken in der Verwaltung ein.",
+      "category": "other",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52122747692",
+      "asset": "mupi-hoerbuecher.mupiapp",
+      "sha256": "44fd47ef0eb8a05a7f613143106798a8a6f9368916bf64355994e687e7e1929d",
+      "icon": "examples/mupi-hoerbuecher/cover.png",
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z",
+      "storeCategories": [
+        "audiobooks"
+      ],
+      "minNg": "1.2.0"
+    },
+    {
       "id": "community.buecherkiste",
       "name": "Bücherkiste",
       "version": "1.2.0-beta.16",
@@ -225,6 +247,27 @@
       ]
     },
     {
+      "id": "community.mupi-homeassistant",
+      "name": "MuPi Home Assistant",
+      "version": "0.1.2",
+      "permissions": [
+        "controller",
+        "homeassistant"
+      ],
+      "description": "Kinderfreundliche Home-Assistant-Steuerung mit ausschließlich hostseitig freigegebenen Entitäten.",
+      "category": "tools",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52122747692",
+      "asset": "mupi-homeassistant.mupiapp",
+      "sha256": "83ff367e9f5b6a95bd9cb028e686aca88e1868f72ca52effd9d2e1c702158139",
+      "icon": "examples/mupi-homeassistant/cover.png",
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z",
+      "storeCategories": [
+        "smart-home"
+      ]
+    },
+    {
       "id": "community.mupi-klavier",
       "name": "MuPi Klavier",
       "version": "0.1.4",
@@ -267,6 +310,27 @@
       "storeCategories": [
         "games"
       ]
+    },
+    {
+      "id": "community.mupi-links",
+      "name": "MuPi Links",
+      "version": "0.2.0",
+      "permissions": [
+        "links"
+      ],
+      "description": "Von Eltern freigegebene Webseiten für Kinder. Jede Seite öffnet sich in einem abgeschotteten Browser ohne Zugriff auf Box und Heimnetz.",
+      "category": "tools",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52122747692",
+      "asset": "mupi-links.mupiapp",
+      "sha256": "5251f97065c8c9418858fb8f8f82970aa62ba8df2e62881a69e4dabcff4fc60e",
+      "icon": "examples/mupi-links/cover.png",
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z",
+      "storeCategories": [
+        "tools"
+      ],
+      "minNg": "1.2.0"
     },
     {
       "id": "community.mupi-muehle",
@@ -461,6 +525,28 @@
       ]
     },
     {
+      "id": "community.tidal",
+      "name": "MuPi TIDAL",
+      "version": "0.1.0",
+      "permissions": [
+        "tidal",
+        "playback-control"
+      ],
+      "description": "Inoffiziell: Eigene TIDAL-Alben, Künstler und Playlists hören, die Eltern in der Verwaltung als Kacheln freigegeben haben. Braucht ein eigenes TIDAL-Abo. Nicht von TIDAL freigegeben, Nutzung auf eigene Gefahr.",
+      "category": "other",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52122747692",
+      "asset": "mupi-tidal.mupiapp",
+      "sha256": "000e5098bc639b221df61901563cf8b4b0f4f835f0b0ccb7fd9e641235a93b0d",
+      "icon": "examples/mupi-tidal/cover.png",
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z",
+      "storeCategories": [
+        "streaming"
+      ],
+      "minNg": "1.2.0"
+    },
+    {
       "id": "community.usb-cd-player",
       "name": "MuPi CD-Player",
       "description": "USB-Audio-CDs lokal wiedergeben, Titel und Laufzeiten anzeigen und Laufwerk steuern. Ab NG Alpha 93 ist der separate, geschützte CD-Import in der Admin-Medienbibliothek verfügbar.",
@@ -478,6 +564,27 @@
         "music",
         "audiobooks"
       ]
+    },
+    {
+      "id": "community.wled",
+      "name": "MuPi Licht",
+      "version": "0.1.0",
+      "permissions": [
+        "wled"
+      ],
+      "description": "WLED-Lichter im Kinderzimmer ein- und ausschalten, Helligkeit, Farbe, Presets und Effekte wählen. Nur von Eltern freigegebene Geräte.",
+      "category": "tools",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52122747692",
+      "asset": "mupi-licht.mupiapp",
+      "sha256": "63e8c9ef526a3d6b1c06bc71d8f5b1c2fafe5064486e6073c7b7cd7d30521412",
+      "icon": "examples/mupi-wled/cover.png",
+      "publishedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-27T14:28:13Z",
+      "storeCategories": [
+        "smart-home"
+      ],
+      "minNg": "1.2.0"
     },
     {
       "id": "official.cover-memory",
