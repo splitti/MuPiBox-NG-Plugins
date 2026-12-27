@@ -2,16 +2,24 @@
   "apiVersion": "1",
   "id": "community.mupi-links",
   "name": "MuPi Links",
-  "description": "Vom Host freigegebene Favoritenliste für einen zukünftigen separaten, geschützten Browser.",
+  "description": "Von Eltern freigegebene Webseiten für Kinder. Jede Seite öffnet sich in einem abgeschotteten Browser ohne Zugriff auf Box und Heimnetz.",
   "author": "MuPiBox Community",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "runtime": "web",
   "entry": "index.html",
   "icon": "icon.svg",
   "cover": "cover.png",
   "permissions": [
-    "controller",
     "links"
+  ],
+  "requires": {
+    "ng": "1.2.0"
+  },
+  "integrations": [
+    {
+      "point": "links",
+      "use": "links"
+    }
   ],
   "category": "tools",
   "display": {

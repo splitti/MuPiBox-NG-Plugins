@@ -4,7 +4,7 @@
   "name": "MuPi Home Assistant",
   "description": "Kinderfreundliche Home-Assistant-Steuerung mit ausschließlich hostseitig freigegebenen Entitäten.",
   "author": "MuPiBox Community",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "runtime": "web",
   "entry": "index.html",
   "icon": "icon.svg",
@@ -12,6 +12,12 @@
   "permissions": [
     "controller",
     "homeassistant"
+  ],
+  "integrations": [
+    {
+      "point": "smart-home",
+      "use": "homeassistant"
+    }
   ],
   "category": "tools",
   "display": {

@@ -27,12 +27,12 @@ HOST_ALLOWED_EXTENSIONS = {
     ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico",
     ".woff", ".woff2", ".ttf", ".mp3", ".ogg", ".wav", ".txt",
 }
-ALLOWED_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets", "network", "links", "homeassistant", "weather", "timers", "device-status", "playback", "playback-control", "media-library", "media-library-control", "photo-import", "optical-media", "cover-art", "coloring-pages"}
+ALLOWED_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets", "network", "links", "homeassistant", "wled", "audiobookshelf", "tidal", "weather", "timers", "device-status", "playback", "playback-control", "media-library", "media-library-control", "photo-import", "optical-media", "cover-art", "coloring-pages"}
 ALLOWED_FIELDS = {
     "apiVersion", "id", "name", "version", "runtime", "entry", "icon", "cover",
-    "description", "author", "permissions", "networkHosts", "display",
+    "description", "author", "permissions", "networkHosts", "display", "statusBar",
     "category", "storeCategory", "galleryDirectories", "sharedDirectories", "adminSettings",
-    "admin", "permissionReasons",
+    "admin", "permissionReasons", "requires", "integrations",
 }
 APP_ID = re.compile(r"^[a-z][a-z0-9]*(?:[.-][a-z0-9]+)+$")
 SEMVER = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$")
@@ -180,6 +180,71 @@ def validate_admin_surface(surface: object, manifest: dict, files: set[str]) -> 
         raise PackageError("admin.directories must be a subset of sharedDirectories")
 
 
+# Functions of the box an app can be made for, and where parents find them.
+INTEGRATION_POINTS = {"audiobookshelf": "provider", "tidal": "provider", "homeassistant": "smart-home", "links": "links", "wled": "smart-home"}
+
+
+def validate_integrations(manifest: dict) -> None:
+    """Mirror the box's check of requires and integrations."""
+    if "requires" in manifest:
+        requires = manifest["requires"]
+        if (not isinstance(requires, dict) or requires.keys() != {"ng"} or not isinstance(requires["ng"], str)
+                or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", requires["ng"])):
+            raise PackageError("requires must name a MuPiBox NG release, e.g. {\"ng\": \"1.2.0\"}")
+    if "integrations" not in manifest:
+        return
+    entries = manifest["integrations"]
+    if not isinstance(entries, list) or not 1 <= len(entries) <= len(INTEGRATION_POINTS):
+        raise PackageError("integrations must be a non-empty list")
+    seen: set[str] = set()
+    for entry in entries:
+        if (not isinstance(entry, dict) or entry.keys() != {"point", "use"}
+                or not all(isinstance(value, str) for value in entry.values())
+                or INTEGRATION_POINTS.get(entry["use"]) != entry["point"]):
+            raise PackageError("unknown integration")
+        if entry["use"] in seen:
+            raise PackageError("integration is listed twice")
+        seen.add(entry["use"])
+        if entry["use"] not in manifest["permissions"]:
+            raise PackageError("an integration needs the permission of the same name")
+
+
+STATUS_BAR_SYMBOLS = {"animal", "bell", "book", "game", "heart", "info", "light", "moon", "music", "radio", "star"}
+
+
+def validate_status_bar(block: object, permissions: list[str]) -> None:
+    """Mirror the box's check, so that a broken block fails before upload."""
+    if not isinstance(block, dict) or block.keys() - {"icons", "tap", "longPress"}:
+        raise PackageError("statusBar must hold icons, tap and longPress only")
+    icons = block.get("icons")
+    if not isinstance(icons, list) or not 1 <= len(icons) <= 4:
+        raise PackageError("statusBar needs one to four icons")
+    seen: set[str] = set()
+    for icon in icons:
+        if not isinstance(icon, dict) or icon.keys() != {"id", "symbol", "label"}:
+            raise PackageError("a statusBar icon has id, symbol and label")
+        ident, label = icon["id"], icon["label"]
+        if not isinstance(ident, str) or not re.fullmatch(r"[a-z0-9-]{1,32}", ident) or ident in seen:
+            raise PackageError("statusBar icon id is invalid or used twice")
+        seen.add(ident)
+        if icon["symbol"] not in STATUS_BAR_SYMBOLS:
+            raise PackageError("statusBar symbol is unknown")
+        if not isinstance(label, str) or not 1 <= len(label) <= 30 or not label.isprintable():
+            raise PackageError("statusBar label is invalid")
+    for name in ("tap", "longPress"):
+        action = block.get(name)
+        if action is None:
+            continue
+        if not isinstance(action, dict) or action.get("type") not in ("open", "info", "homeassistant"):
+            raise PackageError("statusBar action type is unknown")
+        if action["type"] != "homeassistant":
+            if action.keys() != {"type"}:
+                raise PackageError("statusBar action takes no target")
+        elif "homeassistant" not in permissions or action.keys() != {"type", "target", "command"} or not all(
+                isinstance(action[k], str) and re.fullmatch(r"[A-Za-z0-9_.-]{1,80}", action[k]) for k in ("target", "command")):
+            raise PackageError("statusBar homeassistant action needs the permission, a target and a command")
+
+
 def validate_permission_reasons(reasons: object, permissions: list[str]) -> None:
     if not isinstance(reasons, dict):
         raise PackageError("permissionReasons must be a map")
@@ -252,6 +317,7 @@ def validate_manifest(data: object, files: set[str]) -> dict:
             raise PackageError("duplicate networkHosts")
     elif hosts is not None:
         raise PackageError("networkHosts requires network permission")
+    validate_integrations(data)
     category = data.get("category")
     if category is not None and category not in ("games", "creative", "learning", "tools", "other"):
         raise PackageError("invalid app category")
@@ -314,6 +380,8 @@ def validate_manifest(data: object, files: set[str]) -> dict:
     if "admin" in data:
         validate_admin_surface(data["admin"], data, files)
     if "permissionReasons" in data:
+        if "statusBar" in data:
+            validate_status_bar(data["statusBar"], data["permissions"])
         validate_permission_reasons(data["permissionReasons"], [*perms, *("admin." + c for c in data.get("admin", {}).get("capabilities", []))])
     return data
 

@@ -196,6 +196,18 @@ class PackageTests(unittest.TestCase):
                 with self.assertRaisesRegex(PackageError, "invalid app store category"):
                     validate_manifest(self.manifest, {"index.html"})
 
+    def test_integrations_and_required_release(self):
+        base = {"apiVersion": "1", "id": "community.lamp", "name": "Lamp", "version": "1.0.0",
+                "runtime": "web", "entry": "index.html", "permissions": ["wled"]}
+        light = {"point": "smart-home", "use": "wled"}
+        validate_manifest({**base, "requires": {"ng": "1.2.0"}, "integrations": [light]}, {"index.html"})
+        for bad in ({"requires": {"ng": "1.2"}}, {"requires": {"ng": "1.2.0-test.1"}}, {"requires": {}}, {"requires": "1.2.0"},
+                    {"integrations": []}, {"integrations": [light, light]}, {"integrations": ["wled"]},
+                    {"integrations": [{"point": "provider", "use": "wled"}]}, {"integrations": [{"point": "smart-home", "use": ["wled"]}]},
+                    {"integrations": [{"point": "provider", "use": "audiobookshelf"}]}, {"integrations": [{**light, "url": "http://x"}]}):
+            with self.assertRaises(PackageError, msg=str(bad)):
+                validate_manifest({**base, **bad}, {"index.html"})
+
     def test_optional_raster_cover_is_packaged_and_validated(self):
         self.manifest["cover"] = "assets/cover.png"
         (self.source / "assets").mkdir()

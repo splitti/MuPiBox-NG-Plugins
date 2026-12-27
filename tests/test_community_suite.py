@@ -16,7 +16,7 @@ APPS={
  "mupi-beatbox":("creative",{"storage","controller","audio"}),
  "mupi-soundquiz":("learning",{"storage","controller","audio"}),
  "mupi-rhythm":("games",{"storage","controller","audio"}),
- "mupi-links":("tools",{"controller","links"}),
+ "mupi-links":("tools",{"links"}),
  "mupi-homeassistant":("tools",{"controller","homeassistant"}),
  "mupi-muehle":("games",{"controller"}),
  "mupi-reversi":("games",{"controller"}),

@@ -1,0 +1,35 @@
+{
+  "apiVersion": "1",
+  "id": "community.audiobookshelf",
+  "name": "MuPi Hörbücher",
+  "description": "Hörbücher vom eigenen Audiobookshelf-Server hören und an der gemerkten Stelle weitermachen. Eltern richten Server und Bibliotheken in der Verwaltung ein.",
+  "author": "MuPiBox Community",
+  "version": "0.1.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "cover": "cover.png",
+  "permissions": [
+    "audiobookshelf",
+    "playback-control"
+  ],
+  "requires": {
+    "ng": "1.2.0"
+  },
+  "integrations": [
+    {
+      "point": "provider",
+      "use": "audiobookshelf"
+    }
+  ],
+  "category": "other",
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 800,
+    "minHeight": 480,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  }
+}

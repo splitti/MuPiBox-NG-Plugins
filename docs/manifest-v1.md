@@ -52,6 +52,8 @@ Example manifest:
 | `networkHosts` | Explicit hostname allowlist **required** when requesting `network` |
 | `category` | Preferred native menu location: `games`, `creative`, `learning`, `tools`, or `other` (defaults to `games`) |
 | `storeCategory` | Optional Admin catalog group on supporting NG hosts: `games`, `creative`, `learning`, `tools`, `other`, `music`, or `information` |
+| `requires` | Optional, e.g. `{"ng": "1.2.0"}`: the oldest MuPiBox NG release the app runs on |
+| `integrations` | Optional: the built-in functions of the box the app is made for, see [below](#integrations-and-the-required-release-ng-120-and-newer) |
 | `display` | Preferred orientation, minimum size and optional native MuPiBox chrome settings |
 | `galleryDirectories` | Optional, scoped album directory declarations; requires `photo-save` |
 | `sharedDirectories` | Optional explicit SMB directory allowlist; requires `shared-assets`; max 8 paths |
@@ -81,12 +83,46 @@ On hosts supporting `admin.library.read`, the `library.read` admin capability re
 
 **`photo-save` (host development):** Explicit, parent-approved permission to save PNG/JPEG image Blobs through `MuPiBoxSDK.photos`, not arbitrary file access. The API is available on the local touch runner only (no remote Admin preview). Max 8 MiB/file, 16 MP, 250 MiB and 1000 photos per application. The host owns all paths and IDs; photos survive plugin updates/uninstall. See `GETTING_STARTED.en.md`.
 
+## Integrations and the required release (NG 1.2.0 and newer)
+
+```json
+"requires": { "ng": "1.2.0" },
+"permissions": ["wled"],
+"integrations": [ { "point": "smart-home", "use": "wled" } ]
+```
+
+`requires.ng` is a release without a test suffix. NG 1.2.0 and newer refuse to install the
+app on an older release; releases before 1.2.0 ignore the field.
+
+`integrations` tells the box which of its built-in functions the app is made for:
+
+| `use` (same name as the permission) | `point` | Function of the box |
+| --- | --- | --- |
+| `audiobookshelf` | `provider` | Search, streaming and progress of an Audiobookshelf server |
+| `tidal` | `provider` | Unofficial TIDAL service, used at the family's own risk |
+| `homeassistant` | `smart-home` | Devices parents released from their Home Assistant |
+| `wled` | `smart-home` | WLED lights |
+| `links` | `links` | Links parents approved |
+
+- The field only describes. An app brings no provider code, no addresses and no credentials,
+  and it never sees them: it gets names and states through the SDK.
+- The permission decides. The function runs only while community apps are switched on and at
+  least one enabled app holds the permission. Without such an app the box makes no
+  connections for it, runs nothing in the background and does not offer it in the search.
+- A newly installed app with `integrations` starts disabled until parents have set the
+  function up. Updates keep the state the parents chose.
+- Settings and credentials belong to the box and stay when the app is removed.
+- An unknown combination is refused, so a package for a later release needs `requires.ng`.
+- Home Assistant controlling the box is a different, built-in function. It needs no app.
+
 ## Admin catalog grouping
 
 The optional `storeCategory` field uses the same keys as the Admin catalog filter on
 supporting NG versions. It expresses an app’s suggested store group independently of
 the installed touchscreen menu. For example, a countdown app can use
 `"category": "tools"` and `"storeCategory": "information"` (Daily life & information).
+For official catalog apps the groups are set in `catalog/app-dates.json`, which
+takes precedence; Admin shows the group next to the menu section of an installed app.
 The catalog can still use its own metadata and mappings. The published feed follows
 the [catalog compatibility rules](../catalog/README.md).
 
@@ -312,11 +348,12 @@ unterstützt, solange Apps die Funktion optional verwenden.
 
 ## Optional host integration capabilities (NG community-suite preview)
 
-`links` grants `sdk.links.list()` and requests to
-`sdk.links.open(url)`. Only administrator-approved URLs are ever listed.
-The open method currently fails closed (HTTP 501), since the external browser
-requires a separate fully intercepted Qt WebEngine profile. This permission
-does **not** grant `network` access to the plugin iframe.
+`links` grants `sdk.links.list()`, which returns the pages parents approved for
+the child in use. No app can open a page: `sdk.links.open(url)` always fails
+(HTTP 501). From NG 1.2.0 the touch interface draws the list for
+`community.mupi-links` itself and opens a page in an isolated browser, whose
+only way out is a filter for the approved hosts. This permission does **not**
+grant `network` access to the plugin iframe.
 
 `homeassistant` grants `sdk.homeassistant.list()` and
 `sdk.homeassistant.command(entityId, action)`. The NG host uses its own

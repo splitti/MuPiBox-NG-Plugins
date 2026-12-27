@@ -1,0 +1,35 @@
+{
+  "apiVersion": "1",
+  "id": "community.tidal",
+  "name": "MuPi TIDAL",
+  "description": "Inoffiziell: Eigene TIDAL-Alben, Künstler und Playlists hören, die Eltern in der Verwaltung als Kacheln freigegeben haben. Braucht ein eigenes TIDAL-Abo. Nicht von TIDAL freigegeben, Nutzung auf eigene Gefahr.",
+  "author": "MuPiBox Community",
+  "version": "0.1.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "cover": "cover.png",
+  "permissions": [
+    "tidal",
+    "playback-control"
+  ],
+  "requires": {
+    "ng": "1.2.0"
+  },
+  "integrations": [
+    {
+      "point": "provider",
+      "use": "tidal"
+    }
+  ],
+  "category": "other",
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 800,
+    "minHeight": 480,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  }
+}

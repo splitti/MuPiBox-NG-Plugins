@@ -1,0 +1,20 @@
+{
+  "apiVersion": "1",
+  "id": "community.statusbar-demo",
+  "name": "Status bar demo",
+  "description": "Shows how an app offers one symbol in the status bar.",
+  "author": "MuPiBox NG",
+  "version": "1.0.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "tools",
+  "permissions": [],
+  "statusBar": {
+    "icons": [
+      {"id": "off", "symbol": "light", "label": "Demo"},
+      {"id": "on", "symbol": "star", "label": "Demo on"}
+    ],
+    "tap": {"type": "open"},
+    "longPress": {"type": "info"}
+  }
+}

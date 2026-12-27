@@ -55,6 +55,15 @@ sonst ablehnen. Ist `app-dates.json` nicht erreichbar, bleibt der
 Katalog installierbar; Datumssortierung fällt auf die alphabetische
 Reihenfolge zurück.
 
+## Store-Kategorien (ab NG 1.2.0)
+
+Zusätzlich kann jede App in `app-dates.json` das Feld `storeCategories` tragen:
+eine Hauptkategorie und bis zu zwei weitere. Erlaubt sind `learning`, `games`,
+`streaming`, `audiobooks`, `music`, `creative`, `information`, `entertainment`,
+`tools` und `other`. Ältere Versionen ignorieren das Feld. In `apps.json` oder
+im Manifest gehört es nicht: Dort lehnen ältere Versionen unbekannte Werte ab.
+Die Datei darf höchstens 64 KiB groß sein, NG bis 1.1.3 liest höchstens 32 KiB.
+
 ## Camera-capable catalog apps
 
 A catalog entry with the `camera` permission must explain why it needs an attached USB/V4L2 camera. Admin approval at installation does **not** turn the camera on: the trusted local touchscreen asks for explicit session consent each time. A red Stop indicator is always visible. Camera apps are local-only; media is not uploaded or persisted by the host. For the experimental `official.webcam-preview` app, device capture has not been validated with physical hardware on Box 85.
@@ -69,6 +78,16 @@ whole catalog. Both files reference the same verified GitHub Release assets.
 ## Capability-specific catalog
 
 From NG Alpha 93, `capability-apps.json` is an optional feed for explicitly supported permissions. Older clients never read it. Keep entries requiring new rights out of `apps.json`; the host validates known IDs, exact permissions, versions and artifact hashes.
+
+## Apps that need NG 1.2.0
+
+`integration-apps.json` takes the apps for WLED, Audiobookshelf and Home Assistant. No release reads it directly: its entries reach boxes through `store-v2.json` only. It stays empty until those apps are published.
+
+## Catalog for NG 1.2.0 and later
+
+`store-v2.json` holds the newest entry of every app, with dates and store groups. NG 1.2.0 and later read it first and fall back to the files above. Older releases never read it, and those files stay the source: do not edit `store-v2.json` by hand, run `python3 tools/publish_catalog.py --store-feed`. The publication tool updates it as well.
+
+The host checks every entry on its own: an invalid one is skipped, unknown fields are ignored. `minNg` names the oldest release an app runs on; older boxes show the app as not compatible and refuse to install it. Set it in `MIN_NG` in the tool, with the same value as `requires.ng` in the manifest; the tool refuses to publish when they differ.
 
 ## Alpha release policy
 

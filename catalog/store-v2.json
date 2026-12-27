@@ -1,0 +1,561 @@
+{
+  "schema": 2,
+  "apps": [
+    {
+      "id": "community.buecherkiste",
+      "name": "Bücherkiste",
+      "version": "1.2.0-beta.16",
+      "permissions": [
+        "shared-assets",
+        "audio",
+        "storage",
+        "media-library",
+        "media-library-control",
+        "playback-control"
+      ],
+      "description": "Bilderbücher mit automatischem Vorlesen und eigenen SMB-Büchern",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.48910945484",
+      "asset": "buecherkiste.mupiapp",
+      "sha256": "1000bcbd3e8905413271351665bfb29a882bbe599b2119eee91869d17095c7b0",
+      "icon": "examples/Buecherkiste/cover-axolotl-v028.jpg",
+      "publishedAt": "2026-11-08T21:33:28Z",
+      "updatedAt": "2026-12-12T01:10:53Z",
+      "storeCategories": [
+        "audiobooks",
+        "learning"
+      ]
+    },
+    {
+      "id": "community.countdown",
+      "name": "Wie lange noch?",
+      "version": "1.2.0-beta.6",
+      "permissions": [
+        "storage",
+        "shared-assets",
+        "audio",
+        "media-library-control",
+        "playback-control",
+        "playback"
+      ],
+      "description": "Kinder-Countdowns für Geburtstag, Weihnachten und Urlaub – eingerichtet von Eltern.",
+      "category": "tools",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.48910945484",
+      "asset": "wie-lange-noch.mupiapp",
+      "sha256": "af64e578bb307081ed3881096691726b0524083d2fde4dff8e35c5e3fccb6c05",
+      "icon": "examples/countdown/assets/cover.jpg",
+      "publishedAt": "2026-12-01T23:27:01Z",
+      "updatedAt": "2026-12-12T01:10:53Z",
+      "storeCategories": [
+        "information"
+      ]
+    },
+    {
+      "id": "community.five-buttons",
+      "name": "Phoniebox-Emulator",
+      "version": "0.2.0-beta.4",
+      "permissions": [
+        "storage",
+        "playback-control",
+        "media-library-control"
+      ],
+      "description": "Die klassische Frontplatte mit fünf bunten Tasten als Touch-Fernbedienung für den MuPiBox-Player.",
+      "category": "tools",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.48339834716",
+      "asset": "phoniebox-emulator.mupiapp",
+      "sha256": "e11a24bb474a0770cdf7b0f04eaf9d60b139ffbcc0cda09c52e58a8ca933e51f",
+      "icon": "examples/five-buttons/assets/cover.png",
+      "publishedAt": "2026-12-08T21:17:08Z",
+      "updatedAt": "2026-12-09T15:43:46Z",
+      "storeCategories": [
+        "tools"
+      ]
+    },
+    {
+      "id": "community.fotospass",
+      "name": "FotoSpaß",
+      "version": "1.3.1-beta.3",
+      "permissions": [
+        "camera",
+        "photo-save",
+        "shared-assets",
+        "photo-import",
+        "storage"
+      ],
+      "description": "Helligkeitstest: Einzelaufnahme in Fotoauflösung mit Gamma-Regler in der Bildbearbeitung.",
+      "category": "creative",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "fotospass.mupiapp",
+      "sha256": "7999375e97bb4593444fe21f251a71069c9090062eca280bb3cede299abc486c",
+      "icon": "examples/fotospass/cover.jpg",
+      "publishedAt": "2026-11-06T21:32:35Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "community.funny-mupi",
+      "name": "Funny MuPi",
+      "version": "0.1.5",
+      "permissions": [
+        "audio",
+        "controller"
+      ],
+      "description": "Kinderwitze mit neuem freigestelltem MuPi und direkt folgendem Lachen nach der Sprachausgabe.",
+      "category": "other",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "funny-mupi.mupiapp",
+      "sha256": "778fc4d25819c630ebb49b3139d61e9cd9f4818114722224c24cb3800a79d176",
+      "icon": "examples/funny-mupi/assets/cover.png",
+      "publishedAt": "2026-11-18T07:32:00Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "entertainment"
+      ]
+    },
+    {
+      "id": "community.mupi-beatbox",
+      "name": "MuPis BeatBox",
+      "version": "0.1.3",
+      "permissions": [
+        "storage",
+        "controller",
+        "audio"
+      ],
+      "description": "16-Step-Loopbox mit vier Spuren, Instrumenten und speicherbaren Patterns (Audio-Preview: bis vier Stimmen pro Schritt).",
+      "category": "creative",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-beatbox.mupiapp",
+      "sha256": "85ac07be4e9fcd54cf07e20fb22dcf27a6123db95083d3fad22f807c20b2c8c7",
+      "icon": "examples/mupi-beatbox/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "music",
+        "creative"
+      ]
+    },
+    {
+      "id": "community.mupi-chess",
+      "name": "MuPi Schach",
+      "version": "0.1.6",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Offline-Schach zu zweit oder gegen MuPi – mit Gold/Türkis-Neon-Design, neuer MuPi-Königsfigur, vier KI-Stärken und Zugzeitoptionen.",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-chess.mupiapp",
+      "sha256": "a0465a246ddb84f137025970837eb115503b320dea5cb150a4fff805ba1196e5",
+      "icon": "examples/chess/web/cover-clean-v2.jpg",
+      "publishedAt": "2026-11-08T22:05:31Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "learning"
+      ]
+    },
+    {
+      "id": "community.mupi-dame",
+      "name": "MuPi Dame-Duell",
+      "version": "0.1.3",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Dame 8x8: zu zweit lokal oder gegen KI in drei Stufen",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-dame.mupiapp",
+      "sha256": "9f5f8aabe304b1855f81caafef551a666d1514e1528c6770c042a7cf150ace93",
+      "icon": "examples/mupi-dame/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-four-in-a-row",
+      "name": "MuPi 4er-Reihe",
+      "version": "0.1.6",
+      "permissions": [
+        "storage",
+        "controller"
+      ],
+      "description": "Eigenständiges Vierer-Reihe-Spiel mit 2-Spieler-Modus oder MuPi-KI in drei Stufen. Sieben Sprachen.",
+      "category": "games",
+      "author": "MuPiBox-NG Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "four-in-a-row.mupiapp",
+      "sha256": "dc8e7b00f53d4107c70f35fc54692d0e9cb168e2eebdbde62e8b677ea38855d3",
+      "icon": "examples/four-in-a-row/assets/cover-clean-v2.jpg",
+      "publishedAt": "2026-11-04T04:47:19Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-hnefatafl",
+      "name": "MuPi Hnefatafl",
+      "version": "0.1.2",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Wikinger-Brettspiel auf 11×11 Feldern: König zur Ecke führen oder einkesseln. Zwei Menschen lokal oder gegen MuPi in drei KI-Stufen. Fetlar-inspirierte Grundregeln.",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-hnefatafl.mupiapp",
+      "sha256": "2e38fda480e4ba628d9d463c9fce03fecf6230b56b7be8c0e604f07b99b58d98",
+      "icon": "examples/mupi-hnefatafl/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T06:37:19Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-klavier",
+      "name": "MuPi Klavier",
+      "version": "0.1.4",
+      "permissions": [
+        "audio",
+        "storage",
+        "controller"
+      ],
+      "description": "Freies Klavierspielen und Lieder lernen mit fallenden Noten oder Notenblatt.",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.50899658849",
+      "asset": "mupi-klavier.mupiapp",
+      "sha256": "10802a47dd9317ce796a5f18f44fe189ad4d2d6ab2f1aba0bbc1cd403aba0eb6",
+      "icon": "examples/mupi-klavier/assets/cover.jpg",
+      "publishedAt": "2026-11-17T15:39:17Z",
+      "updatedAt": "2026-12-21T21:10:12Z",
+      "storeCategories": [
+        "music",
+        "learning"
+      ]
+    },
+    {
+      "id": "community.mupi-kruemelwurm",
+      "name": "MuPi Krümelwurm",
+      "version": "0.3.1",
+      "permissions": [
+        "storage",
+        "controller"
+      ],
+      "description": "Unterwasser-Neon-Arcade mit leuchtenden Krümeln, animiertem Smiley-Wurm, separater Punkte- und Rekordleiste, vier Geschwindigkeiten und Touch-/Controllersteuerung.",
+      "category": "games",
+      "author": "MuPiBox-NG Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "crumbworm.mupiapp",
+      "sha256": "1f8680871ea1ce5002894d6982616dab5568965a0a3693d71f45b390909bf6ca",
+      "icon": "examples/crumbworm/web/cover.jpg",
+      "publishedAt": "2026-11-04T04:47:19Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-muehle",
+      "name": "MuPi Mühlenmeister",
+      "version": "0.1.3",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Neunermühle: zu zweit lokal oder gegen KI in drei Stufen",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-muehle.mupiapp",
+      "sha256": "c19db2401cc128a43e413f2d3b0a16a5bd39944de63c88a8bc1ee962c12d4683",
+      "icon": "examples/mupi-muehle/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-reversi",
+      "name": "MuPi Reversi Arena",
+      "version": "0.1.3",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Reversi 8x8: zu zweit lokal oder gegen KI in drei Stufen",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-reversi.mupiapp",
+      "sha256": "a7710e534cd07bc6d1ae7952403766b1524d85cfab7139340dcc07ff35cab46f",
+      "icon": "examples/mupi-reversi/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-rhythm",
+      "name": "MuPis Rhythm Game",
+      "version": "0.2.2",
+      "permissions": [
+        "storage",
+        "controller",
+        "audio"
+      ],
+      "description": "Rhythmusspiel mit vier Touch-Spuren, Controller, eigenen Synthesizer-Melodien und Punktewertung.",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-rhythm.mupiapp",
+      "sha256": "6c051a3230d7f89f7326a2a8694e078e7a296d6ae3cbf01ca96aaf944de9d05f",
+      "icon": "examples/mupi-rhythm/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "music"
+      ]
+    },
+    {
+      "id": "community.mupi-run-native",
+      "name": "MuPi Run",
+      "version": "1.0.2",
+      "permissions": [
+        "storage",
+        "controller",
+        "audio"
+      ],
+      "description": "Sammle goldene Noten im Wald und Flussbett, spring über Stämme und grätsche unter Brücken hindurch.",
+      "category": "games",
+      "author": "MuPiBox-NG Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-run-native.mupiapp",
+      "sha256": "bbb06fd71ab245ad7885dda56039f3f30b105cffc1c5f8662f5a04b78fc15757",
+      "publishedAt": "2026-11-21T06:41:27Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-soundquiz",
+      "name": "MuPi Soundquiz",
+      "version": "0.1.3",
+      "permissions": [
+        "storage",
+        "controller",
+        "audio"
+      ],
+      "description": "Instrumente nach Gehör erkennen, mit lokalen Klängen und Highscore.",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-soundquiz.mupiapp",
+      "sha256": "294c4b8f7cbbde583d73a5b609deb0f17ec22caa7aa33f06948ee657c3e3b511",
+      "icon": "examples/mupi-soundquiz/cover-illustrated-v2.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "learning",
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-wasserschlacht",
+      "name": "MuPi Water Battle",
+      "version": "0.2.6",
+      "permissions": [
+        "controller",
+        "audio",
+        "storage"
+      ],
+      "description": "MuPi Water Battle: größere Aufbaukarte, Bootsvorschau mit Rückgängig-Funktion und überarbeitete Offline-Hintergrundmusik.",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-wasserschlacht.mupiapp",
+      "sha256": "3074ef5c427ce53d2b54bf10b0c323e32c0de2411cca21233bb7af2c39d89667",
+      "icon": "examples/mupi-wasserschlacht/cover.jpg",
+      "publishedAt": "2026-11-18T07:27:32Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.mupi-weather",
+      "name": "MuPi Wetter",
+      "version": "0.1.3",
+      "permissions": [
+        "weather",
+        "storage",
+        "audio"
+      ],
+      "description": "Mit MuPi das Wetter für heute, morgen und übermorgen entdecken – mit Kleidungstipps, großen Bildern und Vorlesen.",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.49672730104",
+      "asset": "mupi-weather.mupiapp",
+      "sha256": "37becae411db3a73d83f7b9b89e5affe46a214bc8f8954bfdb5f2afbca7c6638",
+      "icon": "examples/mupi-weather/assets/cover.jpg",
+      "publishedAt": "2026-12-15T19:22:03Z",
+      "updatedAt": "2026-12-15T23:21:14Z",
+      "storeCategories": [
+        "information"
+      ]
+    },
+    {
+      "id": "community.mupi-wuerfelrennen",
+      "name": "MuPis Würfelrennen",
+      "version": "0.2.11",
+      "permissions": [
+        "controller"
+      ],
+      "description": "Eigenständiges Ludo-Würfelspiel für zwei bis vier Menschen oder KI-Spieler",
+      "category": "games",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-wuerfelrennen.mupiapp",
+      "sha256": "e698a8b8a43f460c806733f62500b887967b4161179e7a9f371122e9fca0847d",
+      "icon": "examples/mupi-wuerfelrennen/cover-race-v4.jpg",
+      "publishedAt": "2026-11-14T01:33:14Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.tictactoe",
+      "name": "MuPi Kreuz & Kreis",
+      "version": "0.2.8",
+      "permissions": [
+        "storage",
+        "controller"
+      ],
+      "description": "Kreuz & Kreis im Cyan-Gold-Neonstil mit animierten Spielsteinen, 2-Spieler-Modus und drei KI-Stärken.",
+      "category": "games",
+      "author": "MuPiBox-NG Community",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "mupi-kreuz-kreis.mupiapp",
+      "sha256": "733ecb61f8ba85dbe5f1b42806576d2cf3ed1f56f0e7eb92c0c6f5ee0bd80aef",
+      "icon": "examples/tic-tac-toe/assets/cover-clean-v2.jpg",
+      "publishedAt": "2026-11-03T17:04:10Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "community.usb-cd-player",
+      "name": "MuPi CD-Player",
+      "description": "USB-Audio-CDs lokal wiedergeben, Titel und Laufzeiten anzeigen und Laufwerk steuern. Ab NG Alpha 93 ist der separate, geschützte CD-Import in der Admin-Medienbibliothek verfügbar.",
+      "category": "tools",
+      "author": "MuPiBox Community",
+      "version": "0.2.0",
+      "releaseTag": "v0.1.0-preview.67",
+      "asset": "usb-cd-player.mupiapp",
+      "sha256": "8c9b4d9d4b5b5361d02c97cf2e60b7d34e1d69b37d79b0a24c65637ea91e80fd",
+      "permissions": [
+        "optical-media"
+      ],
+      "icon": "examples/usb-cd-player/cover.png",
+      "storeCategories": [
+        "music",
+        "audiobooks"
+      ]
+    },
+    {
+      "id": "official.cover-memory",
+      "name": "Cover-Memory",
+      "description": "Finde Bildpaare aus eigenen lokalen Covern oder spiele klassisches Memory mit Formen, Tieren und Zahlen.",
+      "category": "games",
+      "author": "MuPiBox Team",
+      "version": "0.1.0",
+      "permissions": [
+        "cover-art"
+      ],
+      "releaseTag": "v0.1.0-preview.68",
+      "asset": "cover-memory.mupiapp",
+      "sha256": "eee5e2bca729f8f6974f7bd88c2d366ed3dbe127a19d98f12211024dc2cd3650",
+      "icon": "examples/cover-memory/cover.png",
+      "storeCategories": [
+        "games"
+      ]
+    },
+    {
+      "id": "official.klang-memory",
+      "name": "Klang-Memory",
+      "version": "0.1.4",
+      "permissions": [
+        "storage",
+        "controller",
+        "audio"
+      ],
+      "description": "Klang-Memory mit Soundkarten, Audioausgabe und neuem MuPi-Axolotl-Cover.",
+      "category": "games",
+      "author": "MuPiBox Team",
+      "releaseTag": "v0.1.0-preview.71",
+      "asset": "klang-memory.mupiapp",
+      "sha256": "bb497184fd09ff7617876a6265d26063bc214578570699f39221950235dd260d",
+      "icon": "examples/klang-memory/cover.jpg",
+      "publishedAt": "2026-11-03T17:04:10Z",
+      "updatedAt": "2026-12-08T21:17:08Z",
+      "storeCategories": [
+        "games",
+        "learning"
+      ]
+    },
+    {
+      "id": "official.mupi-malbuch",
+      "name": "MuPi Malbuch",
+      "description": "Freies Malen und Ausmalbilder, mit Stiften, Radierer und eigenen lokalen Vorlagen.",
+      "category": "creative",
+      "author": "MuPiBox Team",
+      "version": "0.1.0",
+      "permissions": [
+        "coloring-pages"
+      ],
+      "releaseTag": "v0.1.0-preview.68",
+      "asset": "mupi-malbuch.mupiapp",
+      "sha256": "48878242c71e177c95b7b16bdb1fad78fbe62910a9ac2fd10b3cecc4b55171bc",
+      "icon": "examples/mupi-malbuch/cover.png",
+      "storeCategories": [
+        "creative"
+      ]
+    },
+    {
+      "id": "official.webcam-preview",
+      "name": "Webcam-Vorschau",
+      "description": "Local 320x240 USB webcam preview, explicit on-device camera approval and visible stop indicator. A physical webcam is required; not hardware-validated yet.",
+      "category": "creative",
+      "author": "MuPiBox Team",
+      "version": "0.1.0",
+      "releaseTag": "v0.1.0-preview.5",
+      "asset": "webcam-preview.mupiapp",
+      "sha256": "5ba53196b74d6dfea0843a92c554075dc82210f6480ab66db936eb7ad0ba3159",
+      "permissions": [
+        "camera"
+      ],
+      "publishedAt": "2026-11-03T21:46:38Z",
+      "updatedAt": "2026-11-03T21:46:38Z",
+      "storeCategories": [
+        "creative"
+      ]
+    }
+  ]
+}

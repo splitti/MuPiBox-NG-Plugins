@@ -34,8 +34,10 @@ class PublicationTests(unittest.TestCase):
 
     def test_all_feeds_valid_and_classified(self):
         feeds = self.feeds()
-        for data in feeds.values():
-            validate(data)
+        for name,data in feeds.items():
+            # Empty until the first of these apps is published.
+            if name != "integration-apps" or data["apps"]:
+                validate(data)
         for slug,asset,builder,dest,manifest,old in pub.plan(feeds):
             self.assertIn(slug,pub.BUILDS)
             self.assertNotIn(slug,pub.EXCLUDED)
@@ -84,6 +86,45 @@ class PublicationTests(unittest.TestCase):
         candidate=next(e for e in feeds["capability-apps"]["apps"] if e["id"]==id)
         candidate["version"]="99.0.0"
         self.assertNotIn(id,[c[4]["id"] for c in pub.plan(feeds)])
+
+    def test_store_feed_is_current_and_complete(self):
+        feeds = self.feeds()
+        dates = pub.load(ROOT/"catalog/app-dates.json")
+        expected = pub.store_feed(feeds,dates)
+        self.assertEqual(pub.load(ROOT/"catalog/store-v2.json"),expected,
+                         "run tools/publish_catalog.py --store-feed")
+        entries = {e["id"]:e for e in expected["apps"]}
+        self.assertEqual(set(entries),{e["id"] for d in feeds.values() for e in d["apps"]})
+        # The version older boxes drop because of its permissions.
+        self.assertIn("playback",entries["community.countdown"]["permissions"])
+        self.assertEqual(entries["community.buecherkiste"]["storeCategories"][0],"audiobooks")
+
+    def test_store_feed_names_the_oldest_release(self):
+        entry = {"id":"community.wled","version":"0.1.0"}
+        feed = pub.store_feed({"capability-apps":{"apps":[entry]}},{"apps":{}})
+        self.assertEqual(feed["apps"][0]["minNg"],"1.2.0")
+        self.assertEqual(feed["apps"][0]["storeCategories"],["smart-home"])
+
+    def test_integration_apps_stay_out_of_the_older_catalogs(self):
+        integrations = {"community.wled","community.audiobookshelf","community.mupi-homeassistant","community.mupi-links","community.tidal"}
+        feeds = self.feeds()
+        for feed in ("apps","first-party-apps","capability-apps"):
+            self.assertFalse(integrations & {e["id"] for e in feeds[feed]["apps"]},feed)
+        feeds["integration-apps"]["apps"] = []
+        planned = {c[4]["id"]:c[3] for c in pub.plan(feeds) if c[4]["id"] in integrations}
+        self.assertEqual(planned,dict.fromkeys(integrations,"integration-apps"))
+        for app in integrations:
+            with patch.dict(pub.PUBLICATION_CAPABILITIES,{app:{"storage"}}):
+                with self.assertRaisesRegex(ValueError,"Unreviewed capability set"):
+                    pub.plan(feeds)
+        entry = {"id":"community.mupi-homeassistant","version":"0.1.2"}
+        feed = pub.store_feed({"integration-apps":{"apps":[entry]}},{"apps":{}})
+        self.assertEqual(feed["apps"][0]["storeCategories"],["smart-home"])
+
+    def test_required_release_matches_the_manifest(self):
+        for slug in set(pub.BUILDS):
+            manifest = pub.load(ROOT/"examples"/slug/"manifest.json")
+            self.assertEqual(manifest.get("requires",{}).get("ng"),pub.MIN_NG.get(manifest["id"]),slug)
 
 if __name__=="__main__":
     unittest.main()

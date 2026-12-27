@@ -3,6 +3,7 @@
   "sdkRevision": "1.2",
   "methods": [
     "app.exit",
+    "app.status",
     "audio.chord",
     "audio.clip",
     "audio.music.hold",
@@ -22,6 +23,9 @@
     "audio.sample.prepare",
     "audio.sample.stop",
     "audio.sample.volume",
+    "audiobookshelf.books",
+    "audiobookshelf.cover",
+    "audiobookshelf.play",
     "camera.capture",
     "camera.list",
     "camera.modes",
@@ -71,8 +75,14 @@
     "playback.volume",
     "shared.list",
     "shared.read",
+    "statusbar.clear",
+    "statusbar.set",
     "storage.get",
     "storage.set",
+    "tidal.browse",
+    "tidal.cover",
+    "tidal.play",
+    "tidal.tiles",
     "timer.cancel",
     "timer.list",
     "timer.set",
@@ -81,6 +91,8 @@
     "tts.status",
     "tts.stop",
     "tts.wait",
-    "weather.forecast"
+    "weather.forecast",
+    "wled.command",
+    "wled.list"
   ]
 }

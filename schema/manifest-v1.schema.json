@@ -72,6 +72,9 @@
           "network",
           "links",
           "homeassistant",
+          "wled",
+          "audiobookshelf",
+          "tidal",
           "weather",
           "timers",
           "device-status",
@@ -85,7 +88,7 @@
           "photo-import"
         ]
       },
-      "maxItems": 20
+      "maxItems": 23
     },
     "networkHosts": {
       "type": "array",
@@ -463,6 +466,146 @@
           "items": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+){0,5}$"
+          }
+        }
+      }
+    },
+    "requires": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ng"
+      ],
+      "properties": {
+        "ng": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        }
+      }
+    },
+    "integrations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          {
+            "point": "provider",
+            "use": "audiobookshelf"
+          },
+          {
+            "point": "provider",
+            "use": "tidal"
+          },
+          {
+            "point": "smart-home",
+            "use": "homeassistant"
+          },
+          {
+            "point": "links",
+            "use": "links"
+          },
+          {
+            "point": "smart-home",
+            "use": "wled"
+          }
+        ]
+      }
+    },
+    "statusBar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "icons"
+      ],
+      "properties": {
+        "icons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "symbol",
+              "label"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9-]{1,32}$"
+              },
+              "symbol": {
+                "enum": [
+                  "animal",
+                  "bell",
+                  "book",
+                  "game",
+                  "heart",
+                  "info",
+                  "light",
+                  "moon",
+                  "music",
+                  "radio",
+                  "star"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 30
+              }
+            }
+          }
+        },
+        "tap": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "open",
+                "info",
+                "homeassistant"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+            },
+            "command": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+            }
+          }
+        },
+        "longPress": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "open",
+                "info",
+                "homeassistant"
+              ]
+            },
+            "target": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+            },
+            "command": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]{1,80}$"
+            }
           }
         }
       }

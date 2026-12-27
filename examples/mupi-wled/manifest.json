@@ -1,0 +1,46 @@
+{
+  "apiVersion": "1",
+  "id": "community.wled",
+  "name": "MuPi Licht",
+  "description": "WLED-Lichter im Kinderzimmer ein- und ausschalten, Helligkeit, Farbe, Presets und Effekte wählen. Nur von Eltern freigegebene Geräte.",
+  "author": "MuPiBox Community",
+  "version": "0.1.0",
+  "runtime": "web",
+  "entry": "index.html",
+  "icon": "icon.svg",
+  "cover": "cover.png",
+  "permissions": [
+    "wled"
+  ],
+  "requires": {
+    "ng": "1.2.0"
+  },
+  "integrations": [
+    {
+      "point": "smart-home",
+      "use": "wled"
+    }
+  ],
+  "category": "tools",
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 800,
+    "minHeight": 480,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "statusBar": {
+    "icons": [
+      {
+        "id": "light",
+        "symbol": "light",
+        "label": "Licht"
+      }
+    ],
+    "tap": {
+      "type": "open"
+    }
+  }
+}

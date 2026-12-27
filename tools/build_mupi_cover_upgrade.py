@@ -16,6 +16,9 @@ SCENES={
  "mupi-dame":("Dame-Duell",(67,80,131),(134,57,73)),
  "mupi-links":("Links",(25,93,150),(84,55,120)),
  "mupi-homeassistant":("Home Assistant",(31,119,112),(101,71,105)),
+ "mupi-tidal":("TIDAL",(18,62,92),(20,34,66)),
+ "mupi-wled":("Licht",(52,48,110),(120,58,92)),
+ "mupi-hoerbuecher":("Hörbücher",(40,92,96),(102,62,52)),
  "mupi-rhythm":("RHYTHM",(17,49,110),(96,20,89)),
  "mupi-wuerfelrennen":("Würfelrennen",(15,119,130),(24,65,106)),
  "mupi-hnefatafl":("Hnefatafl",(62,113,146),(158,77,62)),
@@ -144,6 +147,32 @@ def scene_home(d):
  d.ellipse((250,204,276,228),fill="#ffe89a",outline="#b38c52",width=2)
  d.ellipse((327,203,354,230),fill="#70e7c4",outline="#167e68",width=3)
  d.line((256,294,351,294),fill="#fdf4c6",width=4)
+def scene_waves(d):
+ # A playing track above the sea; no logo or artwork of the service.
+ rounded(d,(187,109,408,311),14,"#123a52","#9fe6e0",4)
+ d.ellipse((238,174,268,199),fill="#ffd96d");d.ellipse((315,164,345,189),fill="#ffd96d")
+ d.line((265,186,265,132),fill="#ffd96d",width=6);d.line((342,176,342,122),fill="#ffd96d",width=6)
+ d.line((263,134,344,124),fill="#ffd96d",width=11)
+ for j,color in enumerate(["#5ee0d8","#3fb3c4","#2c86a8"]):
+  y=228+j*25
+  d.line([(x,y+8*sin((x+j*17)/13)) for x in range(200,396,3)],fill=color,width=9,joint="curve")
+def scene_light(d):
+ rounded(d,(187,109,408,311),14,"#241f4a","#ffe08a",4)
+ for i in range(12):
+  a=2*pi*i/12
+  d.line((298+60*cos(a),186+60*sin(a),298+76*cos(a),186+76*sin(a)),fill="#ffe08a",width=5)
+ d.ellipse((252,140,344,232),fill="#ffd54a",outline="#fff4c4",width=4)
+ rounded(d,(278,226,318,242),4,"#c9cedb");rounded(d,(284,244,312,254),4,"#9aa2b5")
+ for i,color in enumerate(["#f64d89","#f9a24a","#f9e162","#56d2ae","#5aa8ff","#b07bff"]):
+  rounded(d,(202+i*33,274,228+i*33,296),7,color,"#ffffff",2)
+def scene_books(d):
+ rounded(d,(187,109,408,311),14,"#1f4a4d","#f3d9a4",4)
+ for x,top,color in [(208,196,"#ec6985"),(240,182,"#fbc96b"),(272,204,"#56d2ae"),(304,188,"#879dff"),(336,200,"#f6ab6f"),(368,184,"#d0aaf6")]:
+  rounded(d,(x,top,x+27,292),4,color,"#fff6df",2)
+  d.line((x+6,top+16,x+21,top+16),fill="#fff6df",width=3)
+ d.line((200,295,396,295),fill="#f3d9a4",width=6)
+ d.arc((262,118,334,196),180,360,fill="#ffe89a",width=8)
+ rounded(d,(254,150,272,178),7,"#ffe89a");rounded(d,(324,150,342,178),7,"#ffe89a")
 
 def mascot(im):
  art=Image.open(SRC).convert("RGBA")
@@ -173,9 +202,14 @@ def build(slug,title_,top,low):
  elif slug=="mupi-dame":scene_checkers(d,"dame")
  elif slug=="mupi-links":scene_links(d)
  elif slug=="mupi-homeassistant":scene_home(d)
+ elif slug=="mupi-tidal":scene_waves(d)
+ elif slug=="mupi-wled":scene_light(d)
+ elif slug=="mupi-hoerbuecher":scene_books(d)
  mascot(im);d=ImageDraw.Draw(im)
  title(d,title_)
  im.save(ROOT/"examples"/slug/"cover.png",optimize=True)
  print(slug,im.size)
 if __name__=="__main__":
- for slug,(title_,a,b) in SCENES.items():build(slug,title_,a,b)
+ import sys
+ for slug,(title_,a,b) in SCENES.items():
+  if not sys.argv[1:] or slug in sys.argv[1:]:build(slug,title_,a,b)

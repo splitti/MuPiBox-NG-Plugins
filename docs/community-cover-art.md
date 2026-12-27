@@ -31,3 +31,9 @@ New cover filenames prevent stale cached white stripes.
 Preview 27 repairs only the Würfelrennen die: five pips on top, one on
 the left/front face and three diagonal pips on the right. Mascot, title
 and woodland-race composition remain unchanged.
+
+## Drawn covers for NG 1.2.0
+
+MuPi TIDAL, MuPi Licht and MuPi Hörbücher use `tools/build_mupi_cover_upgrade.py`
+with the project's own mascot and simple drawn scenes. They contain no logo or
+artwork of TIDAL, WLED or Audiobookshelf.
