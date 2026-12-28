@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MuPi Fußball</title><link rel="stylesheet" href="style.css"></head>
+<body><main id="app">
+<header>
+ <button id="back" type="button" aria-label="Zurück">‹</button>
+ <h1 id="title">MuPi Fußball</h1>
+ <nav><button id="showDay" type="button" aria-pressed="true">Spieltag</button><button id="showTable" type="button" aria-pressed="false">Tabelle</button></nav>
+ <button id="reload" type="button" aria-label="Aktualisieren">↻</button>
+</header>
+<p id="status" role="status" aria-live="polite"></p>
+<section id="day" aria-label="Spieltag"></section>
+<section id="table" aria-label="Tabelle" hidden></section>
+<footer>Daten: OpenLigaDB (ODbL)</footer>
+</main><script src="mupibox-sdk.js"></script><script src="model.js"></script><script src="app.js"></script></body></html>

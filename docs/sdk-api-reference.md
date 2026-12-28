@@ -236,6 +236,10 @@ Nur in der eigenen, authentifizierten App-Verwaltung: `MuPiBoxAdminSDK.audio`.
 
 `sdk.weather.forecast()` invokes `weather.forecast` with no arguments. This is a dedicated capability for the reviewed `community.mupi-weather` app, requiring approved `weather` and `storage` permissions and an explicit enabled flag in owner-managed settings. No general network access is granted. The host chooses the configured city/postcode, optionally narrowed by country/region, and returns `{place, timezone, hemisphere, updated, stale, days:[{date,code,min,max,rain,wind,uv,sunrise,sunset}]}` for three local dates. The optional coarse hemisphere flag is "north" or "south" and enables seasonal artwork without exposing coordinates. Numeric values can be null. Units: °C, precipitation probability %, km/h, UV index; WMO weather codes. Time strings are local to the forecast location. Use `supports('weather.forecast')` before invoking; denied/unavailable is not sunny weather. Open-Meteo's free service is for non-commercial use only. Show attribution (weather data by Open-Meteo.com, CC BY 4.0; geocoding by GeoNames), and disclose that the town/postcode and approximate coordinates are sent to the service. No GPS, street address or child-provided query.
 
+`sdk.football.data()` invokes `football.data` with no arguments. It is reserved for the reviewed
+`community.mupi-football` app (permissions `football` and `storage`). The host asks `api.openligadb.de` for the
+current matchday and the table of the league the parents chose; NG 1.2.1 or newer.
+
 ## Timer (`timers`, NG ab 1.1.2, nur auf der Box)
 
 | SDK-Funktion | Bridge | Ergebnis / Verhalten |

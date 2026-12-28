@@ -545,6 +545,9 @@
   const weather = Object.freeze({
     async forecast() { return invoke('weather.forecast', {}); }
   });
+  const football = Object.freeze({
+    async data() { return invoke('football.data', {}); }
+  });
   const device = Object.freeze({
     async info() { return invoke('device.info', {}); },
     async system() { return invoke('device.system', {}); },
@@ -683,6 +686,7 @@
     audiobookshelf,
     tidal,
     weather,
+    football,
     timer,
     statusbar,
     device,
