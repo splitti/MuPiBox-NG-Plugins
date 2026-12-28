@@ -2,8 +2,8 @@
 "use strict";
 const $=id=>document.getElementById(id), sdk=window.MuPiBoxSDK, model=window.FootballModel;
 const labels={
- de:{title:"MuPi Fußball",day:"Spieltag",table:"Tabelle",back:"Zurück",reload:"Aktualisieren",loading:"Ich frage nach den Ergebnissen …",setup:"Bitte lass einen Erwachsenen die Ergebnisse in der Verwaltung einschalten.",unsupported:"Diese MuPiBox kann noch keine Ergebnisse holen.",unavailable:"Gerade kommen keine Ergebnisse. Versuch es später noch einmal.",stale:"Keine Verbindung – das ist der letzte Stand.",place:"Platz",club:"Verein",played:"Sp.",diff:"Tore",points:"Pkt."},
- en:{title:"MuPi Football",day:"Matchday",table:"Table",back:"Back",reload:"Reload",loading:"Asking for the results …",setup:"Ask a grown-up to switch the results on in the admin pages.",unsupported:"This MuPiBox cannot fetch results yet.",unavailable:"No results right now. Try again later.",stale:"No connection – this is the last state.",place:"Place",club:"Club",played:"Pl.",diff:"Goals",points:"Pts"}
+ de:{title:"MuPi Fußball",day:"Spieltag",table:"Tabelle",back:"Zurück",reload:"Aktualisieren",loading:"Ich frage nach den Ergebnissen …",setup:"Bitte lass einen Erwachsenen die Ergebnisse in der Verwaltung einschalten.",unsupported:"Diese MuPiBox kann noch keine Ergebnisse holen.",unavailable:"Gerade kommen keine Ergebnisse. Versuch es später noch einmal.",stale:"Keine Verbindung – das ist der letzte Stand.",place:"Platz",club:"Verein",played:"Sp.",diff:"Diff.",points:"Pkt."},
+ en:{title:"MuPi Football",day:"Matchday",table:"Table",back:"Back",reload:"Reload",loading:"Asking for the results …",setup:"Ask a grown-up to switch the results on in the admin pages.",unsupported:"This MuPiBox cannot fetch results yet.",unavailable:"No results right now. Try again later.",stale:"No connection – this is the last state.",place:"Place",club:"Club",played:"Pl.",diff:"Diff.",points:"Pts"}
 };
 let lang="de",t=labels.de,data=null,view="day",busy=false,active=true,timer=null;
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
