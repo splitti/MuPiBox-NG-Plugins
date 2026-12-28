@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-kuschelmond",
+  "name": "Kuschelmond",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Abendhimmel in Pflaume/Indigo mit Sternen, Halbmond, Sternschnuppe, schlafendes Dorf mit leuchtenden Fenstern, Bäume, Eule auf dem Ast, Schäfchen, Glühwürmchen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

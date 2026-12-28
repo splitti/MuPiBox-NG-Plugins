@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-ritterburg",
+  "name": "Ritterburg",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Burg bei Tag: zwei Türme mit Fahnen in den Lücken zwischen den Karten, Burgmauer mit Zinnen und Holztor, grüne Hügel, Wappenschilde, Schwert, Krone, Blümchen, Wolken.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

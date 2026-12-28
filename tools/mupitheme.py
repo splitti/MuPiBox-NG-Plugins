@@ -83,6 +83,29 @@ VISUAL_CORNERS = {
 VISUAL_CORNER_PROPERTIES = {'topLeft','topRight','bottomRight','bottomLeft'}
 
 
+RASTER = {'.png','.jpg','.jpeg','.webp'}
+IMAGES = ('background','coverPlaceholder','mascotAwake','mascotSleeping')
+HHMM = re.compile(r'([01][0-9]|2[0-3]):[0-5][0-9]')
+
+def check_night(night, files):
+    """A second palette and picture set the box shows between two times of day."""
+    check(isinstance(night,dict) and set(night)<={'from','until','duringQuietTime','tokens','assets'},'unknown night property')
+    start,end=night.get('from'),night.get('until')
+    check(all(isinstance(x,str) and HHMM.fullmatch(x) for x in (start,end)) and start!=end,
+          'night requires distinct HH:MM start and end times')
+    check(type(night.get('duringQuietTime',False)) is bool,'invalid night duringQuietTime')
+    for key,value in (night.get('tokens') or {}).items():
+        if key=='light':
+            check(type(value) is bool,'invalid night boolean light')
+        else:
+            check(key in COLOR_KEYS,'unsupported night palette token: '+key)
+            check(isinstance(value,str) and HEX.fullmatch(value),'invalid night color '+key)
+    assets=night.get('assets') or {}
+    check(isinstance(assets,dict) and set(assets)<=set(IMAGES),'unknown night asset')
+    for value in assets.values():
+        asset(value,RASTER)
+        if value: check(value in files,'missing asset '+value)
+
 def verify(manifest, theme, files):
     check(set(manifest) <= {'apiVersion','kind','id','name','version','author','description','license','extends','theme','preview'}, 'unknown manifest field')
     check(manifest.get('apiVersion')=='1' and manifest.get('kind')=='theme','wrong API version or kind')
@@ -96,16 +119,19 @@ def verify(manifest, theme, files):
     preview=manifest.get('preview','')
     asset(preview, {'.png','.jpg','.jpeg','.webp'})
     if preview: check(preview in files,'missing preview')
-    check(set(theme)<={'tokens','components','assets','decorations','icons','visuals','colorAlphas'},'unknown theme.json field')
+    check(set(theme)<={'tokens','components','assets','decorations','icons','visuals','colorAlphas','night'},'unknown theme.json field')
     tokens=theme.get('tokens') or {}
     components=theme.get('components') or {}
     assets=theme.get('assets') or {}
     check(isinstance(tokens,dict) and isinstance(components,dict) and isinstance(assets,dict),'theme structure invalid')
-    check(set(assets)<={'background','font','splash'},'unknown theme asset')
-    for key,extensions in [('background',{'.png','.jpg','.jpeg','.webp'}),('splash',{'.png','.jpg','.jpeg','.webp'}),('font',{'.ttf','.otf'})]:
+    check(set(assets)<=set(IMAGES)|{'font','splash'},'unknown theme asset')
+    for key,extensions in [(k,RASTER) for k in (*IMAGES,'splash')]+[('font',{'.ttf','.otf'})]:
         val=assets.get(key,'')
         asset(val,extensions)
         if val: check(val in files,'missing asset '+val)
+    night=theme.get('night')
+    if night is not None:
+        check_night(night,files)
     color_alphas=theme.get('colorAlphas',{})
     check(isinstance(color_alphas,dict) and len(color_alphas)<=len(COLOR_KEYS),'invalid colorAlphas map')
     for key,opacity in color_alphas.items():

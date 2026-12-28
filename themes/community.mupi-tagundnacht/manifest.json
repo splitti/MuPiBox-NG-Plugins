@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-tagundnacht",
+  "name": "Tag & Nacht",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Derselbe Bauernhof: tagsüber Sonnenhof (Sonne, rote Scheune, Blumen), nachts in Kuschelmond-Farben mit Mond, Licht im Scheunenfenster, hängenden Sonnenblumen, schlafenden Schäfchen, Glühwürmchen. Scheune/Zaun/Apfelbaum/Heuballen an denselben Stellen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

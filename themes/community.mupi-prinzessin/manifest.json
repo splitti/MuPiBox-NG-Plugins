@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-prinzessin",
+  "name": "Prinzessin",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Rosa Märchenland: zwei Schlösser, Wimpelkette, Krönchen, Kürbiskutsche, Rosen, Herzen, Glitzer. Goldene Ringe um die runden Bilder.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

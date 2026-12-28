@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-roboter",
+  "name": "Roboterwerkstatt",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Werkstatt in Petrol: Rasterwand, Zahnräder, Greifarm in der Lücke zwischen Karte 1 und 2, Zahnradpaar, kleiner Roboter auf Rädern, Messgerät mit Kurve, Schraubenschlüssel, Förderband mit Warnstreifen.",
+  "license": "MIT, Copyright MuPiBox.de; Baloo 2: OFL-1.1",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

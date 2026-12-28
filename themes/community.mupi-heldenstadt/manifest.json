@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-heldenstadt",
+  "name": "Heldenstadt",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Stadt bei Nacht: Sterne, Mondsichel, Suchscheinwerfer-Kegel, Hochhäuser mit leuchtenden Fenstern (zwei schmale Türme in den Kartenlücken mit Antennen-Lichtern), Straße, Held fliegt am Himmel, Blitz-Symbol, Heldenwagen, Stern-Umhang.",
+  "license": "MIT, Copyright MuPiBox.de; Baloo 2: OFL-1.1",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-fussball",
+  "name": "Fußball",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Stadion bei Flutlicht: Rasen mit Mähstreifen, Spielfeldlinien, Tore an beiden Rändern, Eckfahnen, Flutlichter, Fußbälle, Pokal, Hütchen, Anzeigetafel „2 : 1“.",
+  "license": "MIT, Copyright MuPiBox.de; Baloo 2: OFL-1.1",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

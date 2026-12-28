@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-schmetterlinge",
+  "name": "Schmetterlingsgarten",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Sommergarten: Sonne, bunte Schmetterlinge, grüne Hügel, zwei hohe Blumen in den Kartenlücken, Rosenbogen aus Gitter, kleine Blumen, Marienkäfer, Blatt.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}
