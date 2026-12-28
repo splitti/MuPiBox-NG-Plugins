@@ -4,7 +4,7 @@
   "name": "MuPi Wetter",
   "description": "Mit MuPi das Wetter für heute, morgen und übermorgen entdecken – mit Kleidungstipps, großen Bildern und Vorlesen.",
   "author": "MuPiBox Community",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "runtime": "web",
   "entry": "index.html",
   "icon": "assets/icon.png",

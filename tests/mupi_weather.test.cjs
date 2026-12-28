@@ -56,3 +56,20 @@ test("weather errors explain the location or missing country without leaking raw
  assert.equal(m.errorKind(new Error("forecast unavailable: weather retry later")),"retry");
  assert.equal(m.errorKind(new Error("private provider details")),"unavailable");
 });
+
+// Gauges: the current conditions of newer hosts, and nothing without them.
+{
+ const assert=require("node:assert/strict");
+ const m=require("../examples/mupi-weather/model.js"),g=require("../examples/mupi-weather/gauges.js");
+ const now=new Date("2026-07-01T10:00:00Z");
+ const raw={place:"X",timezone:"UTC",updated:now.toISOString(),days:[0,1,2].map(i=>({date:m.dateInZone(now,"UTC",i)}))};
+ assert.equal(m.normalize(raw,now).current,null);
+ assert.equal(m.normalize({...raw,current:{humidity:200}},now).current,null);
+ const c=m.normalize({...raw,current:{temperature:21,humidity:"60",wind_direction:270}},now).current;
+ assert.equal(c.temperature,21);assert.equal(c.humidity,null);
+ const temperature=g.GAUGES[0];
+ assert.equal(g.angle(temperature,-50),-135);assert.equal(g.angle(temperature,10),0);assert.equal(g.angle(temperature,99),135);
+ assert.equal(g.compass(270,"de"),"W");assert.equal(g.compass(90,"de"),"O");assert.equal(g.compass(359,"en"),"N");assert.equal(g.compass(null,"de"),"");
+ assert.ok(!g.svg(temperature,null,"").includes("needle"));
+ assert.ok(g.svg(temperature,21.4,"").includes(">21<"));
+}

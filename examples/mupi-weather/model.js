@@ -39,7 +39,11 @@ function normalize(raw,now=new Date()){
  const days=raw.days.map((d,i)=>{if(!d||d.date!==dateInZone(now,raw.timezone,i))throw Error("wrong forecast date");
   const min=num(d.min,-90,65),max=num(d.max,-90,65);
   return {date:d.date,code:num(d.code,0,99),min:min!==null&&max!==null&&min>max?null:min,max:min!==null&&max!==null&&min>max?null:max,rain:num(d.rain,0,100),wind:num(d.wind,0,400),uv:num(d.uv,0,30),sunrise:time(d.sunrise),sunset:time(d.sunset)};});
- return {place:raw.place,timezone:raw.timezone,hemisphere:raw.hemisphere==="south"?"south":"north",updated:updated.toISOString(),stale:raw.stale===true,days};
+ // Older hosts send no current conditions; then there are no gauges.
+ const c=raw.current&&typeof raw.current==="object"?raw.current:null;
+ const current=c?{temperature:num(c.temperature,-90,65),humidity:num(c.humidity,0,100),wind:num(c.wind,0,450),wind_direction:num(c.wind_direction,0,360),pressure:num(c.pressure,850,1100),rain:num(c.rain,0,500)}:null;
+ const measured=current&&["temperature","humidity","wind","pressure","rain"].some(k=>current[k]!==null);
+ return {place:raw.place,timezone:raw.timezone,hemisphere:raw.hemisphere==="south"?"south":"north",updated:updated.toISOString(),stale:raw.stale===true,days,current:measured?current:null};
 }
 const format=(n,unit="")=>n===null?"–":Math.round(n)+unit;
 // Only classify stable, known host errors. Never display raw upstream text.
