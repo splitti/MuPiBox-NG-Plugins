@@ -447,6 +447,52 @@
       return invoke('links.open', {url});
     }
   });
+  const wled = Object.freeze({
+    async list(){return invoke('wled.list',{});},
+    async command(change){
+      const c=change||{};
+      const number=(v,min,max)=>v===undefined||(Number.isInteger(v)&&v>=min&&v<=max);
+      if(typeof c.id!=='string' || !/^[a-zA-Z0-9_-]{1,40}$/.test(c.id) || (c.on!==undefined&&typeof c.on!=='boolean') ||
+         !number(c.brightness,1,255) || !number(c.preset,1,250) || !number(c.effect,0,255) ||
+         (c.color!==undefined&&!/^#[0-9a-fA-F]{6}$/.test(c.color)))throw new TypeError('invalid light command');
+      return invoke('wled.command',{id:c.id,on:c.on,brightness:c.brightness,preset:c.preset,effect:c.effect,color:c.color});
+    }
+  });
+
+  const audiobookshelf = Object.freeze({
+    async books(options){
+      const o=options||{};
+      if((o.library!==undefined&&!/^[A-Za-z0-9_-]{1,128}$/.test(o.library)) || (o.page!==undefined&&!(Number.isInteger(o.page)&&o.page>=0&&o.page<=999)))
+        throw new TypeError('invalid audiobook request');
+      return invoke('audiobookshelf.books',{library:o.library,page:o.page});
+    },
+    async cover(id){
+      if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||'')) throw new TypeError('invalid audiobook id');
+      return invoke('audiobookshelf.cover',{id});
+    },
+    async play(id,options){
+      if(!/^[A-Za-z0-9_-]{1,128}$/.test(id||'')) throw new TypeError('invalid audiobook id');
+      return invoke('audiobookshelf.play',{id,restart:!!(options&&options.restart)});
+    }
+  });
+
+  // TIDAL through the box's unofficial service, NG 1.2.0 or later. The app
+  // may open the tiles parents chose and what was listed below them.
+  const tidalRef = (type,id) => {
+    if(!['library','favorites','artist','album','playlist','track'].includes(type) || !/^[A-Za-z0-9_-]{1,120}$/.test(id||''))
+      throw new TypeError('invalid TIDAL reference');
+    return {type,id};
+  };
+  const tidal = Object.freeze({
+    async tiles(){return invoke('tidal.tiles',{});},
+    async browse(type,id){return invoke('tidal.browse',tidalRef(type,id));},
+    async cover(type,id){return invoke('tidal.cover',tidalRef(type,id));},
+    async play(type,id,parent){
+      if(parent!==undefined && !/^(album|playlist):[A-Za-z0-9_-]{1,120}$/.test(parent)) throw new TypeError('invalid TIDAL parent');
+      return invoke('tidal.play',{...tidalRef(type,id),parent});
+    }
+  });
+
   const homeassistant = Object.freeze({
     async list(){return invoke('homeassistant.list',{});},
     async command(entityId,action){
@@ -480,8 +526,27 @@
     onFired(callback) { return on('timer.fired', callback); }
   });
 
+  // One symbol in the box's status bar, declared in the manifest and switched
+  // on by the parents. Available from NG 1.2.0; check supports('statusbar.set').
+  const statusbar = Object.freeze({
+    async set(value = {}) {
+      const {icon = '', text = '', ttlSeconds = 0} = value;
+      if (typeof icon !== 'string' || (icon && !/^[a-z0-9-]{1,32}$/.test(icon)))
+        throw new TypeError('status bar icon must be an id from the manifest');
+      if (typeof text !== 'string' || [...text].length > 8)
+        throw new TypeError('status bar text must be at most 8 characters');
+      if (!Number.isInteger(ttlSeconds) || ttlSeconds < 0 || ttlSeconds > 86400)
+        throw new TypeError('status bar lifetime must be 0 to 86400 seconds');
+      return invoke('statusbar.set', {icon, text, ttlSeconds});
+    },
+    async clear() { return invoke('statusbar.clear', {}); }
+  });
+
   const weather = Object.freeze({
     async forecast() { return invoke('weather.forecast', {}); }
+  });
+  const football = Object.freeze({
+    async data() { return invoke('football.data', {}); }
   });
   const device = Object.freeze({
     async info() { return invoke('device.info', {}); },
@@ -617,8 +682,13 @@
     shared,
     links,
     homeassistant,
+    wled,
+    audiobookshelf,
+    tidal,
     weather,
+    football,
     timer,
+    statusbar,
     device,
     playback,
     library,
@@ -660,6 +730,12 @@
     async getContext() {
       if (bridge) return invoke('host.context', {});
       return { apiVersion: '1', preview: true, language: global.navigator.language || 'de' };
+    },
+    // Whether this app is on the box's screen right now, for instance for the
+    // parents' page: what needs the box to run the app can say so.
+    async appStatus() {
+      if (bridge) return invoke('app.status', {});
+      return { running: true };
     },
     async exit() {
       if (bridge) return invoke('app.exit', {});

@@ -83,10 +83,10 @@ class PublicationTests(unittest.TestCase):
             self.assertEqual(candidates[slug][3],'apps')
             self.assertLessEqual(set(candidates[slug][4]['permissions']),pub.BASE_PERMISSIONS)
         self.assertEqual(candidates['mupi-party'][3],'capability-apps')
-        self.assertIn('mupi-wochenplan',pub.EXCLUDED)
-        self.assertNotIn('mupi-wochenplan',candidates)
+        self.assertEqual(candidates['mupi-wochenplan'][3],'integration-apps')
+        self.assertEqual(candidates['mupi-wochenplan'][4]['requires'],{'ng':'1.2.0'})
         self.assertNotIn('timers',pub.BASE_PERMISSIONS)
-        self.assertTrue(all('timers' not in row[4]['permissions'] for row in candidates.values()))
+        self.assertTrue(all('timers' not in row[4]['permissions'] for row in candidates.values() if row[3]!='integration-apps'))
 
     def test_new_app_requires_explicit_review(self):
         with patch.dict(pub.BUILDS,{},clear=True):

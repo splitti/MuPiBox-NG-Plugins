@@ -49,6 +49,9 @@ BUILDS = {
     "mupi-homeassistant": ("mupi-homeassistant", None, "integration-apps"),
     "mupi-links": ("mupi-links", None, "integration-apps"),
     "mupi-tidal": ("mupi-tidal", None, "integration-apps"),
+    # Timers and football are unknown to Stable 1.1.1, so not in an older feed.
+    "mupi-wochenplan": ("mupi-wochenplan", None, "integration-apps"),
+    "mupi-football": ("mupi-football", None, "integration-apps"),
     "mupi-escape": ("mupi-escape", None, None),
     "mupi-mathe-mission": ("mupi-mathe-mission", None, None),
     "mupi-rechenspass": ("mupi-rechenspass", None, None),
@@ -58,8 +61,6 @@ BUILDS = {
 EXCLUDED = {
     "admin-audio-recording-demo", "admin-settings-demo", "photo-library-demo",
     "qtquick-scene-demo", "mupi-run", "statusbar-demo",
-    # Needs the football permission of NG 1.2.1; classify when releasing.
-    "mupi-football",
 }
 BASE_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets"}
 CAPABILITIES = {
@@ -74,6 +75,8 @@ CAPABILITIES = {
     "community.mupi-homeassistant": {"controller","homeassistant"},
     "community.mupi-links": {"links"},
     "community.tidal": {"tidal","playback-control"},
+    "community.mupi-wochenplan": {"storage","audio","shared-assets","timers"},
+    "community.mupi-football": {"football","storage"},
     "community.mupi-party": {"storage", "audio", "shared-assets", "controller", "media-library-control", "playback", "playback-control"},
 }
 # Reviewed permissions for new packages; published older feed entries stay immutable.
@@ -90,6 +93,8 @@ MIN_NG = {
     "community.audiobookshelf": "1.2.0",
     "community.mupi-links": "1.2.0",
     "community.tidal": "1.2.0",
+    "community.mupi-wochenplan": "1.2.0",
+    "community.mupi-football": "1.2.1",
 }
 
 def run(*args, **kwargs):

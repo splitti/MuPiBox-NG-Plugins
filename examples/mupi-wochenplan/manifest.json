@@ -50,5 +50,8 @@
     "fullScreen": true,
     "background": "app"
   },
-  "storeCategory": "information"
+  "storeCategory": "information",
+  "requires": {
+    "ng": "1.2.0"
+  }
 }
