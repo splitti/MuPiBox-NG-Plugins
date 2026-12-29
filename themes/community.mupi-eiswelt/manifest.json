@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-eiswelt",
+  "name": "Pinguin-Eiswelt",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Eislandschaft: blasse Sonne, Schneeflocken, Eisberge, zwei Eiszapfen-Spitzen in den Kartenlücken, Iglu, drei Pinguine, Eisloch, Robbe, Schneefeld.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

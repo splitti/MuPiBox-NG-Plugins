@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-kassettenrekorder",
+  "name": "Kassettenrekorder",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "70er-Stereoanlage: Holzmaserung, loses Tonband oben, Musiknoten, Gerätefront mit Farbstreifen, zwei Lautsprecher, Pegelanzeigen, Bandzählwerk, Kassetten. Eckige Tasten im Player.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-zirkus",
+  "name": "Zirkus",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Im Zirkuszelt am Abend: rot-weiße Zeltbahnen, Wimpel oben, Lichterkette, runde Manege, zwei Podeste mit Bällen in den Kartenlücken, Trommel, Ball, Luftballons, goldene Sterne.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

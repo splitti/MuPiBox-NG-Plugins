@@ -11,6 +11,7 @@ function status(v){text("status",v);}
 function empty(message){
  data=null;selected=null;setView("overview");$("cards").replaceChildren();$("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=true;$("empty").hidden=false;
  $("place").hidden=true;text("emptyText",message);text("place","");text("stamp","");
+ $("gauges").hidden=true;
  const root=$("app");root.dataset.landscape="spring";root.dataset.temperature="unknown";root.dataset.weather="unknown";
 }
 function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n;}
@@ -39,6 +40,7 @@ function conditionIcon(day){
 function showCards(){
  if(!data)return;
  selected=null;setView("overview");applyLandscape($("app"),data.days[0]);
+ $("gauges").hidden=true;$("showGauges").hidden=!data.current;
  $("empty").hidden=true;$("detail").hidden=true;$("overviewTip").hidden=false;$("cards").hidden=false;$("cards").replaceChildren();
  const l=model.strings(lang);
  data.days.forEach((day,i)=>{
@@ -56,7 +58,7 @@ function showCards(){
 }
 function showDetail(i,focus=false){
  if(!data||!data.days[i])return;selected=i;setView("detail");const day=data.days[i],d=model.describe(day,lang);applyLandscape($("app"),day);
- $("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=false;$("empty").hidden=true;
+ $("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=false;$("empty").hidden=true;$("gauges").hidden=true;
  $("detailArt").src=art(d.scene);$("detailIcon").src=conditionIcon(day);
  text("detailMax",model.format(day.max," °C"));text("detailMin",model.format(day.min," °C"));
  text("detailCondition",d.condition);text("detailSummary",summary(day,i));text("detailTip",d.tip);
@@ -65,11 +67,25 @@ function showDetail(i,focus=false){
  $("metrics").replaceChildren(...entries.map(([key,value,icon])=>{const n=el("div","metric"),img=el("img");img.src="assets/metric-"+icon+".svg";img.alt="";n.append(img,el("span","",key),el("strong","",value));return n;}));
  if(focus)$("back").focus();
 }
+function showGauges(){
+ if(!data||!data.current)return;
+ // "gauges" counts like a detail page: back returns to the overview.
+ selected=null;setView("gauges");
+ $("cards").hidden=true;$("overviewTip").hidden=true;$("detail").hidden=true;$("empty").hidden=true;$("gauges").hidden=false;
+ const c=data.current,l=lang==="en"?"en":"de";
+ $("gauges").replaceChildren(...window.WeatherGauges.GAUGES.map(g=>{
+  const box=el("figure","gauge"),extra=g.key==="wind"?window.WeatherGauges.compass(c.wind_direction,l):"";
+  box.innerHTML=window.WeatherGauges.svg(g,c[g.key],extra);
+  const value=c[g.key]===null?"–":Math.round(c[g.key]*10)/10+" "+g.unit+(extra?" "+extra:"");
+  box.append(el("figcaption","",g.label[l]));box.setAttribute("aria-label",g.label[l]+": "+value);
+  return box;
+ }));
+}
 function render(v){
  const old=selected;data=v;text("place",v.place);$("place").hidden=false;
  status(demo?t.demoStatus:v.stale?t.stale:"");
  text("stamp",t.updated+": "+new Intl.DateTimeFormat(lang,{timeZone:v.timezone,day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}).format(new Date(v.updated)));
- if(old===null)showCards();else showDetail(old);
+ if($("app").dataset.view==="gauges"&&data.current)showGauges();else if(old===null)showCards();else showDetail(old);
 }
 function schedule(){
  clearTimeout(timer);
@@ -107,7 +123,8 @@ async function speak(){
  finally{speechBusy=false;$("speak").disabled=false;$("speakOverview").disabled=false;}
 }
 async function stopSpeech(){if(ttsAvailable)try{await sdk.tts.stop();}catch(e){}}
-$("back").addEventListener("click",()=>{if(selected!==null){stopSpeech();showCards();$("cards").querySelector("button")?.focus();}else{stopSpeech();sdk.exit().catch(()=>{});}});
+$("showGauges").addEventListener("click",()=>{stopSpeech();showGauges();});
+$("back").addEventListener("click",()=>{if(selected!==null||$("app").dataset.view==="gauges"){stopSpeech();showCards();$("cards").querySelector("button")?.focus();}else{stopSpeech();sdk.exit().catch(()=>{});}});
 $("reload").addEventListener("click",()=>{if(preview){if(demo)example();}else refresh();});
 $("demo").addEventListener("click",example);$("speak").addEventListener("click",speak);$("speakOverview").addEventListener("click",speak);
 function pause(){active=false;request++;clearTimeout(timer);stopSpeech();}
@@ -116,7 +133,7 @@ sdk.on("lifecycle.pause",pause);sdk.on("lifecycle.resume",resume);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)pause();else resume();});
 (async()=>{
  try{const ctx=await sdk.getContext();lang=String(ctx.language||"de").toLowerCase().startsWith("de")?"de":"en";preview=ctx.preview===true;}catch(e){}
- t=labels[lang];document.documentElement.lang=lang;setView("overview");$("back").setAttribute("aria-label",t.back);$("reload").setAttribute("aria-label",t.reload);text("speakText",t.speak);text("speakOverviewText",t.speakOverview);text("tipLabel",t.tipLabel);text("maxLabel",t.maxShort);text("minLabel",t.minShort);text("demo",t.demo);$("cards").setAttribute("aria-label",t.details);
+ t=labels[lang];document.documentElement.lang=lang;setView("overview");$("back").setAttribute("aria-label",t.back);$("reload").setAttribute("aria-label",t.reload);text("speakText",t.speak);text("gaugesText",lang==="en"?"Gauges":"Messuhren");text("speakOverviewText",t.speakOverview);text("tipLabel",t.tipLabel);text("maxLabel",t.maxShort);text("minLabel",t.minShort);text("demo",t.demo);$("cards").setAttribute("aria-label",t.details);
  if(preview){empty(t.preview);$("demo").hidden=false;return;}
  try{ttsAvailable=(await sdk.tts.status()).available===true;}catch(e){}
  refresh();

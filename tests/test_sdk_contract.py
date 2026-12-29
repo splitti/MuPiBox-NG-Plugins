@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PERMISSIONS = {
     "storage", "controller", "audio", "camera", "photo-save",
-    "shared-assets", "network", "links", "homeassistant", "weather", "timers",
+    "shared-assets", "network", "links", "homeassistant", "weather", "football", "timers",
     "device-status", "playback", "playback-control", "optical-media", "cover-art", "coloring-pages", "wled", "audiobookshelf", "tidal",
     "media-library", "media-library-control", "photo-import",
 }

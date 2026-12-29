@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-feuerwehr",
+  "name": "Feuerwehr",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Feuerwache mit zwei Toren und Glocke, Löschfahrzeug mit Leiter, Hydrant, Leiter in der Lücke zwischen Karte 1 und 2, Straße mit Mittelstreifen, Helm und Leitkegel, Wolken.",
+  "license": "MIT, Copyright MuPiBox.de; Baloo 2: OFL-1.1",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

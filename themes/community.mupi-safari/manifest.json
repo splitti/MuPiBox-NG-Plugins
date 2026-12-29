@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-safari",
+  "name": "Safari",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Savanne am Nachmittag: warme Sonne, Vögel, Sandhügel, zwei Akazien, Giraffe mit langem Hals in der Lücke zwischen Karte 1 und 2, Elefant, Zebra, Grasbüschel.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-zuckerland",
+  "name": "Zuckerland",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Süßigkeitenland: Zuckerwolken, Streusel, Zuckerguss-Hügel mit Schokoboden, Zuckerstange und Lolli in den Kartenlücken, Lebkuchenhaus, Törtchen, Eis in der Waffel, Bonbon.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-unterwasser",
+  "name": "Unterwasser",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Tiefsee: Meeresboden, Algen, bunte Fische, Luftbläschen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -58,6 +58,8 @@ BUILDS = {
 EXCLUDED = {
     "admin-audio-recording-demo", "admin-settings-demo", "photo-library-demo",
     "qtquick-scene-demo", "mupi-run", "statusbar-demo",
+    # Needs the football permission of NG 1.2.1; classify when releasing.
+    "mupi-football",
 }
 BASE_PERMISSIONS = {"storage", "controller", "audio", "camera", "photo-save", "shared-assets"}
 CAPABILITIES = {

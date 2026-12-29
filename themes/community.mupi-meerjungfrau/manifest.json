@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-meerjungfrau",
+  "name": "Meerjungfrau-Lagune",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Helle Lagune: Lichtwellen oben, Luftblasen, bunte Fische, zwei Seegrashalme in den Kartenlücken, Sandboden, rosa Koralle, offene Muschel mit Perle, Seestern, Muschel.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

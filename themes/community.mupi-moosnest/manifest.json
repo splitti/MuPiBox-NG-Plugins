@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-moosnest",
+  "name": "Moosnest",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Waldboden in der Dämmerung: Tannenreihe hinten, große Tannen an den Rändern, Farne, Bäumchen, Fliegen- und Steinpilze, Eicheln, Haselnüsse, Glühwürmchen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

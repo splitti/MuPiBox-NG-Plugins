@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-kaetzchen",
+  "name": "Kätzchenzimmer",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Gemütliches Zimmer: Fenster mit Vorhang und Sonne, Rautentapete, Holzboden, blauer Teppich, Kratzbaum mit Wollball in der Lücke zwischen Karte 1 und 2, Wollknäuel, Katzenkorb mit schlafendem Kätzchen, Napf, Spielmaus.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

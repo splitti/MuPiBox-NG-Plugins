@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-einhorn",
+  "name": "Einhorn",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Flieder-Himmel über Mintwiese: großes Einhorn (schaut zwischen den ersten beiden Karten hervor), Regenbogen auf Wolken rechts, Luftballons, Blumen, Schmetterlinge, Herzen, Sterne.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

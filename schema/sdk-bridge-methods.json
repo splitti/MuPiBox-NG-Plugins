@@ -41,6 +41,7 @@
     "device.info",
     "device.metrics",
     "device.system",
+    "football.data",
     "homeassistant.command",
     "homeassistant.list",
     "host.capabilities",

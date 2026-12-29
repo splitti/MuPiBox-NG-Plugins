@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-feenschloss",
+  "name": "Feenschloss",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Schloss bei Nacht: Sterne, leuchtender Halbmond, Schloss-Silhouetten mit leuchtenden Fenstern, leuchtende Pilze, Feen, Laternen, Glühwürmchen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

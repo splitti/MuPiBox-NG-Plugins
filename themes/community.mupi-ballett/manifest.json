@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-ballett",
+  "name": "Ballettbühne",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Bühne am Abend: roter Samtvorhang links und rechts, Volant mit Goldkante oben, Scheinwerferkegel, Holzbühne mit Lichtpunkten, Ballerina in der Lücke zwischen Karte 2 und 3, Ballettschuhe, Rosenstrauß, Krönchen.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

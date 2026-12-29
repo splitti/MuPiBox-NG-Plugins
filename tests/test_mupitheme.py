@@ -194,6 +194,28 @@ class ThemePackTests(unittest.TestCase):
         for name,mapping in module.COMPONENTS.items():
             self.assertEqual(set(schema['properties']['components']['properties'][name]['properties']),set(mapping))
 
+    def test_pictures_and_night_variant(self):
+        manifest={'apiVersion':'1','kind':'theme','id':'community.test','name':'Test',
+                  'version':'1.0.0','extends':'modern-dark','theme':'theme.json'}
+        night={'from':'18:00','until':'07:00','duringQuietTime':True,
+               'tokens':{'bg':'#000000','light':False},'assets':{'mascotSleeping':'assets/n.png'}}
+        theme={'assets':{'mascotAwake':'assets/a.png','coverPlaceholder':'assets/c.png'},'night':night}
+        files={'assets/a.png','assets/c.png','assets/n.png'}
+        module.verify(manifest,theme,files)
+        for broken in ({**night,'until':'18:00'},{**night,'tokens':{'radius':1}},
+                       {**night,'assets':{'font':'assets/a.png'}},{**night,'script':'x'},
+                       {**night,'assets':{'background':'assets/missing.png'}}):
+            with self.assertRaises(module.ThemeError):
+                module.verify(manifest,{**theme,'night':broken},files)
+
+    def test_bundled_themes_pack(self):
+        folders=sorted((Path(__file__).resolve().parents[1]/'themes').glob('community.*'))
+        self.assertTrue(folders)
+        with tempfile.TemporaryDirectory() as tmp:
+            for folder in folders:
+                manifest=module.pack(folder,Path(tmp)/(folder.name+'.mupitheme'))
+                self.assertEqual(manifest['id'],folder.name)
+
     def test_duplicate_archive_filename_and_code(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)/"bad.mupitheme"

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-mint",
+  "name": "mint",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Farbthema „mint“ aus der MuPiBox Classic.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}
