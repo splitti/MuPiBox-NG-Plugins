@@ -21,6 +21,19 @@ class BookAdminBrowserTest(unittest.TestCase):
         html = html.replace('<script src="library-reference.js"></script>', "").replace('<script src="library-picker.js"></script>', "")
         script = extras + "\n" + (app / "book-recorder.js").read_text(encoding="utf-8") + "\n" + (app / "book-store.js").read_text(encoding="utf-8") + "\n" + (app / "app.js").read_text(encoding="utf-8")
         mock = """
+// Headless Chromium's virtual time fast-forwards timers but does not wait for
+// Blob reads, which run as real I/O. When a read was slower than the app's
+// timers, the budget ran out and the page was dumped while still "pending"
+// (about one run in ten). Keep the test's Blob contents in memory, so that
+// text() resolves without real I/O; size and type stay those of a real Blob.
+const RealBlob = Blob;
+window.Blob = class extends RealBlob {
+ constructor(parts = [], options) {
+  super(parts, options);
+  this.memoryText = parts.every(part => typeof part === 'string') ? parts.join('') : null;
+ }
+ text() { return this.memoryText === null ? super.text() : Promise.resolve(this.memoryText); }
+};
 const db = new Map();
 let fail = true, writes = 0, trashes = 0;
 window.MuPiBoxAdminSDK = {files:{

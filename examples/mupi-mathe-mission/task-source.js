@@ -1,0 +1,5 @@
+/* Scoped JSON task loading. No direct network requests or settings writes. */
+(()=>{'use strict';const m=typeof module!=='undefined'?require('./model.js'):window.MissionModel;
+async function load(sdk){const saved=await sdk.config.get(),cfg=m.config(saved);if(!cfg.useTaskFile)return {config:cfg,count:null};if(typeof sdk.shared?.read!=='function')throw Error('Aufgabendatei: Diese Box unterstützt den Dateizugriff nicht.');let timer;try{const file=await Promise.race([sdk.shared.read('tasks/tasks.json'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Zeitüberschreitung beim Lesen.')),12000);})]);if(!(file instanceof Blob)||file.size>m.MAX_TASK_JSON_BYTES)throw Error('Bitte eine JSON-Datei mit höchstens 60.000 Byte verwenden.');const document=m.parseTaskJSON(await file.text());return {config:m.config({...cfg,customTasks:document.tasks}),count:document.tasks.length};}catch(error){throw Error('Aufgabendatei nicht geladen: '+(error.message||'Datei und Freigabe prüfen.'));}finally{clearTimeout(timer);}}
+const api={load};if(typeof module!=='undefined')module.exports=api;if(typeof window!=='undefined')window.MissionTaskSource=api;
+})();

@@ -1,0 +1,169 @@
+{
+  "apiVersion": "1",
+  "id": "community.rechenspass",
+  "name": "MuPi Rechenspaß",
+  "version": "1.0.0",
+  "description": "Rechnen, Farben, Formen, Größen und Mengen mit Bildern, TTS und verschiebbaren Gegenständen entdecken.",
+  "author": "Striker62",
+  "runtime": "web",
+  "entry": "index.html",
+  "category": "learning",
+  "icon": "assets/icon.png",
+  "cover": "assets/cover.png",
+  "permissions": [
+    "storage",
+    "audio"
+  ],
+  "permissionReasons": {
+    "storage": "Liest die von Eltern eingerichteten Rechenarten, Zahlenräume und Motive.",
+    "audio": "Liest Aufgaben und Hilfen auf bewussten Spielstart oder Tastendruck über die TTS-Stimme der Box vor.",
+    "admin.settings.read": "Lädt ausschließlich die Einstellungen von MuPi Rechenspaß.",
+    "admin.settings.write": "Speichert Rechenarten, Zahlenraum und Motive revisionsgeprüft."
+  },
+  "adminSettings": {
+    "title": "MuPi Rechenspaß · Lernen",
+    "fields": [
+      {
+        "key": "add",
+        "type": "boolean",
+        "label": "Plus (+)",
+        "default": true,
+        "group": "Rechenarten"
+      },
+      {
+        "key": "subtract",
+        "type": "boolean",
+        "label": "Minus (−)",
+        "default": true,
+        "group": "Rechenarten"
+      },
+      {
+        "key": "multiply",
+        "type": "boolean",
+        "label": "Mal (×)",
+        "default": true,
+        "group": "Rechenarten"
+      },
+      {
+        "key": "divide",
+        "type": "boolean",
+        "label": "Geteilt (÷)",
+        "default": true,
+        "group": "Rechenarten"
+      },
+      {
+        "key": "range",
+        "type": "select",
+        "label": "Zahlenraum",
+        "default": "10",
+        "options": [
+          {
+            "value": "5",
+            "label": "Bis 5"
+          },
+          {
+            "value": "10",
+            "label": "Bis 10"
+          },
+          {
+            "value": "20",
+            "label": "Bis 20"
+          }
+        ]
+      },
+      {
+        "key": "theme",
+        "type": "select",
+        "label": "Motive",
+        "default": "mixed",
+        "options": [
+          {
+            "value": "fruit",
+            "label": "Früchte"
+          },
+          {
+            "value": "toys",
+            "label": "Spielsachen"
+          },
+          {
+            "value": "mixed",
+            "label": "Abwechselnd"
+          }
+        ]
+      },
+      {
+        "key": "voice",
+        "type": "boolean",
+        "label": "Aufgaben automatisch vorlesen",
+        "default": true
+      },
+      {
+        "key": "equation",
+        "type": "boolean",
+        "label": "Rechenaufgabe mit Zahlen anzeigen",
+        "default": true
+      },
+      {
+        "key": "colors",
+        "type": "boolean",
+        "label": "Farben",
+        "default": true,
+        "group": "Sortieren und Zuordnen"
+      },
+      {
+        "key": "shapes",
+        "type": "boolean",
+        "label": "Formen",
+        "default": true,
+        "group": "Sortieren und Zuordnen"
+      },
+      {
+        "key": "sizes",
+        "type": "boolean",
+        "label": "Größen",
+        "default": true,
+        "group": "Sortieren und Zuordnen"
+      },
+      {
+        "key": "quantities",
+        "type": "boolean",
+        "label": "Mengen zuordnen",
+        "default": true,
+        "group": "Sortieren und Zuordnen"
+      },
+      {
+        "key": "sortLevel",
+        "type": "select",
+        "label": "Sortieren: Anzahl der Zuordnungsfelder",
+        "default": "2",
+        "options": [
+          {
+            "value": "2",
+            "label": "Einfach: zwei Farben, Formen, Größen oder Mengen"
+          },
+          {
+            "value": "3",
+            "label": "Erweitert: drei Farben, Formen, Größen oder Mengen"
+          }
+        ]
+      }
+    ]
+  },
+  "admin": {
+    "entry": "admin/index.html",
+    "capabilities": [
+      "settings.read",
+      "settings.write"
+    ]
+  },
+  "display": {
+    "orientation": "landscape",
+    "minWidth": 480,
+    "minHeight": 320,
+    "showBackButton": false,
+    "showSystemInfo": false,
+    "fullScreen": true,
+    "background": "app"
+  },
+  "storeCategory": "learning"
+}

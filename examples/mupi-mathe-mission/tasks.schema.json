@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MuPi Mathe-Mission Aufgabenformat 2",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "tasks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 2
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/task"
+      }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "required": [
+        "id",
+        "world",
+        "title",
+        "story",
+        "question",
+        "kind",
+        "range",
+        "hints",
+        "answer",
+        "choices",
+        "correctIndex"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^own-[A-Za-z0-9-]{1,70}$"
+        },
+        "world": {
+          "enum": [
+            "trip",
+            "shop",
+            "sport",
+            "lab"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "story": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 220
+        },
+        "kind": {
+          "enum": [
+            "integer",
+            "money"
+          ]
+        },
+        "answer": {
+          "type": "string",
+          "maxLength": 12
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "range": {
+          "enum": [
+            "100",
+            "1000"
+          ]
+        },
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "multiStep": {
+          "type": "boolean",
+          "default": false
+        },
+        "hints": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "maxLength": 250
+          }
+        },
+        "solution": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          }
+        },
+        "correctIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "skill": {
+          "enum": [
+            "addition",
+            "subtraction",
+            "multiplication",
+            "division",
+            "money",
+            "time",
+            "length",
+            "weight",
+            "volume",
+            "table",
+            "mixed",
+            "custom"
+          ],
+          "default": "custom"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "integer"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "unit"
+            ],
+            "properties": {
+              "answer": {
+                "pattern": "^[0-9]{1,5}$"
+              },
+              "unit": {
+                "minLength": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "money"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "answer": {
+                "pattern": "^[0-9]{1,4}([,.][0-9]{1,2})?$"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

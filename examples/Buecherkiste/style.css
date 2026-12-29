@@ -380,3 +380,5 @@
 #reader #controls #speech-controls:not([hidden])~#linked-audio{bottom:80px}
 
 #speech-controls button[hidden]{display:none!important}
+
+#recording-status:not(:empty){position:absolute;bottom:76px;left:15%;right:15%;padding:8px;background:#fff8e9;color:#244958;border-radius:12px;text-align:center;pointer-events:none;z-index:8;font-size:14px}

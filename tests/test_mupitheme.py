@@ -42,12 +42,12 @@ class ThemePackTests(unittest.TestCase):
         self.assertEqual(theme["components"]["media.coverflow"]["tiltDegrees"],48)
         self.assertEqual(len(theme["decorations"]),3)
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
-        module.verify(manifest,theme,{str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()})
+        module.verify(manifest,theme,{p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()})
 
     def test_out_of_range_advanced_tokens_rejected(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         for key,value in [('tiltDegrees',80),('overlap',.8),('snapMs',10),('cardRatio',.2)]:
             with self.subTest(key=key):
                 bad=json.loads(json.dumps(theme))
@@ -57,7 +57,7 @@ class ThemePackTests(unittest.TestCase):
     def test_unsafe_decorations_rejected(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         cases=[
             {'type':'image','x':1,'y':1,'width':20,'height':20,'asset':'../../etc/shadow'},
             {'type':'image','x':1,'y':1,'width':20,'height':20,'asset':'assets/nope.png'},
@@ -77,7 +77,7 @@ class ThemePackTests(unittest.TestCase):
     def test_transparency_per_color_and_border(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         module.verify(manifest,theme,files)
         assert theme['colorAlphas']['card'] == 0.68
         assert theme['visuals']['home.card']['borderOpacity'] == 0.65
@@ -106,7 +106,7 @@ class ThemePackTests(unittest.TestCase):
     def test_home_card_cover_fit_and_corner_clipping(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         module.verify(manifest,theme,files)
         self.assertEqual(theme['components']['home.card']['coverFit'],'crop')
         self.assertTrue(theme['components']['home.card']['clipCover'])
@@ -121,7 +121,7 @@ class ThemePackTests(unittest.TestCase):
     def test_action_icon_contract(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         self.assertEqual(len(theme['icons']),4)
         self.assertEqual(theme['components']['navigation.bar']['titleSize'],21)
         self.assertEqual(theme['components']['media.list']['rowHeight'],94)
@@ -148,7 +148,7 @@ class ThemePackTests(unittest.TestCase):
     def test_bad_navigation_and_list_geometry(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         badValues=[
             ('navigation.bar','gap',30),('navigation.bar','titleSize',9),
             ('navigation.back','radius',3),('media.list','spacing',1),
@@ -163,7 +163,7 @@ class ThemePackTests(unittest.TestCase):
     def test_element_visual_style_validation(self):
         manifest=json.loads((SAMPLE/"manifest.json").read_text())
         theme=json.loads((SAMPLE/"theme.json").read_text())
-        files={str(p.relative_to(SAMPLE)) for p in SAMPLE.rglob("*") if p.is_file()}
+        files={p.relative_to(SAMPLE).as_posix() for p in SAMPLE.rglob("*") if p.is_file()}
         self.assertEqual(theme['visuals']['home.card']['topLeft'],0)
         module.verify(manifest,theme,files)
         invalid=[

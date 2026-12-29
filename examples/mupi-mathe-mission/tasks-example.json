@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 2,
+  "tasks": [
+    {
+      "enabled": true,
+      "range": "100",
+      "multiStep": false,
+      "hints": [
+        "Verteile die Kinder auf gleich große Gruppen."
+      ],
+      "solution": "24 ÷ 8 = 3",
+      "id": "own-bus-neu",
+      "world": "trip",
+      "title": "Auf zum Museum",
+      "story": "24 Kinder fahren zum Museum. In einen Kleinbus passen 8 Kinder.",
+      "question": "Wie viele Kleinbusse braucht die Gruppe?",
+      "kind": "integer",
+      "answer": "3",
+      "unit": "Kleinbusse",
+      "choices": [
+        "2 Kleinbusse",
+        "3 Kleinbusse",
+        "4 Kleinbusse"
+      ],
+      "correctIndex": 1,
+      "skill": "division"
+    },
+    {
+      "enabled": true,
+      "range": "100",
+      "multiStep": false,
+      "hints": [],
+      "solution": "5,00 € − 2,50 € = 2,50 €",
+      "id": "own-heft-neu",
+      "world": "shop",
+      "title": "Ein neues Heft",
+      "story": "Ein Heft kostet 2,50 Euro. Du bezahlst mit einem 5-Euro-Schein.",
+      "question": "Wie viel Rückgeld erhältst du?",
+      "kind": "money",
+      "answer": "2,50",
+      "unit": "€",
+      "choices": [
+        "1,50 € Rückgeld",
+        "2,50 € Rückgeld",
+        "3,50 € Rückgeld"
+      ],
+      "correctIndex": 1,
+      "skill": "money"
+    },
+    {
+      "enabled": true,
+      "range": "100",
+      "multiStep": false,
+      "hints": [],
+      "solution": "15 Uhr plus eine Stunde ergibt 16 Uhr.",
+      "id": "own-training-neu",
+      "world": "sport",
+      "title": "Nach dem Training",
+      "story": "Das Training beginnt um 15 Uhr und dauert eine Stunde.",
+      "question": "Um wie viel Uhr endet das Training?",
+      "kind": "integer",
+      "choices": [
+        "Um 14 Uhr",
+        "Um 16 Uhr",
+        "Um 17 Uhr"
+      ],
+      "correctIndex": 1,
+      "answer": "16",
+      "unit": "Uhr",
+      "skill": "time"
+    }
+  ]
+}

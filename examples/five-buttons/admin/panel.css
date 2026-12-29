@@ -15,3 +15,7 @@ main{height:100%;display:flex;align-items:center;justify-content:center;padding:
 @media(prefers-reduced-motion:reduce){.arcade-button{transition:none}}
 
 .button-board.has-favorite .arcade-button:nth-child(4){grid-column:1 / span 2}.button-board.has-favorite .arcade-button:nth-child(5){grid-column:5 / span 2}.button-board.has-favorite .arcade-button:nth-child(6){grid-column:3 / span 2;grid-row:2}
+
+/* A fixed control panel has no content that needs touch panning or zooming.
+   Cover empty space and the exit control too: Chromium also has tap/hold zoom. */
+.fixed-control-panel,.fixed-control-panel body,.fixed-control-panel body *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

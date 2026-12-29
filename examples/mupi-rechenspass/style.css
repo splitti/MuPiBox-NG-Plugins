@@ -1,0 +1,155 @@
+:root{font-family:system-ui,sans-serif;color:#234957;background:#f8f2e7;font-size:16px}*{box-sizing:border-box}body{margin:0;height:100dvh;min-height:320px;display:flex;flex-direction:column;overflow:hidden}button{font:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-tap-highlight-color:transparent;border:0;border-radius:18px;min-width:48px;min-height:48px;color:inherit;background:#e4ede7;box-shadow:0 3px 0 #bacdc7}button:active{transform:translateY(2px);box-shadow:none}button:focus-visible{outline:4px solid #e99624;outline-offset:3px}button:disabled{cursor:default;opacity:.65}header{display:flex;align-items:center;gap:12px;padding:10px 14px;flex-shrink:0}header strong{font-size:clamp(15px,2.4vw,23px)}nav{display:flex;gap:8px;margin-left:auto}nav button{font-size:28px;font-weight:800;width:52px;background:#fffdf7}nav button[aria-pressed=true]{background:#327f79;color:white;box-shadow:0 3px 0 #225a56}.icon{width:48px;height:48px;flex-shrink:0;padding:10px}.icon svg{width:100%;height:100%;fill:currentColor}.quiet{background:#e8ede7}.primary{background:#33847b;color:white;box-shadow:0 4px 0 #235e58}main{flex:1;min-height:0;display:flex;flex-direction:column;padding:0 18px 8px}#game{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px}[hidden]{display:none!important}.task-head{position:relative;text-align:center;flex-shrink:0}.task-head h1{font-size:clamp(26px,4vw,38px);margin:0}.task-head p{font-size:clamp(15px,2vw,20px);margin:2px 38px}#count{position:absolute;right:3px;top:3px;background:#fff;border-radius:16px;padding:5px 10px;min-width:30px;font-weight:700}#picture{flex:1;min-height:0;display:flex;align-items:stretch;justify-content:center;gap:12px}.group{flex:1;max-width:380px;min-width:0;background:#fffdf8;border:2px solid #e2dfd0;border-radius:24px;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.group.basket{border-color:#d4a671;background:#f5e1ba;border-bottom:8px solid #c9975b}.group-label{font-size:14px}.objects{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:4px;width:100%;min-height:0;overflow:auto}.object{position:relative;width:clamp(40px,7vw,66px);height:clamp(40px,7vw,66px);min-height:40px;min-width:40px;background:transparent;box-shadow:none;border:2px solid transparent;padding:2px;border-radius:15px;flex-shrink:0}.object svg{display:block;width:100%;height:100%}.object.counted{border-color:#398b7d;background:#daf2dd}.object.counted:after{content:attr(data-count);position:absolute;right:-1px;bottom:-1px;border-radius:10px;background:#2e776e;color:white;font-size:14px;padding:1px 5px}.object.removed{opacity:.3;pointer-events:none}.object.removed:after{content:'×';position:absolute;inset:0;font-size:60px;line-height:1;color:#49242b;display:grid;place-items:center}.operator{align-self:center;font-size:40px;font-weight:800}.empty{font-size:42px;padding:12px}.feedback{display:flex;align-items:center;gap:12px;min-height:48px;flex-shrink:0}.feedback p{flex:1;text-align:center;font-size:19px;margin:0}.feedback.success{color:#287466}.feedback.success p{font-size:28px}.feedback.success svg{fill:#df9d26}#answers{display:flex;justify-content:center;gap:18px;flex-shrink:0;padding:0 8px 5px}#answers button{width:clamp(86px,16vw,140px);height:70px;font-size:38px;font-weight:800;border:2px solid #d5d9c9;background:#fffdf8}#answers button.correct{background:#d6edcf;border-color:#509063}#answers button.retry{border-color:#d8aa62}#notice{font-size:13px;text-align:center;margin:3px 0 0;min-height:0}#notice:empty{display:none}#welcome{text-align:center;margin:auto}.welcome-art{display:flex;align-items:center;justify-content:center;gap:25px}.welcome-art svg{width:100px;height:100px}.welcome-art span{font-size:55px}#welcome h1{font-size:32px;margin:12px}#welcome p{max-width:430px}#start{font-size:24px;padding:16px 30px}.help-count .object:not(.removed){border-color:#d2be87}@media(max-height:400px){header{padding:5px 12px}.task-head p{font-size:14px}.task-head h1{font-size:25px}#answers button{height:52px;font-size:30px}.feedback{min-height:40px}.feedback .icon{height:40px;width:40px;min-height:40px;min-width:40px}#game{gap:3px}.object{width:43px;height:43px}.group{padding:5px;border-radius:15px}.group-label{font-size:12px}#welcome .welcome-art svg{height:60px;width:60px}#welcome h1{font-size:24px;margin:5px}#start{padding:8px 22px}}@media(max-width:600px){header{gap:6px}header strong{max-width:100px}nav{gap:4px}nav button{width:43px;min-width:40px;min-height:43px;font-size:24px}.icon{width:43px;height:43px;min-width:40px;min-height:43px}main{padding:0 10px 6px}#picture{gap:5px}.group{padding:5px}.operator{font-size:27px}.object{width:42px;height:42px}.feedback p{font-size:16px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+.group.dense .object{width:44px;height:44px;min-width:44px;min-height:44px}
+
+.objects{align-content:flex-start;flex-shrink:1}.group{overflow:hidden}
+
+.array-panel{display:flex;flex-direction:column;flex:1;min-width:0;min-height:0;max-width:740px}.array-label{display:flex;justify-content:center;align-items:center;gap:14px;font-size:18px;min-height:36px}.array-label button{font-size:30px;min-width:44px;min-height:34px;line-height:1;height:34px;box-shadow:none;background:#d6e8df}.array-board{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));gap:4px;flex:1;min-height:0}.array-row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));justify-items:center;align-items:center;gap:4px;background:#fffdf8;border:1px solid #e0dfd1;border-radius:12px;padding:2px}.array-row .object{width:min(100%,64px);height:100%;max-height:64px;min-width:0;min-height:0;aspect-ratio:1}.array-row .object svg{height:100%;width:100%}#picture.distribution{display:grid;grid-template-rows:minmax(40px,.8fr) minmax(60px,1.2fr);gap:8px;align-items:stretch;width:100%;touch-action:none}.distribution-pool,.distribution-basket{min-height:0;min-width:0;display:flex;flex-direction:column;border:2px dashed #c4cfbf;border-radius:18px;background:#fffdf8;padding:3px 6px;overflow:hidden}.distribution-baskets{display:grid;grid-template-columns:repeat(var(--baskets),minmax(0,1fr));gap:10px;min-height:0}.distribution-basket{background:#f5e1ba;border:2px solid #d4a671;border-bottom:7px solid #c9975b}.basket-target{min-height:24px;padding:0 6px;border-radius:8px;font-size:14px;box-shadow:none;background:transparent;flex-shrink:0}.distribution-items{display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:2px;min-height:0;flex:1;overflow:auto}.distribution .piece{width:44px;height:44px;min-width:32px;min-height:32px;padding:1px;touch-action:none}.distribution .piece.selected{border-color:#327f79;background:#d6edcf}.empty-basket{color:#b48e5b;font-size:26px;align-self:center;line-height:1.2}.drop-hover{outline:3px solid #33847b;background:#d6edcf}.drag-ghost{position:fixed;z-index:1000;width:58px;height:58px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 3px 4px #0005)}.drag-ghost svg{width:100%;height:100%}.dragging .piece{opacity:.7}@media(max-height:400px){.array-label{font-size:14px;min-height:24px}.array-label button{height:24px;min-height:24px;font-size:24px}.array-board{gap:2px}.array-row{padding:1px}.distribution .piece{width:34px;height:34px}.basket-target{font-size:12px;min-height:20px}#picture.distribution{gap:5px}.distribution-baskets{gap:5px}.distribution-pool,.distribution-basket{padding:1px 3px;border-radius:10px}}
+
+#picture.distribution{grid-template-columns:minmax(0,1fr);justify-content:stretch}@media(max-height:400px){#game[data-operation=divide] .task-head p{display:none}#picture.distribution{grid-template-rows:minmax(58px,.8fr) minmax(60px,1.2fr)}}
+
+/* Let a small collection use the available basket area instead of fixed tiny icons. */
+.distribution .piece{width:var(--piece-size,76px);height:var(--piece-size,76px);min-width:0;min-height:0;padding:0}
+.distribution-items{gap:4px}
+.basket-target{min-height:20px}
+.drag-ghost{width:86px;height:86px}
+.array-row .object{width:min(100%,96px);max-height:96px;padding:0}
+#game[data-operation=divide] .task-head p{display:none}
+@media(max-height:400px){.distribution .piece{width:var(--piece-size,42px);height:var(--piece-size,42px)}.basket-target{min-height:20px}}
+
+#picture.distribution{grid-template-rows:minmax(0,1fr) minmax(0,1fr)}@media(max-height:400px){#picture.distribution{grid-template-rows:minmax(58px,.8fr) minmax(60px,1.2fr)}}
+
+nav button svg{width:32px;height:32px;fill:currentColor;display:block;margin:auto}.math-icon{font-size:17px;font-weight:800}.welcome-buttons{display:flex;gap:14px;justify-content:center}.welcome-buttons .primary{padding:14px 22px;font-size:23px}.sorting .sort-target{height:42px;min-height:42px;display:grid;place-items:center}.sort-target svg{display:block;width:40px;height:40px}.sorting .distribution-basket{background:#e5eee4;border-color:#acc4ac}.sorting .piece{background:#fffaf0;border-color:#dfdfd1;border-radius:13px}.sorting .piece svg{display:block;width:100%;height:100%}.sorting .empty-basket{font-size:22px}.sorting .distribution-pool{background:#fffcf6}@media(max-width:600px){header strong{display:none}.welcome-buttons .primary{font-size:18px;padding:12px 16px}.sorting .sort-target{height:26px;min-height:26px}.sort-target svg{width:26px;height:26px}}
+
+/* Learning garden: decoration never adds fruit or cars to a task. */
+body{background:#c2eee1 url('assets/learning-garden.png') center/cover no-repeat}
+header{background:#fffaf0e8;border-radius:0 0 20px 20px;box-shadow:0 3px 14px #2c655821;margin-bottom:6px}
+.task-head{background:#fffaf0ed;border-radius:18px;padding:3px 8px}
+#welcome{background:#fffaf0e8;border:2px solid #fff9d8;border-radius:28px;padding:20px;box-shadow:0 7px 22px #2e695829}
+#welcome .welcome-art{filter:drop-shadow(0 3px 1px #23495718)}
+.feedback p:not(:empty),#notice:not(:empty){background:#fffaf0ed;border-radius:14px;padding:5px 12px}
+#answers button{background:#fff9e9;box-shadow:0 4px 0 #bea363,0 6px 12px #29534f20;border-color:#ead29a}
+#answers button.correct{background:#d6edcf;border-color:#509063}
+.group{border-color:#fff8d9;box-shadow:0 3px 12px #254e5420}
+.group-label{position:relative;z-index:1;background:#fffaf0ee;color:#234957;padding:2px 12px;border-radius:10px;flex-shrink:0}
+.group.scene-tree{background:#e8f4ce url('assets/counting-tree.svg') center/100% 100% no-repeat;justify-content:flex-start;padding:5px 12px 12px;border-color:#b4d48a}
+.scene-tree .objects{flex:1;align-content:center;max-height:72%;padding:0 3%;isolation:isolate}
+.scene-tree .object{filter:drop-shadow(0 2px 1px #33532625)}
+.group.scene-road,#game[data-theme=toys][data-operation=multiply] .array-row,#game[data-theme=toys][data-operation=divide] .distribution-pool{background:#75818a;border:2px solid #e6dabb;box-shadow:inset 0 3px 0 #b8c2c1,inset 0 -3px 0 #b8c2c1}
+.scene-road .objects{align-content:center;background-image:repeating-linear-gradient(90deg,#ffecad 0 22px,transparent 22px 40px);background-size:100% 3px;background-repeat:no-repeat;background-position:center bottom;padding-bottom:7px}
+.scene-road .object,#game[data-theme=toys] .array-row .object,#game[data-theme=toys] .distribution-pool .piece{filter:drop-shadow(0 2px 1px #182b3d45)}
+#game[data-theme=toys][data-operation=multiply] .array-row{position:relative;background-image:repeating-linear-gradient(90deg,#ffecad 0 22px,transparent 22px 40px);background-size:100% 2px;background-position:center bottom 4px;background-repeat:no-repeat;padding-bottom:5px}
+#game[data-theme=toys][data-operation=divide] .distribution-pool .basket-target{background:#fffaf0ed;align-self:center;color:#234957}
+#game[data-theme=toys][data-operation=divide] .distribution-pool .distribution-items{background-image:repeating-linear-gradient(90deg,#ffecad 0 22px,transparent 22px 40px);background-size:100% 2px;background-repeat:no-repeat;background-position:center bottom;padding-bottom:5px}
+#game[data-theme=fruit][data-operation=multiply] .array-row{background:#e7f2d5eF;border-color:#a6c58e}
+#game[data-theme=fruit][data-operation=divide] .distribution-pool{background:#e7f2d5f2;border-color:#a6c58e}
+.distribution-basket{background:linear-gradient(0deg,#d9af72 0 4px,transparent 4px 100%),repeating-linear-gradient(0deg,#f6dfb4 0 9px,#e6c691 9px 11px);border-color:#c49b62}
+.sorting .distribution-basket{background:#f2f7eaf2;border-color:#acc4ac}
+.sorting .distribution-pool{background:#fffaf0f2}
+.array-label{background:#fffaf0ed;border-radius:12px;margin-bottom:3px}
+@media(max-height:400px){header{margin-bottom:3px}.task-head{padding:1px 5px}#welcome{padding:12px}.group.scene-tree{padding:3px 5px 8px}.group-label{padding:1px 7px}.array-label{margin-bottom:1px}}
+
+/* First redesigned scene: only the arithmetic fruit groups use the garden props. */
+.group.garden-scene{position:relative;container-type:size;background:transparent;border:0;box-shadow:none;padding:0;justify-content:flex-start;gap:0;isolation:isolate}
+.garden-art{position:absolute;height:calc(100% - 24px);aspect-ratio:1;top:24px;left:50%;transform:translateX(-50%);background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:0 0;background-repeat:no-repeat;z-index:-1;pointer-events:none}
+.garden-basket .garden-art{background-position:50% 0}
+.garden-scene .group-label{background:#fff7d9;border:2px solid #edc46f;border-radius:20px;box-shadow:0 2px 0 #cb9a4560;font-size:15px;font-weight:750;padding:2px 14px}
+.garden-scene .objects{position:relative;width:min(100%,calc(100cqh - 24px));max-height:69%;flex:1;display:grid;grid-template-columns:repeat(var(--fruit-cols,3),var(--fruit-size,44px));justify-content:center;align-content:center;align-items:center;gap:4px;padding:4px 0;z-index:1}
+.garden-scene .object{width:var(--fruit-size,44px);height:var(--fruit-size,44px);min-width:40px;min-height:40px;padding:0;background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;border-radius:20%;filter:drop-shadow(0 3px 2px #4f392e30)}
+.garden-scene .object svg{visibility:hidden}
+.garden-scene .object.counted{border-color:#fff7a8;background-color:#fff7a870;box-shadow:0 0 0 2px #318257}
+.garden-mode .task-head{background:#fff9e9f2;border:2px solid #edc46f;box-shadow:0 3px 0 #bd8f4938}
+.garden-mode .operator{color:#fff7d4;text-shadow:0 3px 0 #2c8964;font-size:48px}
+.garden-mode #answers button{border:3px solid #fff9d8;border-radius:22px;background:linear-gradient(#fff390,#ffd45b);box-shadow:0 5px 0 #c8983e,0 8px 12px #3e70562b;color:#28566a}
+.garden-mode #answers button:nth-child(2){background:linear-gradient(#a6edff,#5bcbea);box-shadow:0 5px 0 #388fa9,0 8px 12px #3e70562b}
+.garden-mode #answers button:nth-child(3){background:linear-gradient(#ffcbeb,#f295c6);box-shadow:0 5px 0 #b55f93,0 8px 12px #3e70562b}
+.garden-mode #answers button.correct{background:linear-gradient(#c0f6a4,#82d567);box-shadow:0 5px 0 #4e9851}
+@media(max-height:400px){.garden-scene .group-label{font-size:12px;padding:1px 9px}.garden-art{top:20px;height:calc(100% - 20px)}.garden-mode .operator{font-size:32px}.garden-mode #answers button{border-radius:16px}}
+
+.garden-mode .feedback:has(#feedback:empty){height:0;min-height:0;position:relative}
+.garden-mode .feedback:has(#feedback:empty) #help{position:absolute;left:0;bottom:0;z-index:2}
+.garden-scene .objects{width:min(100%,calc(100cqh + 12px));max-height:calc(100% - 30px)}
+
+.garden-basket .objects{max-height:58%}
+
+/* Keep each complete square sprite inside both the width and height of its field. */
+.garden-scene{--garden-caption:24px;--garden-size:min(100cqw,calc(100cqh - var(--garden-caption)))}
+.garden-art{top:var(--garden-caption);width:var(--garden-size);height:var(--garden-size)}
+.garden-scene .objects{flex:none;width:min(100cqw,max(136px,var(--garden-size)));height:min(calc(100cqh - var(--garden-caption)),max(96px,calc(var(--garden-size)*.72)));max-height:none}
+.garden-basket .objects{height:min(calc(100cqh - var(--garden-caption)),max(48px,calc(var(--garden-size)*.58)))}
+@media(max-height:400px){.garden-scene{--garden-caption:20px}}
+
+.garden-flying-apple{position:fixed;z-index:1000;pointer-events:none;transform-origin:top left;background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;filter:drop-shadow(0 3px 2px #4f392e30)}
+.result-basket .empty{color:#7a522c;background:#fff2c7d9;border-radius:20px;padding:0 12px;justify-self:center}
+#game[data-operation=add].garden-mode #picture{gap:6px}
+#game[data-operation=add].garden-mode .operator{font-size:clamp(22px,3vw,40px)}
+#game[data-operation=add].garden-mode .group-label{max-width:100%;font-size:clamp(11px,1.8vw,15px);padding-left:6px;padding-right:6px}
+@media(max-width:600px){#game[data-operation=add].garden-mode #picture{gap:2px}.garden-mode .operator{min-width:16px}.garden-mode .garden-scene{border-radius:0}}
+
+.harvest-complete[data-operation=add] .garden-tree{flex:.65}
+.harvest-complete[data-operation=add] .result-basket{flex:1.6;max-width:440px}
+.result-basket.harvested .objects{height:min(calc(100cqh - var(--garden-caption)),max(96px,calc(var(--garden-size)*.58)))}
+
+.garden-mode .feedback.success{height:0;min-height:0;position:relative;gap:0}
+.garden-mode .feedback.success #help{position:absolute;left:0;bottom:0;z-index:2}
+.garden-mode .feedback.success #next{position:absolute;right:0;bottom:0;z-index:2}
+.garden-mode .feedback.success #feedback{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:0;background:transparent}
+.garden-mode .object:disabled{opacity:1}
+.garden-mode .object.removed:disabled{opacity:.3}
+
+/* Division destinations match the objects, while sorting keeps its own targets. */
+.distribution-basket.division-road{position:relative;background:linear-gradient(#8dcf73 0 7%,#fff5cf 7% 9%,#75848f 9% 91%,#fff5cf 91% 93%,#8dcf73 93%);border:2px solid #fff4bc;border-bottom:3px solid #64975b;box-shadow:0 3px 0 #46765e50}
+.division-road::before{content:'';position:absolute;left:8px;right:8px;top:50%;height:3px;background:repeating-linear-gradient(90deg,#ffed9a 0 22px,transparent 22px 40px);pointer-events:none}
+.division-road .distribution-items{position:relative;align-content:center;z-index:1}
+.division-road .basket-target,.division-fruit .basket-target{position:relative;align-self:center;z-index:2;background:#fff9e9ec;color:#234957;border-radius:12px;padding:0 8px}
+.division-road .empty-basket{color:#fff3b3;text-shadow:0 1px 2px #314f61}
+.distribution-basket.division-fruit{position:relative;container-type:size;background:transparent;border:0;border-bottom:0;padding:3px 4px;isolation:isolate;align-items:center}
+.division-prop{position:absolute;pointer-events:none;width:min(100cqw,calc(100cqh - 22px));height:min(100cqw,calc(100cqh - 22px));top:22px;left:50%;transform:translateX(-50%);background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:50% 0;background-repeat:no-repeat;z-index:-1}
+.division-fruit .distribution-items{position:relative;z-index:1;align-content:center;width:min(100%,max(90px,calc(100cqh - 22px)));max-height:calc(100% - 24px);padding:2px;flex:1}
+.division-fruit .empty-basket{color:#92662f;background:#fff5d5ba;border-radius:12px;padding:0 5px}
+#game[data-theme=fruit][data-operation=divide] .piece,.fruit-drag{background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #70432b30)}
+#game[data-theme=fruit][data-operation=divide] .piece svg,.fruit-drag svg{visibility:hidden}
+#game[data-theme=fruit][data-operation=divide] .piece.selected{border-color:#fff4ab;background-color:#f6e8ac55}
+
+#game[data-theme=fruit][data-operation=divide] #picture.distribution{grid-template-rows:minmax(40px,.65fr) minmax(64px,1.35fr)}
+.division-prop{top:0;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+
+/* Multiplication: one clearly separated lane or apple row per group. */
+#game[data-operation=multiply] .array-panel{max-width:100%;width:100%}
+#game[data-operation=multiply] .array-label{background:#fff9e9f2;border:2px solid #edc46f;box-shadow:0 2px 0 #c9a55955;border-radius:16px;font-weight:700;padding:2px 10px;flex-shrink:0}
+#game[data-operation=multiply] .array-label button{background:#a9dfd6;color:#285d66;border:2px solid #fff9db;border-radius:12px}
+#game[data-operation=multiply] .array-board{gap:7px}
+#game[data-operation=multiply] .array-row{position:relative;padding:4px 6px;border-radius:18px;border:2px solid #fff4bc;overflow:hidden}
+#game[data-theme=toys][data-operation=multiply] .array-row{background-color:#75848f;background-image:repeating-linear-gradient(90deg,#ffed9a 0 22px,transparent 22px 40px),linear-gradient(#8dcf73 0 7%,#fff5cf 7% 9%,#75848f 9% 91%,#fff5cf 91% 93%,#8dcf73 93%);background-size:100% 3px,100% 100%;background-position:center center,center center;background-repeat:no-repeat;box-shadow:0 3px 0 #46765e50}
+#game[data-theme=fruit][data-operation=multiply] .array-row{background:linear-gradient(#f6ffe9,#d4edb4);border-color:#fff8c7;box-shadow:0 3px 0 #7fbd6855}
+#game[data-operation=multiply] .array-row .object{position:relative;z-index:1;width:var(--array-size,40px);height:var(--array-size,40px);max-height:none;min-width:0;min-height:0;padding:0;aspect-ratio:1}
+#game[data-theme=fruit][data-operation=multiply] .array-row .object{background-image:url('assets/garden-sprites.png');background-size:300% 100%;background-position:100% 0;background-repeat:no-repeat;filter:drop-shadow(0 2px 1px #70432b30)}
+#game[data-theme=fruit][data-operation=multiply] .array-row .object svg{visibility:hidden}
+#game[data-operation=multiply] .feedback:has(#feedback:empty){height:0;min-height:0;position:relative}
+#game[data-operation=multiply] .feedback:has(#feedback:empty) #help{position:absolute;left:0;bottom:0;z-index:2}
+@media(max-height:400px){#game[data-operation=multiply] .array-label{font-size:13px;padding:0 5px;min-height:26px}#game[data-operation=multiply] .array-board{gap:3px}#game[data-operation=multiply] .array-row{padding:1px 3px;border-width:1px;border-radius:10px}}
+
+#game[data-operation=multiply] .array-board.many-rows{gap:3px}
+#game[data-operation=multiply] .many-rows .array-row{padding:0 5px;border-width:1px;border-radius:10px}
+#game[data-operation=multiply] .many-rows .object{border-width:1px;border-radius:20%}
+
+/* Large toy-like sorting badges: the learning attribute stays the only cue. */
+#picture.sorting{grid-template-rows:minmax(44px,.85fr) minmax(100px,1.15fr)}
+.sorting .distribution-basket{background:linear-gradient(#fffdf1f5,#eef6ddf5);border:3px solid #fff8cc;border-bottom:5px solid #c8b47d;border-radius:24px;padding:6px;gap:5px;box-shadow:0 3px 0 #638d6940}
+.sorting .sort-target{width:clamp(54px,18vh,160px);height:clamp(54px,18vh,160px);min-width:clamp(54px,18vh,160px);min-height:clamp(54px,18vh,160px);padding:4px;align-self:center;flex-shrink:0;display:grid;place-items:center;background:linear-gradient(#fffef8,#fff0c8);border:2px solid #fff;border-radius:24%;box-shadow:0 4px 0 #d9b66d,0 6px 10px #456d5e22}
+.sorting .sort-target svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%}
+.sorting .distribution-items{align-content:center;position:relative}
+.sorting .distribution-basket .empty-basket{display:none}
+.sorting .distribution-pool{background:#fffcf1ec;border:2px dashed #9bc889;border-radius:24px}
+.sorting .piece{background:linear-gradient(#fffef8,#fff2d6);border:2px solid #ffe6aa;box-shadow:0 3px 0 #cfb88750;border-radius:18px}
+.sorting .piece.selected{border-color:#3a9a83;background:#e9f8d7;box-shadow:0 0 0 2px #3a9a8350}
+.sorting .distribution-basket.drop-hover{outline:3px solid #33847b;background:#dbf3c7}
+@media(max-height:400px){#game[data-theme=learning] .task-head p{display:none}#picture.sorting{grid-template-rows:minmax(40px,.8fr) minmax(96px,1.2fr);gap:5px}.sorting .distribution-basket{padding:3px;border-width:2px;border-bottom-width:3px;border-radius:16px;gap:2px}.sorting .sort-target{width:54px;height:54px;min-width:54px;min-height:54px;padding:3px;border-radius:14px}.sorting .piece{border-radius:11px}}
+
+.sorting .distribution-basket{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+.sorting .distribution-basket .sort-target{grid-column:1;justify-self:center}
+.sorting .distribution-basket .distribution-items{grid-column:2;width:100%;height:100%;min-height:0;align-content:center}
+@media(max-height:400px){.sorting .distribution-basket{gap:4px}}
+
+.sorting .sort-target:disabled,.sorting .piece:disabled{opacity:1}
+@media(max-height:400px){.sorting .sort-target{width:64px;height:64px;min-width:64px;min-height:64px}}

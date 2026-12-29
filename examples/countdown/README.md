@@ -1,5 +1,10 @@
 # Wie lange noch?
 
+## Version 1.2.0
+
+Aktualisierte Hauptmenü- und Katalogzuordnung im Manifest.
+
+
 ## 1.2.0-beta.6: Wiedergabestatus vom Drehregler anzeigen
 
 Bei geöffnetem Türchen wird der aktuelle Box-Wiedergabestatus einmal pro
@@ -392,3 +397,13 @@ Ab dem 1. Dezember steht der Adventskalender des aktuellen Kalenderjahres vor de
 ### Alle Türchen zurücksetzen
 
 In der Adventskalender-Verwaltung **Alle Türchen zurücksetzen** wählen, bestätigen und speichern. Danach die App auf der Box neu öffnen. Nur der Merkstand dieses Kalenders wird zurückgesetzt; Bilder, Zuordnungen und andere Kalender bleiben erhalten. Das Datum gilt weiterhin: bereits freigegebene Tage lassen sich erneut öffnen. Die Rücksetzung wird nur einmal angewendet.
+
+
+## Abgleich vom 14. Dezember 2026
+
+Der öffentliche SDK-Stand ist unverändert. Die Auswahl indizierter lokaler/NAS-Hörspiele
+ist in dieser App bereits enthalten. Admin-Auswahl benötigt `admin.library.read`,
+der Start `media-library-control`, die Statusanzeige `playback` und bewusste
+Wiedergabetasten `playback-control`. Der neue Box-Testkanal 1.1.2-test.1 verschärft
+App-, Galerie- und Dateiprüfungen; Bilder und Hörspielzuordnung müssen deshalb
+zusätzlich auf dem Gerät geprüft werden. Keine neue SDK-Methode ist dafür veröffentlicht.

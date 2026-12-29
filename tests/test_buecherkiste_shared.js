@@ -49,6 +49,7 @@ function setup(mode='ok'){
  // Expose lexical app functions only in this test VM, without changing shipped code.
  const exposed=source.replace(/\}\)\(\);\s*$/,`;globalThis.app={loadShelf,loadSharedShelf,scanPages,open,show,turn,validSharedInfo,sharedImage,releaseCovers,releasePage,renderShelf,splitSpeechText,bookSpeech,bookInfo,pageFiles,bookTexts,sharedBooks,readCover:(entry,button)=>readCoverAloud(entry,button,coverRender),get entries(){return shelfEntries},get current(){return current}};})();`);
  if(mode==='library')context.window.BookLibraryUI={create(options){context.window.libraryOptions=options;context.window.audioState={linked:false,mode:null};context.window.audioSelections=[];return {refresh(){},cancel(){},interrupt(){},get readerState(){return context.window.audioState},selectMode(mode){context.window.audioSelections.push(mode)}}}};
+ vm.runInNewContext(fs.readFileSync(path.join(appRoot,'recorded-speech.js'),'utf8'),context);
  vm.runInNewContext(exposed,context);
  return {...context,app:context.app,get,calls,urls,revoked,events,spoken,stopped,prepared};
 }
@@ -287,7 +288,7 @@ test('waiting for playback completion pauses the chunk queue; stop cancels later
   h.spoken.push(text);
   return new Promise(resolve=>{complete=resolve});
  };
- const reading=h.get('read-book').onclick();
+ h.app.bookSpeech['smb:ole']=['Seite eins','Seite zwei'];const reading=h.get('read-book').onclick();
  await tick();await tick();
  assert.equal(h.spoken.length,1);
  await tick();
@@ -397,4 +398,39 @@ test('stopping during pending pre-rendering cannot start audio after preparation
  finishPreparation({queued:true});
  await reading;await tick();
  assert.equal(h.spoken.length,0);
+});
+
+
+test('assigned page recordings play without TTS and continuous mode waits for completion',async()=>{
+ const h=setup('smb-speech');await tick();await tick();const sdk=h.window.MuPiBoxSDK,played=[];let finish;sdk.tts.speak=()=>new Promise(()=>{});h.app.bookSpeech['smb:ole']=['Seite eins','Seite zwei'];
+ sdk.supports=async method=>method==='audio.recording.play';sdk.recording={play:async path=>{played.push(path);return {ended:new Promise(r=>finish=r),stop:async()=>finish('stopped')}}};
+ h.app.bookInfo['smb:ole'].pageRecordings={'images/01.jpg':{path:'audio/page-1.ogg'}};
+ await h.app.open('smb:ole');await tick();await tick();
+ h.app.bookSpeech['smb:ole']=['Seite eins','Seite zwei'];const reading=h.get('read-book').onclick();await tick();await tick();
+ assert.deepEqual(played,['books/ole/audio/page-1.ogg']);assert.equal(h.spoken.length,0);assert.equal(h.app.current,1);
+ finish('completed');await reading;await tick();await tick();assert.equal(h.app.current,2);
+ h.get('back').onclick();await tick();
+});
+test('turning a recorded page stops only its scoped handle; stopped playback never advances',async()=>{
+ const h=setup('smb-speech');await tick();await tick();let finish,stops=0;h.window.MuPiBoxSDK.tts.speak=()=>new Promise(()=>{});
+ h.window.MuPiBoxSDK.supports=async()=>true;h.window.MuPiBoxSDK.recording={play:async()=>({ended:new Promise(r=>finish=r),stop:async()=>{stops++;finish('stopped')}})};
+ h.app.bookInfo['smb:ole'].pageRecordings={'images/01.jpg':{path:'audio/page-1.webm'}};
+ await h.app.open('smb:ole');await tick();await tick();const run=h.get('read-turn').onclick();await tick();h.app.turn(1);await run;await tick();
+ assert.equal(stops,1);assert.equal(h.app.current,2);h.get('back').onclick();
+});
+test('recording metadata cannot escape its book folder or fall back silently to TTS',async()=>{
+ const h=setup('smb-speech');await tick();await tick();const paths=[];
+ h.window.MuPiBoxSDK.supports=async()=>false;h.window.MuPiBoxSDK.recording={play:async p=>paths.push(p)};
+ h.app.bookInfo['smb:ole'].pageRecordings={'images/01.jpg':{path:'audio/valid.ogg'}};
+ await h.app.open('smb:ole');await tick();await tick();assert.equal(h.get('speech-controls').hidden,true);
+ await h.get('read-aloud').onclick();assert.equal(paths.length,0);assert.equal(h.spoken.length,0);
+ h.app.bookInfo['smb:ole'].pageRecordings['images/01.jpg'].path='../../other/audio/a.ogg';
+ await h.get('read-aloud').onclick();assert.equal(paths.length,0);
+});
+
+test('a recorded page is readable even when host TTS is disabled',async()=>{
+ const h=setup('smb-speech');await tick();await tick();const sdk=h.window.MuPiBoxSDK,paths=[];
+ sdk.tts.status=async()=>({available:false});sdk.supports=async()=>true;sdk.recording={play:async path=>{paths.push(path);return {ended:Promise.resolve('completed'),stop:async()=>{}}}};
+ h.app.bookInfo['smb:ole'].pageRecordings={'images/01.jpg':{path:'audio/mama.ogg'}};
+ await h.app.open('smb:ole');await tick();await tick();assert.equal(h.get('speech-controls').hidden,false);await h.get('read-aloud').onclick();assert.deepEqual(paths,['books/ole/audio/mama.ogg']);assert.equal(h.spoken.length,0);
 });
