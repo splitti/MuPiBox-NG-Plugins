@@ -77,7 +77,13 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn("community.mupi-weather", [e["id"] for e in feeds["apps"]["apps"]])
 
     def test_new_apps_are_enrolled_without_putting_timers_in_legacy_feeds(self):
-        candidates={row[0]:row for row in pub.plan(self.feeds())}
+        feeds=self.feeds()
+        # Plan them as new again, also after they have been published.
+        fresh={pub.load(ROOT/"examples"/slug/"manifest.json")["id"]
+               for slug in ('mupi-escape','mupi-mathe-mission','mupi-rechenspass','mupi-party','mupi-wochenplan')}
+        for feed in feeds.values():
+            feed["apps"]=[entry for entry in feed["apps"] if entry["id"] not in fresh]
+        candidates={row[0]:row for row in pub.plan(feeds)}
         for slug in ['mupi-escape','mupi-mathe-mission','mupi-rechenspass']:
             self.assertIn(slug,candidates)
             self.assertEqual(candidates[slug][3],'apps')
