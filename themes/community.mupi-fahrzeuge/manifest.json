@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-fahrzeuge",
+  "name": "Fahrzeuge",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Baustelle und Straße: Asphalt, Warnbake, Mittelstreifen, Bagger, Walze, Kipper, Kranausleger, Ampel, Warnschild, Absperrung, Rennwagen Nr. 7, Leitkegel.",
+  "license": "MIT, Copyright MuPiBox.de; Baloo 2: OFL-1.1",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

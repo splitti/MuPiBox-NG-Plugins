@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-dinoland",
+  "name": "Dinoland",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Urzeit-Dschungel: Vulkan mit Lava und Rauch, Palmen, Sandboden, Langhals-Dino, T-Rex, Nest mit Eiern, Farne, Fußspuren.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

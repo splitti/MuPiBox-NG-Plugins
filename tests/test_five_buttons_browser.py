@@ -71,6 +71,13 @@ await wait(()=>el('board').children.length===5&&!el('board').children[0].disable
 assert(calls.length===0,'opening starts playback');
 const buttons=[...el('board').children],boxes=buttons.map(b=>b.getBoundingClientRect());
 assert(boxes.every(b=>b.width>=52&&b.height>=52&&b.left>=0&&b.top>=0&&b.right<=innerWidth&&b.bottom<=innerHeight),'touch target outside screen');
+assert(getComputedStyle(document.documentElement).touchAction==='none','root allows pinch zoom');
+for(const target of [document.body,el('exit'),...el('board').children])assert(getComputedStyle(target).touchAction==='none','touch surface allows zoom');
+assert(document.querySelector('meta[name="viewport"]').content.includes('user-scalable=no'),'viewport allows zoom');
+for(const type of ['gesturestart','gesturechange','gestureend','contextmenu','dblclick']){const event=new Event(type,{bubbles:true,cancelable:true});el('exit').dispatchEvent(event);assert(event.defaultPrevented,type+' not blocked');}
+const touch=new Event('touchmove',{bubbles:true,cancelable:true});Object.defineProperty(touch,'touches',{value:[{},{}]});document.body.dispatchEvent(touch);assert(touch.defaultPrevented,'pinch not blocked');
+const tap=new Event('touchstart',{bubbles:true,cancelable:true});Object.defineProperty(tap,'touches',{value:[{}]});el('board').children[0].dispatchEvent(tap);assert(!tap.defaultPrevented,'ordinary tap blocked');
+
 assert(Math.abs(boxes[0].y-boxes[2].y)<2&&boxes[3].y>boxes[0].y+50&&boxes[3].x>boxes[0].x&&boxes[4].x<boxes[2].x,'3+2 layout incorrect');
 for(const button of buttons)await click(button);
 assert(calls.join(',')==='previous,play_pause,next,volume_down,volume_up','wrong command mapping');

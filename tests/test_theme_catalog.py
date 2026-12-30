@@ -15,7 +15,7 @@ class ThemeCatalogTests(unittest.TestCase):
         ids = set()
         manifests = {
             json.loads(p.read_text())['id']: json.loads(p.read_text())
-            for p in (ROOT/'examples/themes').glob('*/manifest.json')
+            for folder in ('examples/themes','themes') for p in (ROOT/folder).glob('*/manifest.json')
         }
         for entry in catalog['themes']:
             self.assertEqual(set(entry), {

@@ -76,6 +76,7 @@
           "audiobookshelf",
           "tidal",
           "weather",
+          "football",
           "timers",
           "device-status",
           "playback",
@@ -88,7 +89,7 @@
           "photo-import"
         ]
       },
-      "maxItems": 23
+      "maxItems": 24
     },
     "networkHosts": {
       "type": "array",

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-weltraum",
+  "name": "Weltraum",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Raketenbasis auf dem Mond: Sterne, Ringplanet, Mars, Satellit, Mondboden mit Kratern, Rakete auf Startrampe, Astronautenhelm, Fahne, Fußspuren.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

@@ -352,3 +352,17 @@ Die Werte in components.home.card ermöglichen die gezielte Cover-Anpassung:
 | coverInset | 0–16 | Abstand zum Kartenrand in logischen Pixeln |
 
 Der Radius jeder Ecke bleibt unter visuals.home.card.topLeft, topRight, bottomRight und bottomLeft einstellbar. Die Bildmaske folgt auch unteren Radien, wenn diese bis in die Coverfläche reichen. Für die native Maskierung wird Qt5Compat.GraphicalEffects optional benötigt; ohne dieses Modul bleibt das UI lauffähig, aber die Spezialmaske kann fehlen.
+
+## 18. Maskottchen, Cover-Platzhalter und Nachtvariante
+
+`assets` kennt neben `background`, `font` und `splash` die Bilder `coverPlaceholder`, `mascotAwake` und
+`mascotSleeping`. Der optionale Block `night` wechselt zwischen zwei Uhrzeiten auf eine zweite Palette und
+eigene Bilder:
+
+```json
+"night": {"from": "18:00", "until": "07:00", "duringQuietTime": true,
+          "tokens": {"bg": "#241E3D", "light": false},
+          "assets": {"background": "assets/nacht.jpg"}}
+```
+
+In `night.tokens` sind nur Farbwerte und `light` erlaubt.

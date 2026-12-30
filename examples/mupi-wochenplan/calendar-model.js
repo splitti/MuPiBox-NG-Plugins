@@ -1,0 +1,15 @@
+/* Local calendar dates and bounded recurring appointments. MIT. */
+(()=>{'use strict';
+ const pad=n=>String(n).padStart(2,'0');
+ const dateKey=date=>date.getFullYear()+'-'+pad(date.getMonth()+1)+'-'+pad(date.getDate());
+ function parse(value){if(typeof value!=='string'||!/^20\d{2}-\d{2}-\d{2}$/.test(value))return null;const [y,m,d]=value.split('-').map(Number),date=new Date(y,m-1,d,12);return dateKey(date)===value?date:null;}
+ const weekday=value=>{const d=parse(value);return d?(d.getDay()+6)%7:-1;};
+ function addDays(value,n){const d=parse(value);if(!d)return '';d.setDate(d.getDate()+n);return dateKey(d);}
+ function weekDate(day,now=new Date()){return addDays(dateKey(now),day-(now.getDay()+6)%7);}
+ function normalize(raw,magnets){if(raw===undefined)return [];if(!Array.isArray(raw)||raw.length>128)throw Error('Der Kalender erlaubt höchstens 128 Termine.');const ids=new Set(),known=new Set(magnets.map(v=>v.id));return raw.map(item=>{if(!item||typeof item.id!=='string'||!/^[A-Za-z0-9-]{1,80}$/.test(item.id)||ids.has(item.id)||!parse(item.date)||!['once','weekly'].includes(item.repeat)||typeof item.magnet!=='string'||typeof item.time!=='string'||!(item.time===''||/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time))||item.title!==undefined&&(typeof item.title!=='string'||item.title.length>60)||item.reminderMinutes!==undefined&&(!Number.isInteger(item.reminderMinutes)||item.reminderMinutes<0||item.reminderMinutes>120))throw Error('Ungültiger Kalendertermin. Der gespeicherte Plan wurde nicht überschrieben.');ids.add(item.id);return {id:item.id,magnet:item.magnet,date:item.date,repeat:item.repeat,time:item.time,...(item.title?.trim()?{title:item.title.trim()}:{}),...(item.alarm===true&&item.time?{alarm:true}:{}),...(item.reminderMinutes>0?{reminderMinutes:item.reminderMinutes}:{})};}).filter(item=>known.has(item.magnet));}
+ function matches(item,date){return Boolean(parse(date))&&(item.date===date||item.repeat==='weekly'&&date>=item.date&&weekday(date)===weekday(item.date));}
+ const onDate=(events,date)=>events.filter(e=>matches(e,date)).map(e=>({...e,calendar:true,occurrenceDate:date}));
+ const signature=e=>'calendar|'+e.id+'|'+e.date+'|'+e.repeat+'|'+e.time+'|'+(e.reminderMinutes||0)+'|'+e.magnet;
+ function next(item,now=Date.now()){if(!parse(item.date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time))return null;let date=item.date;const today=dateKey(new Date(now));if(item.repeat==='weekly'&&date<today)date=addDays(today,(weekday(item.date)-weekday(today)+7)%7);const [h,m]=item.time.split(':').map(Number);let d=parse(date);d.setHours(h,m,0,0);const lead=(item.reminderMinutes||0)*60000;if(d.getTime()-lead<now+5000){if(item.repeat!=='weekly')return null;date=addDays(date,7);d=parse(date);d.setHours(h,m,0,0);}return {date,due:d.getTime()-lead,appointmentDue:d.getTime()};}
+ const api={dateKey,parse,weekday,addDays,weekDate,normalize,matches,onDate,signature,next};if(typeof module!=='undefined')module.exports=api;if(typeof window!=='undefined')window.WeekCalendarModel=api;
+})();

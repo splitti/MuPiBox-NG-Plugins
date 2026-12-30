@@ -10,6 +10,486 @@
       "releaseTag": "v0.1.0-preview.61",
       "asset": "sternenreise.mupitheme",
       "sha256": "6a9666e7cb53d891ad88ce4a4aa6ac9716ebbb68153a5a4642e28e6d59997eca"
+    },
+    {
+      "id": "community.mupi-axolotl",
+      "name": "Axolotl",
+      "description": "Farbthema „Axolotl“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-axolotl.mupitheme",
+      "sha256": "4920e320a5cec27b98e494a57f4141273b050c2bfc781e50e8794d07cdadb55d"
+    },
+    {
+      "id": "community.mupi-ballett",
+      "name": "Ballettbühne",
+      "description": "Bühne am Abend: roter Samtvorhang links und rechts, Volant mit Goldkante oben, Scheinwerferkegel, Holzbühne mit Lichtpunkten, Ballerina in der Lücke zwischen Karte 2 und 3, Ballettschuhe, Rosenstrauß, Krönchen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-ballett.mupitheme",
+      "sha256": "f7434b6382c2de1e4b7ab4f78029eb00a9a7a152e063ccd8edd22aa43a772c46"
+    },
+    {
+      "id": "community.mupi-bastelpapier",
+      "name": "Bastelpapier",
+      "description": "Tonpapier-Collage: Packpapier-Grund, Papierhügel mit Stichlinien, Papiersonne und -wolke, Konfetti, Papierbäumchen, Papierblumen, Papierboot, Schmetterlinge. Karten leicht schief mit Papierschatten.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-bastelpapier.mupitheme",
+      "sha256": "d9ccaae9a73ced1c47c60c1198620924afbfbb19f8beae5b190e3da5bafbee98"
+    },
+    {
+      "id": "community.mupi-blue",
+      "name": "Blue",
+      "description": "Farbthema „Blue“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-blue.mupitheme",
+      "sha256": "bc71c3d3abb8d4f1a3dc90464e80c4c9d3504c6e237f67ceb562ffe98ebebc1c"
+    },
+    {
+      "id": "community.mupi-buecherregal",
+      "name": "Bücherregal",
+      "description": "Leseecke aus Nussholz: Wandbretter, Wimpelkette, Regalbrett unter den Namen, Bücherfach mit bunten Buchrücken, Buchstapel, Globus, Zimmerpflanze.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-buecherregal.mupitheme",
+      "sha256": "fcb3fffb2f98a9000c955f747037713d5fe34d977facef17bbd7686f066582b7"
+    },
+    {
+      "id": "community.mupi-chocolate",
+      "name": "Chocolate",
+      "description": "Farbthema „Chocolate“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-chocolate.mupitheme",
+      "sha256": "09766b10932c0009f438e86f8673ecfc0e8e6b066476240571da1234909f95d6"
+    },
+    {
+      "id": "community.mupi-cinema",
+      "name": "Cinema",
+      "description": "Farbthema „Cinema“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-cinema.mupitheme",
+      "sha256": "d701342d57f826f06ee77199e7f11807b3500631ebff03487b187e729a953380"
+    },
+    {
+      "id": "community.mupi-danger",
+      "name": "Danger",
+      "description": "Farbthema „Danger“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-danger.mupitheme",
+      "sha256": "2e3d11f73d3ef1520bcee9066c8c7a61ac59ac6f708b29d6f1d323d6a82a70b3"
+    },
+    {
+      "id": "community.mupi-dark",
+      "name": "Dark",
+      "description": "Farbthema „Dark“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-dark.mupitheme",
+      "sha256": "1cb53b1fc08106b80436b7d241b6e4dff58f8bee37165f8b3ad0ebc2ff1c900c"
+    },
+    {
+      "id": "community.mupi-darkred",
+      "name": "Darkred",
+      "description": "Farbthema „Darkred“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-darkred.mupitheme",
+      "sha256": "ad2c7b04768eb2fca81f544fb2d8eee50e4d26e0334eae167ceb79f87411bbb3"
+    },
+    {
+      "id": "community.mupi-deepblue",
+      "name": "Deepblue",
+      "description": "Farbthema „Deepblue“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-deepblue.mupitheme",
+      "sha256": "67b58cff98986d9c5a2018603141791e68e5d715b0a12872ea290bd9c35d8578"
+    },
+    {
+      "id": "community.mupi-dinoland",
+      "name": "Dinoland",
+      "description": "Urzeit-Dschungel: Vulkan mit Lava und Rauch, Palmen, Sandboden, Langhals-Dino, T-Rex, Nest mit Eiern, Farne, Fußspuren.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-dinoland.mupitheme",
+      "sha256": "bad40af924a0af25cecc04c1cbeb73c612be868d371e41cc6d18c58ea8f6ab9a"
+    },
+    {
+      "id": "community.mupi-einhorn",
+      "name": "Einhorn",
+      "description": "Flieder-Himmel über Mintwiese: großes Einhorn (schaut zwischen den ersten beiden Karten hervor), Regenbogen auf Wolken rechts, Luftballons, Blumen, Schmetterlinge, Herzen, Sterne.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-einhorn.mupitheme",
+      "sha256": "c6cc007cbe57ce0963995768bee0f801c3a02898002d8af991321eb4e32b29e0"
+    },
+    {
+      "id": "community.mupi-eisenbahn",
+      "name": "Eisenbahn",
+      "description": "Grüne Hügel mit Tunnel, Gleis mit Holzschwellen am unteren Rand, grüne Dampflok mit zwei bunten Waggons und Dampfwolken, Signal in der Lücke zwischen Karte 2 und 3, Bäume, Blumen, Wolken.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-eisenbahn.mupitheme",
+      "sha256": "591f57693ca4d67441050bd673c3f62905647734ee309d1d7707893ca1707c39"
+    },
+    {
+      "id": "community.mupi-eiswelt",
+      "name": "Pinguin-Eiswelt",
+      "description": "Eislandschaft: blasse Sonne, Schneeflocken, Eisberge, zwei Eiszapfen-Spitzen in den Kartenlücken, Iglu, drei Pinguine, Eisloch, Robbe, Schneefeld.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-eiswelt.mupitheme",
+      "sha256": "5f610e4331c5f743f863bb2fbc8320a67846bbf9ae5b46ede17de5b7d1629104"
+    },
+    {
+      "id": "community.mupi-fahrzeuge",
+      "name": "Fahrzeuge",
+      "description": "Baustelle und Straße: Asphalt, Warnbake, Mittelstreifen, Bagger, Walze, Kipper, Kranausleger, Ampel, Warnschild, Absperrung, Rennwagen Nr. 7, Leitkegel.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-fahrzeuge.mupitheme",
+      "sha256": "31b9f85a8f74e43d301553269ecb6bce513468cd06bdf41e3b087d9395d180b1"
+    },
+    {
+      "id": "community.mupi-feenschloss",
+      "name": "Feenschloss",
+      "description": "Schloss bei Nacht: Sterne, leuchtender Halbmond, Schloss-Silhouetten mit leuchtenden Fenstern, leuchtende Pilze, Feen, Laternen, Glühwürmchen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-feenschloss.mupitheme",
+      "sha256": "b16d85f87f6e03d8ded36f2d028f6a5907f24358892e97abd5792331dae05d0b"
+    },
+    {
+      "id": "community.mupi-feuerwehr",
+      "name": "Feuerwehr",
+      "description": "Feuerwache mit zwei Toren und Glocke, Löschfahrzeug mit Leiter, Hydrant, Leiter in der Lücke zwischen Karte 1 und 2, Straße mit Mittelstreifen, Helm und Leitkegel, Wolken.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-feuerwehr.mupitheme",
+      "sha256": "83fa66d2734b31db390e0f3b9001e2786c21f9c545a713b9e2ea3076e3a956b3"
+    },
+    {
+      "id": "community.mupi-fussball",
+      "name": "Fußball",
+      "description": "Stadion bei Flutlicht: Rasen mit Mähstreifen, Spielfeldlinien, Tore an beiden Rändern, Eckfahnen, Flutlichter, Fußbälle, Pokal, Hütchen, Anzeigetafel „2 : 1“.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-fussball.mupitheme",
+      "sha256": "452b32d782869772ecbf6202a08e1594f2ffe2bc1ace2b7fcd05301e14b1df20"
+    },
+    {
+      "id": "community.mupi-green",
+      "name": "Green",
+      "description": "Farbthema „Green“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-green.mupitheme",
+      "sha256": "b7860bcda28a30a86e399be5fdc0314134df79c9faeda1375f23e7a164a1e367"
+    },
+    {
+      "id": "community.mupi-heldenstadt",
+      "name": "Heldenstadt",
+      "description": "Stadt bei Nacht: Sterne, Mondsichel, Suchscheinwerfer-Kegel, Hochhäuser mit leuchtenden Fenstern (zwei schmale Türme in den Kartenlücken mit Antennen-Lichtern), Straße, Held fliegt am Himmel, Blitz-Symbol, Heldenwagen, Stern-Umhang.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-heldenstadt.mupitheme",
+      "sha256": "c93f4c59c86406d00b4438a8278e56798c44cefec59812c637ad1a4a74e2adc9"
+    },
+    {
+      "id": "community.mupi-kaetzchen",
+      "name": "Kätzchenzimmer",
+      "description": "Gemütliches Zimmer: Fenster mit Vorhang und Sonne, Rautentapete, Holzboden, blauer Teppich, Kratzbaum mit Wollball in der Lücke zwischen Karte 1 und 2, Wollknäuel, Katzenkorb mit schlafendem Kätzchen, Napf, Spielmaus.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-kaetzchen.mupitheme",
+      "sha256": "666b86781442181b440e79a856a49ac17b0227b666ffce2d1a4d12c866c3d908"
+    },
+    {
+      "id": "community.mupi-kassettenrekorder",
+      "name": "Kassettenrekorder",
+      "description": "70er-Stereoanlage: Holzmaserung, loses Tonband oben, Musiknoten, Gerätefront mit Farbstreifen, zwei Lautsprecher, Pegelanzeigen, Bandzählwerk, Kassetten. Eckige Tasten im Player.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-kassettenrekorder.mupitheme",
+      "sha256": "e376b3165ebe73b3567088fd6bdbf4a3f98d4ef61a75581146565f1143c3b1db"
+    },
+    {
+      "id": "community.mupi-kuschelmond",
+      "name": "Kuschelmond",
+      "description": "Abendhimmel in Pflaume/Indigo mit Sternen, Halbmond, Sternschnuppe, schlafendes Dorf mit leuchtenden Fenstern, Bäume, Eule auf dem Ast, Schäfchen, Glühwürmchen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-kuschelmond.mupitheme",
+      "sha256": "10af051962ed3c9dd81a70c8305eb8ea5ddb62c902124d7392baa0cad39cc6bb"
+    },
+    {
+      "id": "community.mupi-light",
+      "name": "Light",
+      "description": "Farbthema „Light“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-light.mupitheme",
+      "sha256": "738fec691b76d71ccc9f5b159b9e4ca0983376296d82bc7ea19a103c1f08d93c"
+    },
+    {
+      "id": "community.mupi-meerjungfrau",
+      "name": "Meerjungfrau-Lagune",
+      "description": "Helle Lagune: Lichtwellen oben, Luftblasen, bunte Fische, zwei Seegrashalme in den Kartenlücken, Sandboden, rosa Koralle, offene Muschel mit Perle, Seestern, Muschel.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-meerjungfrau.mupitheme",
+      "sha256": "5a804039a6bc9c893531101ebc6f291ca9b84fc8567d21ccaab7b5fb1738202e"
+    },
+    {
+      "id": "community.mupi-mint",
+      "name": "Mint",
+      "description": "Farbthema „Mint“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-mint.mupitheme",
+      "sha256": "d2933af4abbca76cc69407751c01cd360a19164a6b77f93185d324a420ec21ea"
+    },
+    {
+      "id": "community.mupi-moosnest",
+      "name": "Moosnest",
+      "description": "Waldboden in der Dämmerung: Tannenreihe hinten, große Tannen an den Rändern, Farne, Bäumchen, Fliegen- und Steinpilze, Eicheln, Haselnüsse, Glühwürmchen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-moosnest.mupitheme",
+      "sha256": "f87c37399e7a7eaf0250a3e1778ce986a296e298e0126da9d80b8070c3913ed5"
+    },
+    {
+      "id": "community.mupi-orange",
+      "name": "Orange",
+      "description": "Farbthema „Orange“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-orange.mupitheme",
+      "sha256": "9e484cd82c8f6a466776871fc3965de683f4532563e618ec711196c67d957f65"
+    },
+    {
+      "id": "community.mupi-pferdehof",
+      "name": "Pferdehof",
+      "description": "Pastell-Koppel: Flieder-Himmel mit Sonne und Wolken, weißer Stall mit rosa Dach, großes braunes Pferd hinter dem Zaun (schaut zwischen 2. und 3. Karte hervor), kleine Stute mit Fohlen, Heuballen, Hufeisen, Herz, Blumen, Schmetterlinge.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-pferdehof.mupitheme",
+      "sha256": "c454c00945b68f9827a9f5a49e076e6d7744f89142bb9be76e89f6e0de3e5926"
+    },
+    {
+      "id": "community.mupi-pink",
+      "name": "Pink",
+      "description": "Farbthema „Pink“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-pink.mupitheme",
+      "sha256": "bb57dad3a9f88eee25c3770724872e976f84be2ba628cee70dde69112be41797"
+    },
+    {
+      "id": "community.mupi-piratenbucht",
+      "name": "Piratenbucht",
+      "description": "Karibik-Bucht: Sonne, Wolken, Meer mit Wellen, Piratenschiff, Sandstrand, Palme, Schatzkiste, Anker, Seesterne, Muschel, Flaschenpost.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-piratenbucht.mupitheme",
+      "sha256": "dfa26aabb6521c7021b530694a09477706c90dc8b89fce11ff43acf695c5bb85"
+    },
+    {
+      "id": "community.mupi-prinzessin",
+      "name": "Prinzessin",
+      "description": "Rosa Märchenland: zwei Schlösser, Wimpelkette, Krönchen, Kürbiskutsche, Rosen, Herzen, Glitzer. Goldene Ringe um die runden Bilder.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-prinzessin.mupitheme",
+      "sha256": "ad6f9b503bdd96dd7325f54eac4f7bf35486b8b1116fe9264d4ba7d5ec968cca"
+    },
+    {
+      "id": "community.mupi-purple",
+      "name": "Purple",
+      "description": "Farbthema „Purple“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-purple.mupitheme",
+      "sha256": "56fa83959dca4d234a240de31bb2dd07d51740400a989c22c2654a4e34bd1488"
+    },
+    {
+      "id": "community.mupi-red",
+      "name": "Red",
+      "description": "Farbthema „Red“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-red.mupitheme",
+      "sha256": "f2b73e3a9e78e0ee0ba93caffa8a07881a9251c794cd084a7f68ee265df593e8"
+    },
+    {
+      "id": "community.mupi-ritterburg",
+      "name": "Ritterburg",
+      "description": "Burg bei Tag: zwei Türme mit Fahnen in den Lücken zwischen den Karten, Burgmauer mit Zinnen und Holztor, grüne Hügel, Wappenschilde, Schwert, Krone, Blümchen, Wolken.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-ritterburg.mupitheme",
+      "sha256": "6b0eb837612021ef1168b4fd99dc7d14d5e48c91525b09cdd26bb16856330111"
+    },
+    {
+      "id": "community.mupi-roboter",
+      "name": "Roboterwerkstatt",
+      "description": "Werkstatt in Petrol: Rasterwand, Zahnräder, Greifarm in der Lücke zwischen Karte 1 und 2, Zahnradpaar, kleiner Roboter auf Rädern, Messgerät mit Kurve, Schraubenschlüssel, Förderband mit Warnstreifen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-roboter.mupitheme",
+      "sha256": "3485ef1472bf83dcb2230e87310177dac7f3baa9ca1d38d7f392e61d5201c37c"
+    },
+    {
+      "id": "community.mupi-safari",
+      "name": "Safari",
+      "description": "Savanne am Nachmittag: warme Sonne, Vögel, Sandhügel, zwei Akazien, Giraffe mit langem Hals in der Lücke zwischen Karte 1 und 2, Elefant, Zebra, Grasbüschel.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-safari.mupitheme",
+      "sha256": "b3c7e793deaf20b733076262790b656ef6884b19e57f23504529b4496e4e1ca4"
+    },
+    {
+      "id": "community.mupi-schmetterlinge",
+      "name": "Schmetterlingsgarten",
+      "description": "Sommergarten: Sonne, bunte Schmetterlinge, grüne Hügel, zwei hohe Blumen in den Kartenlücken, Rosenbogen aus Gitter, kleine Blumen, Marienkäfer, Blatt.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-schmetterlinge.mupitheme",
+      "sha256": "9a6b734a931812b5680f839a24eadc2b5747db40eb7513e5e362f6580655d996"
+    },
+    {
+      "id": "community.mupi-sonnenhof",
+      "name": "Sonnenhof",
+      "description": "Sommertag auf dem Bauernhof: Sonne, Wolken, rote Scheune mit weißem Zaun, Apfelbaum, Heuballen, Sonnenblumen, Blumenwiese, Schmetterlinge.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-sonnenhof.mupitheme",
+      "sha256": "c09ef150536acfb3566586e603da356f8a0070aa11595edc0452a34cc6a9243c"
+    },
+    {
+      "id": "community.mupi-tagundnacht",
+      "name": "Tag & Nacht",
+      "description": "Derselbe Bauernhof: tagsüber Sonnenhof (Sonne, rote Scheune, Blumen), nachts in Kuschelmond-Farben mit Mond, Licht im Scheunenfenster, hängenden Sonnenblumen, schlafenden Schäfchen, Glühwürmchen. Scheune/Zaun/Apfelbaum/Heuballen an denselben Stellen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-tagundnacht.mupitheme",
+      "sha256": "e9a3319371045fa1940af4a9e48fb79c1fde52e6abe797e509ab9d0c345e0455"
+    },
+    {
+      "id": "community.mupi-unterwasser",
+      "name": "Unterwasser",
+      "description": "Tiefsee: Meeresboden, Algen, bunte Fische, Luftbläschen.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-unterwasser.mupitheme",
+      "sha256": "6585ea3e9dc473b58273987e00718f4bb26f26f643f278b466bb0f56c3337708"
+    },
+    {
+      "id": "community.mupi-vintage",
+      "name": "Vintage",
+      "description": "Farbthema „Vintage“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-vintage.mupitheme",
+      "sha256": "e713fa23e5c1e2e747d5a673aec2c407c7f7acf847f7ec399f4bd6d951503f84"
+    },
+    {
+      "id": "community.mupi-weltraum",
+      "name": "Weltraum",
+      "description": "Raketenbasis auf dem Mond: Sterne, Ringplanet, Mars, Satellit, Mondboden mit Kratern, Rakete auf Startrampe, Astronautenhelm, Fahne, Fußspuren.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-weltraum.mupitheme",
+      "sha256": "abe9f5500c64a0258d6d7700032b1b87460daa6c50ef1c034430d4712a3e641f"
+    },
+    {
+      "id": "community.mupi-wood",
+      "name": "Wood",
+      "description": "Farbthema „Wood“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-wood.mupitheme",
+      "sha256": "d8f94d152a8d088f2eeb2cde1c9341f7fcab4b1f75759e4706ae6de3d0e5136e"
+    },
+    {
+      "id": "community.mupi-xmas",
+      "name": "Xmas",
+      "description": "Farbthema „Xmas“ aus der MuPiBox Classic.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-xmas.mupitheme",
+      "sha256": "efa6f27fe7a6273908a11fe7d0ac7c7016ee2617591dfe7a4d8843b0d9deb577"
+    },
+    {
+      "id": "community.mupi-zirkus",
+      "name": "Zirkus",
+      "description": "Im Zirkuszelt am Abend: rot-weiße Zeltbahnen, Wimpel oben, Lichterkette, runde Manege, zwei Podeste mit Bällen in den Kartenlücken, Trommel, Ball, Luftballons, goldene Sterne.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-zirkus.mupitheme",
+      "sha256": "66b61a365f2953dabdec6d52412bcffb070d847284efff50be0f9df1681b6781"
+    },
+    {
+      "id": "community.mupi-zuckerland",
+      "name": "Zuckerland",
+      "description": "Süßigkeitenland: Zuckerwolken, Streusel, Zuckerguss-Hügel mit Schokoboden, Zuckerstange und Lolli in den Kartenlücken, Lebkuchenhaus, Törtchen, Eis in der Waffel, Bonbon.",
+      "author": "MuPiBox",
+      "version": "1.0.0",
+      "releaseTag": "v0.1.0-preview.20261230",
+      "asset": "mupi-zuckerland.mupitheme",
+      "sha256": "5aab426a76b4b51c716b2a88cfdcb93a710643572520f87051e061a8150f9ab5"
     }
   ]
 }

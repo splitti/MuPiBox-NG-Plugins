@@ -17,3 +17,8 @@ python3 tools/mupiapp.py pack examples/mupi-weather dist/mupi-weather.mupiapp --
 python3 tools/mupiapp.py validate dist/mupi-weather.mupiapp
 ```
 Use a local static web server for the standalone sample. Device/Qt touch layout, actual Open-Meteo response, location ambiguity, permission revocation and host TTS still require integration validation before publication.
+
+## Messuhren
+
+Mit einem NG ab 1.2.1 zeigt die App Temperatur, Luftfeuchte, Wind, Luftdruck und Regen als Messuhren.
+Die Werte kommen von Open-Meteo zusammen mit der Vorhersage. Ältere Versionen zeigen nur die Vorhersage.

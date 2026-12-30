@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-pferdehof",
+  "name": "Pferdehof",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Pastell-Koppel: Flieder-Himmel mit Sonne und Wolken, weißer Stall mit rosa Dach, großes braunes Pferd hinter dem Zaun (schaut zwischen 2. und 3. Karte hervor), kleine Stute mit Fohlen, Heuballen, Hufeisen, Herz, Blumen, Schmetterlinge.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

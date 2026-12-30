@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-piratenbucht",
+  "name": "Piratenbucht",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Karibik-Bucht: Sonne, Wolken, Meer mit Wellen, Piratenschiff, Sandstrand, Palme, Schatzkiste, Anker, Seesterne, Muschel, Flaschenpost.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

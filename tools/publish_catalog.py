@@ -49,6 +49,13 @@ BUILDS = {
     "mupi-homeassistant": ("mupi-homeassistant", None, "integration-apps"),
     "mupi-links": ("mupi-links", None, "integration-apps"),
     "mupi-tidal": ("mupi-tidal", None, "integration-apps"),
+    # Timers and football are unknown to Stable 1.1.1, so not in an older feed.
+    "mupi-wochenplan": ("mupi-wochenplan", None, "integration-apps"),
+    "mupi-football": ("mupi-football", None, "integration-apps"),
+    "mupi-escape": ("mupi-escape", None, None),
+    "mupi-mathe-mission": ("mupi-mathe-mission", None, None),
+    "mupi-rechenspass": ("mupi-rechenspass", None, None),
+    "mupi-party": ("mupi-party", None, "capability-apps"),
 }
 # These examples are intentionally not official installable catalog entries.
 EXCLUDED = {
@@ -68,11 +75,15 @@ CAPABILITIES = {
     "community.mupi-homeassistant": {"controller","homeassistant"},
     "community.mupi-links": {"links"},
     "community.tidal": {"tidal","playback-control"},
+    "community.mupi-wochenplan": {"storage","audio","shared-assets","timers"},
+    "community.mupi-football": {"football","storage"},
+    "community.mupi-party": {"storage", "audio", "shared-assets", "controller", "media-library-control", "playback", "playback-control"},
 }
 # Reviewed permissions for new packages; published older feed entries stay immutable.
 PUBLICATION_CAPABILITIES = {**CAPABILITIES,
     "community.countdown": {"storage", "shared-assets", "audio", "media-library-control", "playback-control", "playback"},
     "community.five-buttons": {"storage", "playback-control", "media-library-control"},
+    "community.mupi-party": {"storage", "audio", "shared-assets", "controller", "media-library-control", "playback", "playback-control"},
 }
 
 # The oldest MuPiBox NG release an app runs on, where it matters. It has to match
@@ -82,6 +93,8 @@ MIN_NG = {
     "community.audiobookshelf": "1.2.0",
     "community.mupi-links": "1.2.0",
     "community.tidal": "1.2.0",
+    "community.mupi-wochenplan": "1.2.0",
+    "community.mupi-football": "1.2.1",
 }
 
 def run(*args, **kwargs):
@@ -161,7 +174,9 @@ def build(candidates, target):
             import shutil
             shutil.copyfile(folder/target_file.name, target_file)
         else:
-            excludes = ["README.md"]
+            # Repository documentation must never enter a host-installable ZIP.
+            excludes = [p.relative_to(ROOT/"examples"/slug).as_posix()
+                        for p in (ROOT/"examples"/slug).rglob("*.md")]
             if slug == "usb-cd-player":
                 excludes += ["cover-art.svg"]
             pack(ROOT/"examples"/slug, target_file, excluded=excludes)

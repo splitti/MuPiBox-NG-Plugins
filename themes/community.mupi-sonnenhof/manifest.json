@@ -1,0 +1,13 @@
+{
+  "apiVersion": "1",
+  "kind": "theme",
+  "id": "community.mupi-sonnenhof",
+  "name": "Sonnenhof",
+  "version": "1.0.0",
+  "author": "MuPiBox",
+  "description": "Sommertag auf dem Bauernhof: Sonne, Wolken, rote Scheune mit weißem Zaun, Apfelbaum, Heuballen, Sonnenblumen, Blumenwiese, Schmetterlinge.",
+  "license": "MIT, Copyright MuPiBox.de",
+  "extends": "modern-dark",
+  "theme": "theme.json",
+  "preview": "assets/preview.jpg"
+}

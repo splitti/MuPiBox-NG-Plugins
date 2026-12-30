@@ -1,5 +1,18 @@
 # Phoniebox-Emulator
 
+## Version 0.2.0
+
+Aktualisierte Hauptmenü- und Katalogzuordnung im Manifest.
+
+
+## 0.2.0-beta.5: Touch-Zoom gesperrt
+
+Die feste Tastenfläche lässt sich nicht mehr per Zwei-Finger-Geste oder
+Doppeltippen mit anschließendem Halten vergrößern. Die Sperre gilt auch
+für freie Flächen und den Zurück-Pfeil. Textauswahl und Browser-Kontextmenü
+bei langem Drücken sind deaktiviert. Normales Antippen und Tastaturbedienung
+bleiben erhalten. Die Web-Verwaltung bleibt unverändert.
+
 ## 0.2.0-beta.4: Audio-Ausgabegerät prüfen
 
 Meldet die Box beim Albumstart `playback unavailable`, weist die App darauf
