@@ -13,7 +13,7 @@ SHA = re.compile(r"^[0-9a-f]{64}$")
 PERMISSIONS = {"storage","controller","audio","camera","photo-save","shared-assets","links","homeassistant","device-status","playback","playback-control","media-library","media-library-control","photo-import","optical-media", "cover-art", "coloring-pages", "weather"}
 
 # Apps for NG 1.2.0 and later live in their own catalog file; older boxes never read it.
-INTEGRATION_PERMISSIONS = PERMISSIONS | {"wled", "audiobookshelf", "tidal"}
+INTEGRATION_PERMISSIONS = PERMISSIONS | {"wled", "audiobookshelf", "tidal", "timers", "football"}
 
 def validate(catalog, permitted=PERMISSIONS):
     if not isinstance(catalog, dict) or set(catalog) != {"schema", "apps"} or catalog["schema"] != 1:
