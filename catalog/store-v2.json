@@ -26,7 +26,7 @@
     {
       "id": "community.buecherkiste",
       "name": "Bücherkiste",
-      "version": "1.2.0-beta.16",
+      "version": "1.2.0",
       "permissions": [
         "shared-assets",
         "audio",
@@ -38,12 +38,12 @@
       "description": "Bilderbücher mit automatischem Vorlesen und eigenen SMB-Büchern",
       "category": "learning",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.48910945484",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "buecherkiste.mupiapp",
-      "sha256": "1000bcbd3e8905413271351665bfb29a882bbe599b2119eee91869d17095c7b0",
+      "sha256": "3331561057d3d09bc28c4575bb64bb7e2105b8f4de6c0ff2e739bdfcce177013",
       "icon": "examples/Buecherkiste/cover-axolotl-v028.jpg",
       "publishedAt": "2026-11-08T21:33:28Z",
-      "updatedAt": "2026-12-12T01:10:53Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "audiobooks",
         "learning"
@@ -52,7 +52,7 @@
     {
       "id": "community.countdown",
       "name": "Wie lange noch?",
-      "version": "1.2.0-beta.6",
+      "version": "1.2.0",
       "permissions": [
         "storage",
         "shared-assets",
@@ -64,12 +64,12 @@
       "description": "Kinder-Countdowns für Geburtstag, Weihnachten und Urlaub – eingerichtet von Eltern.",
       "category": "tools",
       "author": "Striker62",
-      "releaseTag": "v0.1.0-preview.48910945484",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "wie-lange-noch.mupiapp",
-      "sha256": "af64e578bb307081ed3881096691726b0524083d2fde4dff8e35c5e3fccb6c05",
+      "sha256": "03a2d27251ff07027c034aa7d9ed2d27006b078a7314bc9da8229d30287722e3",
       "icon": "examples/countdown/assets/cover.jpg",
       "publishedAt": "2026-12-01T23:27:01Z",
-      "updatedAt": "2026-12-12T01:10:53Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "information"
       ]
@@ -77,7 +77,7 @@
     {
       "id": "community.five-buttons",
       "name": "Phoniebox-Emulator",
-      "version": "0.2.0-beta.4",
+      "version": "0.2.0",
       "permissions": [
         "storage",
         "playback-control",
@@ -86,12 +86,12 @@
       "description": "Die klassische Frontplatte mit fünf bunten Tasten als Touch-Fernbedienung für den MuPiBox-Player.",
       "category": "tools",
       "author": "Striker62",
-      "releaseTag": "v0.1.0-preview.48339834716",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "phoniebox-emulator.mupiapp",
-      "sha256": "e11a24bb474a0770cdf7b0f04eaf9d60b139ffbcc0cda09c52e58a8ca933e51f",
+      "sha256": "189cc3124f02fcc5fd57279d5dc3ca6b8064e8d484c59c8f7004702e8ce50c67",
       "icon": "examples/five-buttons/assets/cover.png",
       "publishedAt": "2026-12-08T21:17:08Z",
-      "updatedAt": "2026-12-09T15:43:46Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "tools"
       ]
@@ -99,7 +99,7 @@
     {
       "id": "community.fotospass",
       "name": "FotoSpaß",
-      "version": "1.3.1-beta.3",
+      "version": "1.3.1",
       "permissions": [
         "camera",
         "photo-save",
@@ -110,12 +110,12 @@
       "description": "Helligkeitstest: Einzelaufnahme in Fotoauflösung mit Gamma-Regler in der Bildbearbeitung.",
       "category": "creative",
       "author": "Striker62",
-      "releaseTag": "v0.1.0-preview.71",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "fotospass.mupiapp",
-      "sha256": "7999375e97bb4593444fe21f251a71069c9090062eca280bb3cede299abc486c",
+      "sha256": "30f40612af317699de896f6b9b76775d1daba24681e37885e3153a114fd59975",
       "icon": "examples/fotospass/cover.jpg",
       "publishedAt": "2026-11-06T21:32:35Z",
-      "updatedAt": "2026-12-08T21:17:08Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "creative"
       ]
@@ -204,6 +204,44 @@
       "storeCategories": [
         "games"
       ]
+    },
+    {
+      "id": "community.mupi-escape",
+      "name": "MuPi-Escape",
+      "version": "0.1.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "controller"
+      ],
+      "description": "Ein buntes Kita-Suchabenteuer mit zwei Spielvarianten, vorgelesenen Aufgaben und selbst markierbaren Suchobjekten.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-escape.mupiapp",
+      "sha256": "c37bcca9dbc7a1e8d4dc01c5bdf191a59ca820f62e16cf7d77db212127c9204a",
+      "icon": "examples/mupi-escape/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    {
+      "id": "community.mupi-football",
+      "name": "MuPi Fußball",
+      "version": "0.1.0",
+      "permissions": [
+        "football",
+        "storage"
+      ],
+      "description": "Spieltag und Tabelle der Bundesliga, 2. Bundesliga und 3. Liga. Dein Verein ist hervorgehoben.",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-football.mupiapp",
+      "sha256": "d95f186952470481216bb1ce2adab907d73df919364a9ebad1d9e2fb644ec72a",
+      "icon": "examples/mupi-football/assets/cover.jpg",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
+      "minNg": "1.2.1"
     },
     {
       "id": "community.mupi-four-in-a-row",
@@ -333,6 +371,25 @@
       "minNg": "1.2.0"
     },
     {
+      "id": "community.mupi-mathe-mission",
+      "name": "MuPi Mathe-Mission",
+      "version": "0.1.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "shared-assets"
+      ],
+      "description": "Sachaufgaben für Klasse 3: lesen, überlegen und rechnen – mit MuPi als Entdecker.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-mathe-mission.mupiapp",
+      "sha256": "8fd0e77a33db8439b2cba1a1a119cda23361ad9d8d424b4ada70c5d31199c7a9",
+      "icon": "examples/mupi-mathe-mission/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    {
       "id": "community.mupi-muehle",
       "name": "MuPi Mühlenmeister",
       "version": "0.1.3",
@@ -351,6 +408,29 @@
       "storeCategories": [
         "games"
       ]
+    },
+    {
+      "id": "community.mupi-party",
+      "name": "MuPi Party",
+      "version": "1.0.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "shared-assets",
+        "controller",
+        "media-library-control",
+        "playback",
+        "playback-control"
+      ],
+      "description": "Kinderparty mit Stopptanz, Bilderraten und Was fehlt – per Touch, Tastatur oder weitergeleitetem Buzzer.",
+      "category": "games",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-party.mupiapp",
+      "sha256": "84afa3ba66bd6391feaf0649e7152967076346849657024db56d52a3e70c5e14",
+      "icon": "examples/mupi-party/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
     },
     {
       "id": "community.mupi-reversi",
@@ -464,7 +544,7 @@
     {
       "id": "community.mupi-weather",
       "name": "MuPi Wetter",
-      "version": "0.1.3",
+      "version": "0.2.0",
       "permissions": [
         "weather",
         "storage",
@@ -473,15 +553,36 @@
       "description": "Mit MuPi das Wetter für heute, morgen und übermorgen entdecken – mit Kleidungstipps, großen Bildern und Vorlesen.",
       "category": "learning",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.49672730104",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "mupi-weather.mupiapp",
-      "sha256": "37becae411db3a73d83f7b9b89e5affe46a214bc8f8954bfdb5f2afbca7c6638",
+      "sha256": "75bcd090a3ece862bfd4b59270940784e187e1306497ef807817fd23a12728dc",
       "icon": "examples/mupi-weather/assets/cover.jpg",
       "publishedAt": "2026-12-15T19:22:03Z",
-      "updatedAt": "2026-12-15T23:21:14Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "information"
       ]
+    },
+    {
+      "id": "community.mupi-wochenplan",
+      "name": "MuPi-Wochenplan",
+      "version": "1.3.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "shared-assets",
+        "timers"
+      ],
+      "description": "Eine bunte Magnettafel für Kinder: die Woche selbst planen, Magnete verschieben und den Tag vorlesen lassen.",
+      "category": "tools",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-wochenplan.mupiapp",
+      "sha256": "4b6335ccbde6830b5aa3d17250932ee882412c5fe330bb7d9633baac3e316306",
+      "icon": "examples/mupi-wochenplan/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
+      "minNg": "1.2.0"
     },
     {
       "id": "community.mupi-wuerfelrennen",
@@ -502,6 +603,24 @@
       "storeCategories": [
         "games"
       ]
+    },
+    {
+      "id": "community.rechenspass",
+      "name": "MuPi Rechenspaß",
+      "version": "1.0.0",
+      "permissions": [
+        "storage",
+        "audio"
+      ],
+      "description": "Rechnen, Farben, Formen, Größen und Mengen mit Bildern, TTS und verschiebbaren Gegenständen entdecken.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-rechenspass.mupiapp",
+      "sha256": "921b25ca441fea367202af5d4b5cb2c1a4a0d8afd49b685f7cf7ec380227018a",
+      "icon": "examples/mupi-rechenspass/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
     },
     {
       "id": "community.tictactoe",
@@ -527,7 +646,7 @@
     {
       "id": "community.tidal",
       "name": "MuPi TIDAL",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissions": [
         "tidal",
         "playback-control"
@@ -535,12 +654,12 @@
       "description": "Inoffiziell: Eigene TIDAL-Alben, Künstler und Playlists hören, die Eltern in der Verwaltung als Kacheln freigegeben haben. Braucht ein eigenes TIDAL-Abo. Nicht von TIDAL freigegeben, Nutzung auf eigene Gefahr.",
       "category": "other",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.52122747692",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "mupi-tidal.mupiapp",
-      "sha256": "000e5098bc639b221df61901563cf8b4b0f4f835f0b0ccb7fd9e641235a93b0d",
+      "sha256": "585cd7869e83e28b70c48b9929fca7aa7cddbbc015987f59859f633e8d17dc4a",
       "icon": "examples/mupi-tidal/cover.png",
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "streaming"
       ],

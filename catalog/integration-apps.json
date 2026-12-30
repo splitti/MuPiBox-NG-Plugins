@@ -74,7 +74,7 @@
     {
       "id": "community.tidal",
       "name": "MuPi TIDAL",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissions": [
         "tidal",
         "playback-control"
@@ -82,12 +82,50 @@
       "description": "Inoffiziell: Eigene TIDAL-Alben, Künstler und Playlists hören, die Eltern in der Verwaltung als Kacheln freigegeben haben. Braucht ein eigenes TIDAL-Abo. Nicht von TIDAL freigegeben, Nutzung auf eigene Gefahr.",
       "category": "other",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.52122747692",
+      "releaseTag": "v0.1.0-preview.52714667324",
       "asset": "mupi-tidal.mupiapp",
-      "sha256": "000e5098bc639b221df61901563cf8b4b0f4f835f0b0ccb7fd9e641235a93b0d",
+      "sha256": "585cd7869e83e28b70c48b9929fca7aa7cddbbc015987f59859f633e8d17dc4a",
       "icon": "examples/mupi-tidal/cover.png",
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z"
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    {
+      "id": "community.mupi-wochenplan",
+      "name": "MuPi-Wochenplan",
+      "version": "1.3.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "shared-assets",
+        "timers"
+      ],
+      "description": "Eine bunte Magnettafel für Kinder: die Woche selbst planen, Magnete verschieben und den Tag vorlesen lassen.",
+      "category": "tools",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-wochenplan.mupiapp",
+      "sha256": "4b6335ccbde6830b5aa3d17250932ee882412c5fe330bb7d9633baac3e316306",
+      "icon": "examples/mupi-wochenplan/assets/cover.png",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    {
+      "id": "community.mupi-football",
+      "name": "MuPi Fußball",
+      "version": "0.1.0",
+      "permissions": [
+        "football",
+        "storage"
+      ],
+      "description": "Spieltag und Tabelle der Bundesliga, 2. Bundesliga und 3. Liga. Dein Verein ist hervorgehoben.",
+      "category": "learning",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-football.mupiapp",
+      "sha256": "d95f186952470481216bb1ce2adab907d73df919364a9ebad1d9e2fb644ec72a",
+      "icon": "examples/mupi-football/assets/cover.jpg",
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
     }
   ]
 }

@@ -47,14 +47,14 @@
     },
     "community.fotospass": {
       "publishedAt": "2026-11-06T21:32:35Z",
-      "updatedAt": "2026-12-08T21:17:08Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "creative"
       ]
     },
     "community.buecherkiste": {
       "publishedAt": "2026-11-08T21:33:28Z",
-      "updatedAt": "2026-12-12T01:10:53Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "audiobooks",
         "learning"
@@ -150,21 +150,21 @@
     },
     "community.countdown": {
       "publishedAt": "2026-12-01T23:27:01Z",
-      "updatedAt": "2026-12-12T01:10:53Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "information"
       ]
     },
     "community.five-buttons": {
       "publishedAt": "2026-12-08T21:17:08Z",
-      "updatedAt": "2026-12-09T15:43:46Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "tools"
       ]
     },
     "community.mupi-weather": {
       "publishedAt": "2026-12-15T19:22:03Z",
-      "updatedAt": "2026-12-15T23:21:14Z",
+      "updatedAt": "2026-12-30T08:46:57Z",
       "storeCategories": [
         "information"
       ]
@@ -211,11 +211,35 @@
         "streaming"
       ],
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z"
+      "updatedAt": "2026-12-30T08:46:57Z"
     },
     "community.mupi-homeassistant": {
       "publishedAt": "2026-12-27T14:28:13Z",
       "updatedAt": "2026-12-27T14:28:13Z"
+    },
+    "community.mupi-wochenplan": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    "community.mupi-football": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    "community.mupi-escape": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    "community.mupi-mathe-mission": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    "community.rechenspass": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
+    },
+    "community.mupi-party": {
+      "publishedAt": "2026-12-30T08:46:57Z",
+      "updatedAt": "2026-12-30T08:46:57Z"
     }
   }
 }

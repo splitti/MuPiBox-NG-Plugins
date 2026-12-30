@@ -334,6 +334,56 @@
         "audio"
       ],
       "icon": "examples/countdown/assets/icon.png"
+    },
+    {
+      "id": "community.mupi-escape",
+      "name": "MuPi-Escape",
+      "version": "0.1.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "controller"
+      ],
+      "description": "Ein buntes Kita-Suchabenteuer mit zwei Spielvarianten, vorgelesenen Aufgaben und selbst markierbaren Suchobjekten.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-escape.mupiapp",
+      "sha256": "c37bcca9dbc7a1e8d4dc01c5bdf191a59ca820f62e16cf7d77db212127c9204a",
+      "icon": "examples/mupi-escape/assets/cover.png"
+    },
+    {
+      "id": "community.mupi-mathe-mission",
+      "name": "MuPi Mathe-Mission",
+      "version": "0.1.0",
+      "permissions": [
+        "storage",
+        "audio",
+        "shared-assets"
+      ],
+      "description": "Sachaufgaben für Klasse 3: lesen, überlegen und rechnen – mit MuPi als Entdecker.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-mathe-mission.mupiapp",
+      "sha256": "8fd0e77a33db8439b2cba1a1a119cda23361ad9d8d424b4ada70c5d31199c7a9",
+      "icon": "examples/mupi-mathe-mission/assets/cover.png"
+    },
+    {
+      "id": "community.rechenspass",
+      "name": "MuPi Rechenspaß",
+      "version": "1.0.0",
+      "permissions": [
+        "storage",
+        "audio"
+      ],
+      "description": "Rechnen, Farben, Formen, Größen und Mengen mit Bildern, TTS und verschiebbaren Gegenständen entdecken.",
+      "category": "learning",
+      "author": "Striker62",
+      "releaseTag": "v0.1.0-preview.52714667324",
+      "asset": "mupi-rechenspass.mupiapp",
+      "sha256": "921b25ca441fea367202af5d4b5cb2c1a4a0d8afd49b685f7cf7ec380227018a",
+      "icon": "examples/mupi-rechenspass/assets/cover.png"
     }
   ]
 }
