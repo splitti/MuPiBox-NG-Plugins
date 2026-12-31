@@ -1,4 +1,4 @@
-# MuPi CD-Player 0.2.0
+# MuPi CD-Player 0.2.1
 
 Die Community-App **MuPi CD-Player** für MuPiBox NG verwendet die lokal
 angeschlossenen USB-CD/DVD-Laufwerke. Audio-CDs werden **direkt über

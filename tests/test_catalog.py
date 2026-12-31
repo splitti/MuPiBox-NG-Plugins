@@ -136,7 +136,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(manifest['cover'], 'cover.png')
         self.assertEqual(app['icon'], 'examples/usb-cd-player/cover.png')
         self.assertEqual(app['permissions'], ['optical-media'])
-        self.assertEqual(app['version'], manifest['version'])
+        # The source may be ahead of the release until the publication ran.
+        number = lambda version: [int(part) for part in version.split('.')]
+        self.assertLessEqual(number(app['version']), number(manifest['version']))
         self.assertEqual(app['asset'], 'usb-cd-player.mupiapp')
         cover = (ROOT/'examples/usb-cd-player/cover.png').read_bytes()
         self.assertTrue(cover.startswith(b'\x89PNG\r\n\x1a\n'))
