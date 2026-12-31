@@ -1,0 +1,150 @@
+{
+ "schema": 1,
+ "apps": {
+  "community.audiobookshelf": [
+   "5c0a9c0611c8c058",
+   "bc4920cc15f0bfc2"
+  ],
+  "community.buecherkiste": [
+   "c865212022e9c4e4",
+   "a7b24eeffb33f509",
+   "7f938bb1ea3d59d4"
+  ],
+  "community.countdown": [
+   "8865923d21320759",
+   "d39139914c0a02a8",
+   "b07ffa4e6eff5636"
+  ],
+  "community.five-buttons": [
+   "19c30c40209cd9a3"
+  ],
+  "community.fotospass": [
+   "465ab50a0649dc63",
+   "11643c2e215bf9e5"
+  ],
+  "community.funny-mupi": [
+   "99026bcf0705f53f",
+   "f9aebf4480f9a1d2"
+  ],
+  "community.mupi-beatbox": [
+   "8a1572eeec5637de"
+  ],
+  "community.mupi-chess": [
+   "cccf5979aa854eea"
+  ],
+  "community.mupi-dame": [
+   "d7e8ab9e7c79abbe"
+  ],
+  "community.mupi-escape": [
+   "e2d777fb3ede154d",
+   "dc73e6999a245e84",
+   "26edc9dfb041a494"
+  ],
+  "community.mupi-football": [
+   "8de0fed22bb154b7",
+   "bc34f5008c3dc42f"
+  ],
+  "community.mupi-four-in-a-row": [
+   "24118331d1add5c5"
+  ],
+  "community.mupi-hnefatafl": [
+   "3681fd19a38f75e0"
+  ],
+  "community.mupi-homeassistant": [
+   "52e3a585c4f41653"
+  ],
+  "community.mupi-klavier": [
+   "628ce85f6816209f",
+   "3d57e52dceefc084",
+   "4a645c5c36535d0a"
+  ],
+  "community.mupi-kruemelwurm": [
+   "709f80bd2d99afba",
+   "b2d40d3d63a956d5"
+  ],
+  "community.mupi-links": [
+   "7cac86169bb0cd82"
+  ],
+  "community.mupi-mathe-mission": [
+   "9d06ae1ab59428d5",
+   "cb334d183062380a"
+  ],
+  "community.mupi-muehle": [
+   "29a1f4e3bd546bb8"
+  ],
+  "community.mupi-party": [
+   "059dbe4d83025054",
+   "b0a680135908cf34",
+   "2f26aec7a4ba339c"
+  ],
+  "community.mupi-reversi": [
+   "1fe3ef607a398846"
+  ],
+  "community.mupi-rhythm": [
+   "473de0c757016336"
+  ],
+  "community.mupi-run-native": [
+   "80c36b5a9aa528f4",
+   "a60b7a3223885bc5",
+   "33bdc38f2a9fe586",
+   "8b5b22b40750cde0"
+  ],
+  "community.mupi-soundquiz": [
+   "4f0b1120e14aa6df"
+  ],
+  "community.mupi-wasserschlacht": [
+   "bff19ddc6e8ce40b",
+   "451db9762a58d6b1"
+  ],
+  "community.mupi-weather": [
+   "b4f3c1fa0278dc10",
+   "0afb80eac5d831d5",
+   "afe016b329c1a617"
+  ],
+  "community.mupi-wochenplan": [
+   "a8cbd714df7d8617",
+   "1fe0e0b2145be8ad"
+  ],
+  "community.mupi-wuerfelrennen": [
+   "1f1378bf93896708"
+  ],
+  "community.rechenspass": [
+   "518e13fe3192e5c1",
+   "fb7099d891e1a1be"
+  ],
+  "community.tictactoe": [
+   "ffba84155e9aca10"
+  ],
+  "community.tidal": [
+   "c7ff354b10d0e284",
+   "a866ceea32335b18"
+  ],
+  "community.usb-cd-player": [
+   "2eef4685180d131d"
+  ],
+  "community.wled": [
+   "f4b4e438fc1fbbc1"
+  ],
+  "official.cover-memory": [
+   "deb6a843581e4fa2",
+   "b5ea82d70d63ec1d"
+  ],
+  "official.klang-memory": [
+   "b16aa7def086debe"
+  ],
+  "official.mupi-lost-notes": [
+   "0bdbc7994cec6e1e",
+   "e601c58078b277ce",
+   "7dd019b0066ae444",
+   "0f8f7c13bd650520",
+   "3f21bbcb2162da3e"
+  ],
+  "official.mupi-malbuch": [
+   "e9af1a3470c7e5b1",
+   "7cf761a0b2480e58"
+  ],
+  "official.webcam-preview": [
+   "6d47d554aef5a17a"
+  ]
+ }
+}

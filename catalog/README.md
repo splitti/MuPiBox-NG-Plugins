@@ -36,6 +36,12 @@ no older than the release; matching versions must match name and permissions.
 The installer still checks published bytes against the catalog and asks for
 approval of newly requested permissions when a new release is installed.
 
+## Pictures from inside the apps
+
+`catalog/app-previews/<app id>-<number>.webp` (800×480, at most 8 per app and 400 KiB each, numbered from 1, the best one first) show what an app looks like on the box. NG 1.2.1-test.12 and newer show them in the store next to the cover; older versions do not read them. Run `python tools/app_previews.py` after every change: it checks the files and writes the index `catalog/app-previews.json`. Do not add picture fields to `apps.json`, `store-v2.json` or `app-dates.json`.
+
+An app without pictures stays installable and shows its cover only. Pictures must show the app as it is in the store and contain invented data only: no real names, accounts, addresses, photos, album covers or club names.
+
 ## Veröffentlichungs- und Aktualisierungsdaten
 
 `app-dates.json` ist die **separate, optionale** Metadaten-Datei für den NG-Admin
