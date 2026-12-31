@@ -23,7 +23,7 @@ function updateControls(){
  enabled("spindown",selected&&!state.busy);
  enabled("lookup",ready&&!state.meta);
  $("drive").disabled=state.busy;
- $("toggle").textContent=!state.active||state.paused?"▶":"⏸";
+ $("toggle").textContent=!state.active||state.paused?"▶":"❚❚";
  $("disc-art").classList.toggle("playing",state.active&&!state.paused);
  $("position").textContent=fmt(state.position)+" / "+fmt(state.duration);
  if(!seekDragging){
