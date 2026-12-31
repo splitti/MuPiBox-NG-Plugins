@@ -4,7 +4,7 @@
     {
       "id": "community.audiobookshelf",
       "name": "MuPi Hörbücher",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissions": [
         "audiobookshelf",
         "playback-control"
@@ -12,12 +12,12 @@
       "description": "Hörbücher vom eigenen Audiobookshelf-Server hören und an der gemerkten Stelle weitermachen. Eltern richten Server und Bibliotheken in der Verwaltung ein.",
       "category": "other",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.52122747692",
+      "releaseTag": "v0.1.0-preview.52968882771",
       "asset": "mupi-hoerbuecher.mupiapp",
-      "sha256": "44fd47ef0eb8a05a7f613143106798a8a6f9368916bf64355994e687e7e1929d",
+      "sha256": "00f0773fd1737189977c1a0018a49d3f25f9475cf27f4068400bf9654a97c80b",
       "icon": "examples/mupi-hoerbuecher/cover.png",
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z",
+      "updatedAt": "2026-12-31T12:59:52Z",
       "storeCategories": [
         "audiobooks"
       ],
@@ -587,19 +587,19 @@
     {
       "id": "community.mupi-wuerfelrennen",
       "name": "MuPis Würfelrennen",
-      "version": "0.2.11",
+      "version": "0.2.12",
       "permissions": [
         "controller"
       ],
       "description": "Eigenständiges Ludo-Würfelspiel für zwei bis vier Menschen oder KI-Spieler",
       "category": "games",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.71",
+      "releaseTag": "v0.1.0-preview.52968882771",
       "asset": "mupi-wuerfelrennen.mupiapp",
-      "sha256": "e698a8b8a43f460c806733f62500b887967b4161179e7a9f371122e9fca0847d",
+      "sha256": "ff1b91bf7465eb9b0074a33b5849fba434fc707f26cb2f69ff63449ee6cf98d5",
       "icon": "examples/mupi-wuerfelrennen/cover-race-v4.jpg",
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z",
+      "updatedAt": "2026-12-31T12:59:52Z",
       "storeCategories": [
         "games"
       ]
@@ -668,17 +668,18 @@
     {
       "id": "community.usb-cd-player",
       "name": "MuPi CD-Player",
-      "description": "USB-Audio-CDs lokal wiedergeben, Titel und Laufzeiten anzeigen und Laufwerk steuern. Ab NG Alpha 93 ist der separate, geschützte CD-Import in der Admin-Medienbibliothek verfügbar.",
-      "category": "tools",
-      "author": "MuPiBox Community",
-      "version": "0.2.0",
-      "releaseTag": "v0.1.0-preview.67",
-      "asset": "usb-cd-player.mupiapp",
-      "sha256": "8c9b4d9d4b5b5361d02c97cf2e60b7d34e1d69b37d79b0a24c65637ea91e80fd",
+      "version": "0.2.1",
       "permissions": [
         "optical-media"
       ],
+      "description": "USB-Audio-CDs lokal abspielen, CD-Infos auf Wunsch online nachschlagen.",
+      "category": "tools",
+      "author": "MuPiBox Community",
+      "releaseTag": "v0.1.0-preview.52968882771",
+      "asset": "usb-cd-player.mupiapp",
+      "sha256": "c9f24e8f011fd98207fcbddd44ab7ce8574ea55102231181d04acdd7766e9764",
       "icon": "examples/usb-cd-player/cover.png",
+      "updatedAt": "2026-12-31T12:59:52Z",
       "storeCategories": [
         "music",
         "audiobooks"

@@ -21,7 +21,7 @@
     {
       "id": "community.audiobookshelf",
       "name": "MuPi Hörbücher",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "permissions": [
         "audiobookshelf",
         "playback-control"
@@ -29,12 +29,12 @@
       "description": "Hörbücher vom eigenen Audiobookshelf-Server hören und an der gemerkten Stelle weitermachen. Eltern richten Server und Bibliotheken in der Verwaltung ein.",
       "category": "other",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.52122747692",
+      "releaseTag": "v0.1.0-preview.52968882771",
       "asset": "mupi-hoerbuecher.mupiapp",
-      "sha256": "44fd47ef0eb8a05a7f613143106798a8a6f9368916bf64355994e687e7e1929d",
+      "sha256": "00f0773fd1737189977c1a0018a49d3f25f9475cf27f4068400bf9654a97c80b",
       "icon": "examples/mupi-hoerbuecher/cover.png",
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z"
+      "updatedAt": "2026-12-31T12:59:52Z"
     },
     {
       "id": "community.mupi-homeassistant",

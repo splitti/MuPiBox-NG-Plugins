@@ -107,7 +107,7 @@
     },
     "community.mupi-wuerfelrennen": {
       "publishedAt": "2026-11-14T01:33:14Z",
-      "updatedAt": "2026-12-08T21:17:08Z",
+      "updatedAt": "2026-12-31T12:59:52Z",
       "storeCategories": [
         "games"
       ]
@@ -173,7 +173,8 @@
       "storeCategories": [
         "music",
         "audiobooks"
-      ]
+      ],
+      "updatedAt": "2026-12-31T12:59:52Z"
     },
     "official.cover-memory": {
       "storeCategories": [
@@ -197,7 +198,7 @@
         "audiobooks"
       ],
       "publishedAt": "2026-12-27T14:28:13Z",
-      "updatedAt": "2026-12-27T14:28:13Z"
+      "updatedAt": "2026-12-31T12:59:52Z"
     },
     "community.mupi-links": {
       "storeCategories": [

@@ -225,16 +225,16 @@
     {
       "id": "community.mupi-wuerfelrennen",
       "name": "MuPis Würfelrennen",
-      "version": "0.2.11",
+      "version": "0.2.12",
       "permissions": [
         "controller"
       ],
       "description": "Eigenständiges Ludo-Würfelspiel für zwei bis vier Menschen oder KI-Spieler",
       "category": "games",
       "author": "MuPiBox Community",
-      "releaseTag": "v0.1.0-preview.71",
+      "releaseTag": "v0.1.0-preview.52968882771",
       "asset": "mupi-wuerfelrennen.mupiapp",
-      "sha256": "e698a8b8a43f460c806733f62500b887967b4161179e7a9f371122e9fca0847d",
+      "sha256": "ff1b91bf7465eb9b0074a33b5849fba434fc707f26cb2f69ff63449ee6cf98d5",
       "icon": "examples/mupi-wuerfelrennen/cover-race-v4.jpg"
     },
     {
